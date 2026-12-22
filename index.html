@@ -75,7 +75,15 @@ function updateTasks(){const t=$('#tasklist');t.innerHTML='';for(const [app,w] o
 $('#menuBtn').onclick=()=>{$('#menu').style.display=$('#menu').style.display==='block'?'none':'block'};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu')&&!e.target.closest('#menuBtn'))$('#menu').style.display='none'});
 function boot(){const lines=['[    0.000000] Linux version 2.6.18-cat (i386)','[    0.182300] BIOS-provided physical RAM map','[    0.294100] Initializing CPU#0','[    0.481200] IDE: probing interfaces','[    0.733100] Mounting root filesystem','[    1.024500] Starting system logger','[    1.281100] Starting network manager','[    1.560300] Starting display manager','[    1.812900] Starting Cat Desktop session'];$('#startup').style.display='none';$('#boot').style.display='block';let i=0;const timer=setInterval(()=>{if(i<lines.length){$('#bootlog').textContent+=lines[i++]+'\n';$('#bootfill').style.width=(i/lines.length*100)+'%'}else{clearInterval(timer);$('#boot').style.display='none';$('#desktop').style.display='block';openApp('about')}},210)}
-setTimeout(boot,2600);
+let bootStarted=false;
+function beginBoot(){if(bootStarted)return;bootStarted=true;$('#startup').removeEventListener('keydown',startFromKey);$('#startup').removeEventListener('pointerdown',startFromPointer);document.removeEventListener('keydown',startFromKey);boot()}
+function startFromKey(e){if(e.repeat)return;e.preventDefault();beginBoot()}
+function startFromPointer(){beginBoot()}
+$('#startup').tabIndex=0;
+$('#startup').addEventListener('keydown',startFromKey);
+$('#startup').addEventListener('pointerdown',startFromPointer);
+document.addEventListener('keydown',startFromKey);
+window.addEventListener('load',()=>$('#startup').focus());
 function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
