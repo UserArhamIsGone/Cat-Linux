@@ -1,2 +1,2 @@
-/* NewtCat Browser chrome */
+/* Cat Linux chrome */
 .cat-browser-toolbar{display:flex;gap:4px;padding:5px;background:#c6c6c6;border-bottom:1px solid #777}.cat-address{flex:1;min-width:80px;border:2px inset #eee;padding:4px;background:white}.cat-browser-view{width:100%;height:calc(100% - 34px);border:0;background:white}
