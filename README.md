@@ -14,12 +14,12 @@ Open `index.html` in a modern browser, or enable GitHub Pages for the repository
 - Draggable, minimizable, maximizable application windows
 - File Manager mockup
 - Terminal with basic simulated shell commands
-- NewtCat Browser window for direct website navigation
+- Cat Linux window for direct website navigation
 - Paint canvas, settings, and system information
 
-## NewtCat Browser note
+## Cat Linux note
 
-NewtCat Browser uses ordinary browser navigation. It does not include a general-purpose Scramjet proxy. Scramjet is an interception proxy designed to route around browser/network restrictions, so this project keeps its browser on normal navigation instead.
+Cat Linux uses ordinary browser navigation. It does not include a general-purpose Scramjet proxy. Scramjet is an interception proxy designed to route around browser/network restrictions, so this project keeps its browser on normal navigation instead.
 
 ## Project status
 
