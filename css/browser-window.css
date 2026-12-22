@@ -1,0 +1,10 @@
+/* Cat Browser window chrome — classic GTK/early-2000s desktop styling */
+.browser-toolbar{height:36px;flex:none;gap:4px;padding:5px 7px;background:linear-gradient(#e3e5e7,#c5cbd0);border-bottom:1px solid #8c979f;box-shadow:inset 0 1px #fff}
+.browser-toolbar button{height:25px;min-width:29px;padding:2px 8px;color:#263744;border:1px solid #87949d;border-radius:2px;background:linear-gradient(#fff,#d5dce1);box-shadow:inset 0 1px #fff}
+.browser-toolbar button:hover{background:linear-gradient(#fff,#c4d5e1);border-color:#55758b}
+.browser-toolbar button:active{background:#b8c5ce;box-shadow:inset 1px 1px 2px #687984}
+.browser-toolbar .address{height:25px;padding:3px 7px;border:1px solid #7e8b94;box-shadow:inset 1px 1px 2px #0002;color:#172632}
+.browser-toolbar .address:focus{outline:1px solid #638ba8;outline-offset:0}
+.browser-body{height:calc(100% - 36px);min-height:0;display:flex;flex-direction:column;background:#fff}
+.browser-body .browserframe{flex:1;min-height:0}
+.browser-body .browser-home{flex:1;overflow:auto;min-height:0;padding:34px 28px;background:#e5eaed;color:#263b4b;font-family:Tahoma,Arial,sans-serif}

@@ -1,0 +1,13 @@
+/* Cat Browser start page — restrained 2006-era desktop portal */
+.browser-home .browser-brand{font-size:26px;line-height:1.2;font-weight:bold;letter-spacing:-.5px;color:#315b78;text-shadow:0 1px #fff}
+.browser-home .browser-tagline{margin:6px 0 22px;color:#657887;font-size:12px}
+.browser-home .browser-welcome{max-width:620px;padding:19px 20px;background:#fff;border:1px solid #a9b6bf;box-shadow:1px 1px 2px #0001}
+.browser-home .browser-welcome>b{display:block;padding-bottom:8px;color:#294d68;border-bottom:1px solid #d8dfe3;font-size:14px}
+.browser-home .browser-welcome p{margin:12px 0;color:#394b57;line-height:1.55}
+.browser-home .browser-welcome p:nth-of-type(2){color:#78858e;font-size:11px}
+.browser-home .browser-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.browser-home .browser-links button{min-height:27px;padding:4px 11px;color:#24445c;background:linear-gradient(#fff,#dce4e9);border:1px solid #9aaab5;border-radius:2px;box-shadow:inset 0 1px #fff}
+.browser-home .browser-links button:hover{background:linear-gradient(#fff,#c8dce9);border-color:#63849a}
+.browser-home .browser-links button:active{background:#c5d0d7;box-shadow:inset 1px 1px 2px #667}
+.browser-home .browser-version{margin-top:22px;color:#7b8992;font-size:11px}
+@media(max-width:520px){.browser-body .browser-home{padding:22px 15px}.browser-home .browser-brand{font-size:23px}.browser-toolbar{gap:3px;padding:4px}.browser-toolbar button{padding:2px 6px}}
