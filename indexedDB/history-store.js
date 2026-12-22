@@ -1,0 +1,1 @@
+import {openDatabase} from './database.js';export async function addHistory(url,title=''){const db=await openDatabase();const tx=db.transaction('history','readwrite');tx.objectStore('history').add({url,title,visitedAt:Date.now()});}

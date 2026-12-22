@@ -1,0 +1,2 @@
+/* Monospace terminal */
+.cat-terminal{background:#080808;color:#d8d8d8;font:14px/1.45 'Courier New',monospace;padding:10px;min-height:220px;overflow:auto}.cat-terminal-input{background:transparent;color:#fff;border:0;outline:0;font:inherit;min-width:60%}.cat-prompt{color:#8bd48b}

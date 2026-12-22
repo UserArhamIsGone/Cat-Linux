@@ -1,0 +1,2 @@
+/* File manager list and icons */
+.cat-file-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;padding:10px}.cat-file-item{padding:8px;border:1px solid transparent;text-align:center}.cat-file-item:hover{background:#dce9f8;border:1px dotted #345}

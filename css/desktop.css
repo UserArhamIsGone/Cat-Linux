@@ -1,0 +1,2 @@
+/* Desktop surface and wallpaper */
+.cat-desktop{position:fixed;inset:0 0 34px;background:#0875b9;overflow:hidden}.desktop-icons{display:grid;grid-auto-flow:row;grid-template-columns:76px;gap:14px;padding:14px;width:100px}.desktop-icon{color:white;text-align:center;text-shadow:1px 1px #123;font-size:12px}

@@ -1,0 +1,1 @@
+export const STORE_DEFINITIONS={settings:{keyPath:'key'},files:{keyPath:'id'},history:{keyPath:'id',autoIncrement:true},bookmarks:{keyPath:'id',autoIncrement:true},sessions:{keyPath:'id'},cache:{keyPath:'key'}};

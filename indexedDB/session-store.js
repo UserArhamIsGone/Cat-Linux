@@ -1,0 +1,1 @@
+import {openDatabase} from './database.js';export async function saveSession(id,data){const db=await openDatabase();const tx=db.transaction('sessions','readwrite');tx.objectStore('sessions').put({id,data,updatedAt:Date.now()});}

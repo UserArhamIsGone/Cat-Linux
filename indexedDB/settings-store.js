@@ -1,0 +1,1 @@
+import {openDatabase} from './database.js';export async function saveSetting(key,value){const db=await openDatabase();return new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put({key,value});tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(tx.error)})}

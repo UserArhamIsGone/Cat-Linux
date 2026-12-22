@@ -1,0 +1,2 @@
+/* Desktop launcher registry */
+const launchers=new Map();export function registerLauncher(name,open){if(typeof open!=='function')throw new TypeError('Launcher must be a function');launchers.set(name,open)}export function launch(name){return launchers.get(name)?.()??false}export function initDesktop(){document.querySelectorAll('[data-launch]').forEach(node=>node.addEventListener('dblclick',()=>launch(node.dataset.launch)))}

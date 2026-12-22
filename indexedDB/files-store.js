@@ -1,0 +1,1 @@
+import {openDatabase} from './database.js';export async function listFiles(){const db=await openDatabase();return new Promise((resolve,reject)=>{const r=db.transaction('files').objectStore('files').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}

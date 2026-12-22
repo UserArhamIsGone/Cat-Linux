@@ -1,0 +1,2 @@
+/* Native-looking controls */
+.cat-button{background:#c6c6c6;border:2px outset #eee;padding:3px 10px;color:#111}.cat-button:active{border-style:inset}.cat-button:focus-visible{outline:1px dotted #111;outline-offset:-5px}

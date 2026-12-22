@@ -1,0 +1,1 @@
+import {openDatabase} from './database.js';export async function addBookmark(url,title=''){const db=await openDatabase();const tx=db.transaction('bookmarks','readwrite');tx.objectStore('bookmarks').add({url,title,createdAt:Date.now()});}

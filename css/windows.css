@@ -1,0 +1,2 @@
+/* Window chrome */
+.cat-window{position:absolute;min-width:280px;min-height:180px;background:#c6c6c6;border:2px solid;border-color:#fff #333 #333 #fff;box-shadow:2px 2px #222}.cat-titlebar{height:25px;background:#082b70;color:white;font-weight:bold;padding:4px 6px;display:flex;justify-content:space-between}.cat-window-body{padding:8px}

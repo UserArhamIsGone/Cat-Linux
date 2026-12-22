@@ -1,0 +1,1 @@
+import {STORE_DEFINITIONS} from './stores.js';export function upgradeDatabase(db){for(const [name,options] of Object.entries(STORE_DEFINITIONS)){if(!db.objectStoreNames.contains(name))db.createObjectStore(name,options)}}
