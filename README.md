@@ -14,12 +14,12 @@ Open `index.html` in a modern browser, or enable GitHub Pages for the repository
 - Draggable, minimizable, maximizable application windows
 - File Manager mockup
 - Terminal with basic simulated shell commands
-- Cat Linux window for direct website navigation
+- Cat Linux browser powered by Scramjet with a Wisp transport
 - Paint canvas, settings, and system information
 
-## Cat Linux note
+## Browser networking
 
-Cat Linux uses ordinary browser navigation. It does not include a general-purpose Scramjet proxy. Scramjet is an interception proxy designed to route around browser/network restrictions, so this project keeps its browser on normal navigation instead.
+The browser uses Scramjet with the service worker in `sw.js` and the Wisp endpoint `wss://anura.pro`. GitHub Pages must be served over HTTPS for service-worker registration. The Wisp endpoint must be reachable from the browser; if it is unavailable, the browser reports the Scramjet initialization error rather than silently switching to a direct iframe.
 
 ## Project status
 
