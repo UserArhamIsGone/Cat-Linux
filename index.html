@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#202b39">
 <link rel="stylesheet" href="css/browser-window.css">
 <link rel="stylesheet" href="css/browser-home.css">
+<link rel="stylesheet" href="css/desktop-polish.css">
+<link rel="stylesheet" href="css/window-details.css">
+<link rel="stylesheet" href="css/terminal-theme.css">
+<link rel="stylesheet" href="css/file-manager-theme.css">
+<link rel="stylesheet" href="css/accessibility.css">
 <title>Cat Linux (2006)</title>
 <style>
 :root{font-family:Tahoma,"DejaVu Sans",Arial,sans-serif;color:#161b22;background:#182431;font-size:12px}
@@ -87,5 +92,6 @@ window.addEventListener('load',()=>$('#startup').focus());
 function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
+<script type="module" src="js/system.js"></script>
 </body>
 </html>

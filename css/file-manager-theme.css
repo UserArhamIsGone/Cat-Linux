@@ -1,0 +1,7 @@
+/* File manager icon grid */
+.filebar{font-size:11px;color:#354653}
+.filegrid{align-content:start;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.filetile{min-height:76px;border:1px solid transparent;cursor:default}
+.filetile:hover{background:#dce7ed;border:1px dotted #8ca2b1}
+.filetile svg{color:#47677e}
+.filetile span{font-size:11px;color:#273945}

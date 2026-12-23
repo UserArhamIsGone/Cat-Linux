@@ -1,0 +1,8 @@
+/* Classic window borders, controls and task buttons */
+.window{border-color:#354d60;box-shadow:2px 3px 0 #10182066,0 8px 22px #0005}
+.titlebar{border-bottom:1px solid #203b50}
+.window:focus-within .titlebar{background:linear-gradient(#8099ac,#4b6c84 48%,#36566e)}
+.wcontrols button{box-shadow:inset 1px 1px #fff8,1px 1px #263d4d}
+.wcontrols button:active,.toolbar button:active,.classicbtn:active{background:linear-gradient(#b9c5cc,#eef1f3);padding-top:5px}
+.task{overflow:hidden;text-overflow:ellipsis}
+.task:focus-visible,.toolbar button:focus-visible,.classicbtn:focus-visible{outline:2px dotted #254d6a;outline-offset:1px}

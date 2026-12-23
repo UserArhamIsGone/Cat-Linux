@@ -1,0 +1,4 @@
+/* Terminal palette and readable prompt */
+.term{background:#101713;color:#c5d3c5;scrollbar-color:#596a5d #17221a}
+.term input:focus{border-bottom:1px solid #91a991}
+.term::selection,.term *::selection{background:#718b71;color:#071007}
