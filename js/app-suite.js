@@ -1,7 +1,7 @@
 /* Cat Linux 2006 application suite upgrades. No external dependencies. */
 (()=>{
 'use strict';
-const $=(root,sel)=>root.querySelector(sel);
+const $=(root,sel)=>sel===undefined?document.querySelector(root):root?.querySelector(sel);
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
 const button=(label,fn)=>{const b=make('button','',label);b.type='button';b.addEventListener('click',fn);return b};
 const enhanceFiles=w=>{
@@ -46,6 +46,7 @@ const enhancePaint=w=>{
  canvas.addEventListener('pointermove',e=>{if(!down)return;const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=eraser.checked?'#ffffff':color.value;ctx.lineWidth=Number(size.value);ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();last=p});
  const stop=()=>{down=false;last=null};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
 };
+const enhanceTerminal=w=>{const content=$(w,'.content'),term=$(content,'.term');if(!term||term.dataset.enhanced)return;term.dataset.enhanced='1';const input=$(term,'input'),out=$(term,'[id^="out"]');if(!input||!out)return;const history=[];let cursor=0;input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();cursor=Math.max(0,Math.min(history.length,cursor+(e.key==='ArrowUp'?-1:1)));input.value=history[cursor]||'';return}if(e.key!=='Enter')return;const command=input.value.trim();if(!command)return;history.push(command);cursor=history.length;out.append(make('div','','user@catlinux:~$ '+command));const name=command.split(/\\s+/)[0].toLowerCase();let result='';if(name==='help')result='Commands: help, clear, date, uname, ls, whoami, neofetch, pwd, echo, history, exit';else if(name==='pwd')result='/home/user';else if(name==='echo')result=command.slice(4);else if(name==='history')result=history.map((v,i)=>(i+1)+'  '+v).join('\\n');else if(name==='neofetch')result='CAT LINUX 2006 | i386\\nKernel 2.6.18-cat\\nDesktop Cat Desktop 0.7\\nShell catsh 0.7\\nMemory 256 MiB (simulated)';else if(name==='clear'){out.replaceChildren();input.value='';return}else if(name==='date')result=new Date().toString();else if(name==='uname')result='Linux catlinux 2.6.18-cat i386 GNU/Linux';else if(name==='ls')result='Desktop  Documents  Downloads  Pictures  readme.txt';else if(name==='whoami')result='user';else if(name==='exit'){w.querySelector('[data-act="close"]')?.click();return}else result='catsh: command not found: '+name;if(result)out.append(make('div','',result));input.value='';term.scrollTop=term.scrollHeight});term.addEventListener('click',()=>input.focus())};
 const enhanceAbout=w=>{
  const content=$(w,'.content'),old=content.firstElementChild;if(!old||content.dataset.enhanced)return;content.dataset.enhanced='1';
  const card=make('div','about-card'),logo=make('div','about-logo'),img=make('img');img.src='assets/cat-linux-mark.svg';img.alt='Cat Linux mark';logo.append(img);
@@ -55,7 +56,7 @@ const enhanceAbout=w=>{
 };
 const observe=()=>{
  const host=document.querySelector('#windows');if(!host)return;
- const scan=()=>host.querySelectorAll('.window').forEach(w=>{if(w.dataset.appSuite)return;const c=$(w,'.content');if(!c)return;w.dataset.appSuite='1';if($(c,'.filegrid'))enhanceFiles(w);else if($(c,'#wall'+w.dataset.id))enhanceSettings(w);else if($(c,'canvas'))enhancePaint(w);else if($(c,'h2'))enhanceAbout(w)});
+ const scan=()=>host.querySelectorAll('.window').forEach(w=>{if(w.dataset.appSuite)return;const c=$(w,'.content');if(!c)return;w.dataset.appSuite='1';if($(c,'.filegrid'))enhanceFiles(w);else if($(c,'#wall'+w.dataset.id))enhanceSettings(w);else if($(c,'canvas'))enhancePaint(w);else if($(c,'.term'))enhanceTerminal(w);else if($(c,'h2'))enhanceAbout(w)});
  new MutationObserver(scan).observe(host,{childList:true,subtree:true});scan();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
