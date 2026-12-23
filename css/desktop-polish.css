@@ -93,3 +93,196 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
  .browser-home{padding:30px 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Unified application skin: Linux desktop conventions + Windows-era controls. */
+.window .content{
+  font-family:Tahoma,"DejaVu Sans",Arial,sans-serif;
+  font-size:12px;
+  color:#243440;
+  background:#edf1f3;
+}
+.window .content>div[style*="padding"]{
+  background:linear-gradient(135deg,#f7f9fa,#e8edf0);
+}
+.window .content h2,.window .content h3{
+  margin:0 0 13px;
+  padding:0 0 9px;
+  border-bottom:1px solid #c2cdd3;
+  color:#355b75;
+  font-size:18px;
+  font-weight:normal;
+}
+.window .content h3{font-size:16px}
+.window .content p{margin:9px 0;color:#465a68}
+.window .content button:not(.wcontrols button),
+.window .content input[type="button"],
+.window .content input[type="submit"]{
+  min-height:24px;
+  padding:3px 11px;
+  border:1px solid #98a9b4;
+  border-radius:2px;
+  background:linear-gradient(#fff 0%,#e9eef1 48%,#d1dbe0 100%);
+  box-shadow:inset 0 1px #fff,0 1px 1px #0000000d;
+  color:#273b49;
+  font:11px Tahoma,Arial,sans-serif;
+}
+.window .content button:hover{
+  border-color:#718da0;
+  background:linear-gradient(#fff,#eaf2f6 52%,#d6e2e8);
+}
+.window .content button:active{
+  background:#cbd7de;
+  box-shadow:inset 1px 1px 3px #82919a;
+}
+.window .content input:not([type="color"]):not([type="button"]):not([type="submit"]){
+  min-height:23px;
+  border:1px solid #9aaab4;
+  border-radius:1px;
+  background:#fff;
+  color:#263944;
+  padding:3px 6px;
+}
+.window .content input[type="color"]{
+  width:34px;height:25px;padding:2px;
+  border:1px solid #9aaab4;background:#e5eaed;
+}
+.window .content hr{border:0;border-top:1px solid #c6d0d6}
+.window .content a{color:#315f80;text-decoration:underline}
+.window .content a:hover{color:#183d5a}
+.window .content table{border-collapse:collapse}
+.window .content th,.window .content td{padding:5px 8px;border:1px solid #c5d0d6}
+.window .content th{background:#dce5ea;text-align:left}
+
+/* Terminal: familiar Linux console framed by a desktop terminal emulator. */
+.window:has(.term) .content{background:#151d1a;padding:0}
+.term{
+  background:linear-gradient(145deg,#111a16,#0d1411);
+  color:#c7d7c9;
+  border-top:1px solid #293b31;
+  font-family:"DejaVu Sans Mono",Consolas,monospace;
+  font-size:12px;
+  line-height:1.7;
+  padding:14px 16px;
+}
+.term input{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:#e0eee2!important;
+  font:inherit!important;
+  caret-color:#d5e8d7;
+  min-height:0!important;
+  padding:0!important;
+}
+.term>div:first-child{color:#bdcfbf}
+.term>div:first-child:selection{background:#45634c}
+
+/* File manager: GTK location bar, Windows-style list/icon surface. */
+.window:has(.filegrid) .content{background:#f5f7f8}
+.filebar{
+  display:flex;align-items:center;
+  height:34px;padding:0 11px;
+  background:linear-gradient(#f7f8f9,#e1e7ea);
+  color:#506573;
+  border-bottom:1px solid #b5c2ca;
+}
+.filebar b{margin-left:5px;color:#304e63;font-weight:normal}
+.filegrid{
+  align-content:start;
+  min-height:180px;
+  background:linear-gradient(#fff,#f7f9fa);
+}
+.filetile{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  min-width:0;min-height:90px;
+  padding:11px 5px 8px;
+  border:1px solid transparent;
+  border-radius:2px;
+  color:#344b5b;
+  cursor:default;
+}
+.filetile:hover{background:#e5eff5;border:1px solid #b5cbd9}
+.filetile:active{background:#d7e7f1}
+.filetile svg{color:#4e718a}
+.filetile span{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.window:has(.filegrid) .status{background:#e6ecef}
+
+/* Browser chrome uses a Linux navigation toolbar with Windows XP-era buttons. */
+.window:has(.browserbody) .content{background:#f4f7f8}
+.window:has(.browserbody) .toolbar{
+  display:flex;align-items:center;
+  background:linear-gradient(#f5f7f8,#dce3e7);
+}
+.window:has(.browserbody) .toolbar button{
+  min-width:27px;padding:2px 8px;
+  font-size:12px;
+}
+.window:has(.browserbody) .address{
+  font-family:Tahoma,Arial,sans-serif;
+  box-shadow:inset 0 1px 2px #1c2b3615,0 1px #fff;
+}
+.browser-home{color:#304756}
+.browser-welcome{border-radius:2px}
+.browser-links .classicbtn{min-width:100px}
+
+/* Settings and About: classic control-panel grouping and information panels. */
+.window:has(#wall) .content>div,
+.window:has(.content h2) .content>div{
+  color:#344957;
+}
+.window:has(#wall) .content h3{margin-bottom:17px}
+.window:has(#wall) .content p{padding:7px 9px;margin:5px 0;border:1px solid #d0d9de;background:#f8fafb}
+.window:has(#wall) .content button{margin:7px 0}
+.window:has(.content h2) .content h2{font-size:22px}
+.window:has(.content h2) .content p{max-width:650px}
+.window:has(.content h2) .content p:nth-of-type(1){
+  display:inline-block;padding:4px 8px;background:#e0e9ee;border:1px solid #c3d0d7;
+}
+
+/* Paint: a tiny desktop graphics program, not a raw canvas page. */
+.window:has(canvas) .content{
+  display:flex;flex-direction:column;
+  padding:10px;
+  gap:7px;
+  background:#e4e9ec;
+}
+.window:has(canvas) .content>div:first-child{
+  color:#3d5668;
+  font-size:11px;
+  padding:0 2px 5px;
+  border-bottom:1px solid #c0cbd1;
+}
+.window:has(canvas) canvas{
+  display:block;
+  width:100%;
+  min-height:120px;
+  border:1px solid #8f9fa9!important;
+  background:#fff;
+  box-shadow:inset 0 1px 2px #00000012,0 1px #fff!important;
+  cursor:crosshair;
+}
+.window:has(canvas) .content>div:last-child{
+  display:flex;align-items:center;gap:7px;
+  min-height:30px;
+  padding:5px 7px;
+  border:1px solid #c2cdd3;
+  background:linear-gradient(#f5f7f8,#dce3e7);
+}
+
+/* Consistent status strips, separators, and scrollbars across every app. */
+.window .content::-webkit-scrollbar,.term::-webkit-scrollbar{width:13px;height:13px}
+.window .content::-webkit-scrollbar-track,.term::-webkit-scrollbar-track{background:#e1e7ea;border-left:1px solid #c1ccd2}
+.window .content::-webkit-scrollbar-thumb,.term::-webkit-scrollbar-thumb{
+  border:1px solid #a0afb8;
+  background:linear-gradient(90deg,#f8fafb,#cbd5db);
+}
+.window .content::-webkit-scrollbar-thumb:hover,.term::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#fff,#b9c9d2)}
+.window .status{font-family:Tahoma,Arial,sans-serif}
+.window .content :disabled{opacity:.58;cursor:default}
+@media(max-width:700px){
+  .window:has(canvas) .content{padding:7px}
+  .filegrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));padding:10px;gap:4px}
+  .window .content h2{font-size:19px}
+}
