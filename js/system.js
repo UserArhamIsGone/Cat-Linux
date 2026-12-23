@@ -1,5 +1,6 @@
 /* Cat Linux module entry point: connect the modular subsystems. */
 import {installKeyboardShortcuts} from './keyboard.js';
+import {navigateWithScramjet} from './scramjet-browser.js';
 import {installWindowObserver} from './window-manager.js';
 import {startClock} from './system-clock.js';
 import {formatClock} from './clock.js';
