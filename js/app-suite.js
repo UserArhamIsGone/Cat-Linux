@@ -2,6 +2,10 @@
 (()=>{
 'use strict';
 const $=(root,sel)=>sel===undefined?document.querySelector(root):root?.querySelector(sel);
+const storageGet=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch{return fallback}};
+const storageSet=(key,value)=>{try{localStorage.setItem(key,value)}catch{}}
+const themes={blue:'linear-gradient(145deg,#5d7d96,#42647f 38%,#1c3449)',green:'linear-gradient(145deg,#687b65,#405a43 48%,#263b2b)',slate:'linear-gradient(145deg,#78828a,#4b5963 48%,#29343c)',sand:'linear-gradient(145deg,#9b927e,#756c59 48%,#403b32)'};
+const applyWallpaper=value=>{const desktop=document.querySelector('#desktop');if(desktop&&themes[value])desktop.style.background=themes[value];};
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
 const button=(label,fn)=>{const b=make('button','',label);b.type='button';b.addEventListener('click',fn);return b};
 const enhanceFiles=w=>{
@@ -22,8 +26,8 @@ const enhanceFiles=w=>{
 const enhanceSettings=w=>{
  const content=$(w,'.content'),old=content.firstElementChild;if(!old||content.dataset.enhanced)return;content.dataset.enhanced='1';
  const layout=make('div','settings-layout'),nav=make('nav','settings-nav'),pane=make('section','settings-pane');
- const pages=[['Appearance',()=>{pane.replaceChildren(make('h3','','Appearance'));const group=make('div','settings-group');group.append(make('strong','','Desktop wallpaper'));const select=make('select');[['blue','Classic blue'],['green','Forest green'],['slate','Slate grey'],['sand','Warm sand']].forEach(([v,t])=>{const o=make('option','',t);o.value=v;select.append(o)});select.value=localStorage.getItem('catlinux-wallpaper')||'blue';select.addEventListener('change',()=>{const themes={blue:'linear-gradient(145deg,#5d7d96,#42647f 38%,#1c3449)',green:'linear-gradient(145deg,#687b65,#405a43 48%,#263b2b)',slate:'linear-gradient(145deg,#78828a,#4b5963 48%,#29343c)',sand:'linear-gradient(145deg,#9b927e,#756c59 48%,#403b32)'};$('#desktop').style.background=themes[select.value];localStorage.setItem('catlinux-wallpaper',select.value)});group.append(select,make('p','app-note','Changes apply immediately to the desktop.'));pane.append(group)}],
- ['Panel & clock',()=>{pane.replaceChildren(make('h3','','Panel & clock'));const group=make('div','settings-group');group.append(make('strong','','Clock format'));const label=make('label');const check=make('input');check.type='checkbox';check.checked=localStorage.getItem('catlinux-clock24')==='true';check.addEventListener('change',()=>{localStorage.setItem('catlinux-clock24',String(check.checked));window.dispatchEvent(new CustomEvent('catlinux:clock-format',{detail:check.checked}))});label.append(check,make('span','','Use 24-hour time'));group.append(label,make('p','app-note','The panel clock updates with this preference.'));pane.append(group)}],
+ const pages=[['Appearance',()=>{pane.replaceChildren(make('h3','','Appearance'));const group=make('div','settings-group');group.append(make('strong','','Desktop wallpaper'));const select=make('select');[['blue','Classic blue'],['green','Forest green'],['slate','Slate grey'],['sand','Warm sand']].forEach(([v,t])=>{const o=make('option','',t);o.value=v;select.append(o)});select.value=storageGet('catlinux-wallpaper','blue');select.addEventListener('change',()=>{applyWallpaper(select.value);storageSet('catlinux-wallpaper',select.value)});group.append(select,make('p','app-note','Changes apply immediately to the desktop.'));pane.append(group)}],
+ ['Panel & clock',()=>{pane.replaceChildren(make('h3','','Panel & clock'));const group=make('div','settings-group');group.append(make('strong','','Clock format'));const label=make('label');const check=make('input');check.type='checkbox';check.checked=storageGet('catlinux-clock24','false')==='true';check.addEventListener('change',()=>{storageSet('catlinux-clock24',String(check.checked));window.dispatchEvent(new CustomEvent('catlinux:clock-format',{detail:check.checked}))});label.append(check,make('span','','Use 24-hour time'));group.append(label,make('p','app-note','The panel clock updates with this preference.'));pane.append(group)}],
  ['About',()=>{pane.replaceChildren(make('h3','','System information'));const group=make('div','settings-group');['Cat Linux 2006','Desktop environment: Cat Desktop','Architecture: i386 (simulated)','Theme: Classic Blue / GTK 2'].forEach(t=>group.append(make('p','',t)));pane.append(group)}]];
  pages.forEach(([name,render],i)=>{const b=button(name,()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});if(!i)b.classList.add('active');nav.append(b)});
  layout.append(nav,pane);content.replaceChildren(layout);pages[0][1]();
@@ -56,7 +60,7 @@ const enhanceAbout=w=>{
 };
 const observe=()=>{
  const host=document.querySelector('#windows');if(!host)return;
- const scan=()=>host.querySelectorAll('.window').forEach(w=>{if(w.dataset.appSuite)return;const c=$(w,'.content');if(!c)return;w.dataset.appSuite='1';if($(c,'.filegrid'))enhanceFiles(w);else if($(c,'#wall'+w.dataset.id))enhanceSettings(w);else if($(c,'canvas'))enhancePaint(w);else if($(c,'.term'))enhanceTerminal(w);else if($(c,'h2'))enhanceAbout(w)});
+ const scan=()=>host.querySelectorAll('.window').forEach(w=>{if(w.dataset.appSuite)return;const c=$(w,'.content');if(!c)return;try{const title=$(w,'.wtitle')?.textContent||'';if($(c,'.filegrid'))enhanceFiles(w);else if(title==='System Settings'||$(c,'[id^="wall"]'))enhanceSettings(w);else if($(c,'canvas'))enhancePaint(w);else if($(c,'.term'))enhanceTerminal(w);else if(title==='About Cat Linux'||$(c,'h2'))enhanceAbout(w);else return;w.dataset.appSuite='1'}catch(error){console.error('Cat Linux app initialization failed:',error)}});
  new MutationObserver(scan).observe(host,{childList:true,subtree:true});scan();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
