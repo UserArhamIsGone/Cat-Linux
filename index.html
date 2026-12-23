@@ -55,6 +55,7 @@
 @media(max-width:650px){.window{left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px)}#icons{grid-template-rows:repeat(7,76px)}.deskicon{height:72px}#menuBtn{min-width:75px}.task{min-width:70px}}
 </style>
 <link rel="stylesheet" href="css/desktop-refinement.css">
+<link rel="stylesheet" href="css/app-suite.css">
 </head>
 <body>
 <div id="startup"><div class="brand">Cat Linux 2006 <span style="color:#879987">[i386]</span></div><div>Cat Linux bootloader 0.6.4</div><div>Loading initial ramdisk...</div><div>Detecting IDE devices... <span style="color:#9cad9c">hda hdb</span></div><div>Starting init sequence...</div><br><div>Press any key to continue <span class="cursor"></span></div></div>
@@ -103,6 +104,7 @@ window.addEventListener('load',()=>$('#startup').focus());
 function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
+<script src="js/app-suite.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/system.js"></script>
 </body>
