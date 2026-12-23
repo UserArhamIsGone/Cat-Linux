@@ -1,0 +1,78 @@
+
+/* Cat Linux 2006 — final desktop refinement */
+:root{color-scheme:light}
+#desktop{
+ background:
+  radial-gradient(ellipse at 78% 18%,#7695a8 0,transparent 34%),
+  radial-gradient(ellipse at 15% 92%,#203d56 0,transparent 48%),
+  linear-gradient(145deg,#52758d 0%,#345a76 42%,#1d354b 100%);
+}
+#desktop:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#dce8ef 4px,transparent 5px);
+}
+.wallpaper-mark{right:6vw;bottom:8vh;letter-spacing:-.075em;color:#eaf2f6;opacity:.105;text-shadow:2px 3px 0 #122b3d}
+#icons{z-index:1;grid-template-rows:repeat(6,minmax(76px,auto));gap:7px 12px}
+.deskicon{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;line-height:1.25;border-radius:2px;padding:7px 3px}
+.deskicon svg{width:36px;height:36px;margin-bottom:7px}
+.deskicon:hover,.deskicon.selected{background:#c9dfef30;border:1px dotted #eaf5ff;box-shadow:0 0 0 1px #183b53a0}
+#panel{
+ height:34px;padding:3px 6px;gap:5px;
+ background:linear-gradient(#f1f3f4 0%,#d5dade 46%,#aeb7be 100%);
+ border-top:1px solid #fff;box-shadow:0 -2px 7px #07172566;
+}
+#menuBtn{height:26px;min-width:96px;border-radius:2px;font-size:12px}
+#menuBtn:hover{background:linear-gradient(#fff,#d3e0e8);border-color:#405e73}
+#tasklist{gap:4px;padding:0 3px}
+.task{height:25px;max-width:220px;border-color:#8797a2;background:linear-gradient(#f7f8f9,#c4cdd3);box-shadow:inset 0 1px #fff}
+.task.active{border-color:#54748b;background:linear-gradient(#c8d9e4,#f7fafb);box-shadow:inset 0 1px 3px #71899a}
+#tray{height:25px;display:flex;align-items:center;justify-content:center;border-left:1px solid #8d9aa3;box-shadow:-1px 0 #f5f7f8;padding:0 10px}
+#clock{font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.window{
+ border:1px solid #344c5e;
+ outline:1px solid #c4d0d7;
+ box-shadow:2px 3px 0 #172b3a55,4px 7px 18px #07152170;
+}
+.titlebar{
+ height:28px;min-height:28px;
+ background:linear-gradient(#7897ad 0%,#456b87 45%,#31536e 100%);
+ border-bottom:1px solid #203d54;
+ padding-left:9px;
+}
+.window:not(.max) .titlebar{cursor:move}
+.wcontrols{gap:3px}
+.wcontrols button{
+ width:21px;height:19px;border:1px solid #d4dfe6;
+ border-radius:2px;box-shadow:inset 0 1px #fff8,0 1px 1px #172b3a55;
+}
+.wcontrols button:hover{filter:brightness(1.09)}
+.wcontrols button.close{background:linear-gradient(#f8e6e2,#c98278);border-color:#f2d1cc}
+.toolbar{background:linear-gradient(#f6f8f9,#d8e0e5);padding:4px 6px}
+.toolbar button,.classicbtn{border-radius:2px;box-shadow:inset 0 1px #fff}
+.address{border-radius:1px;box-shadow:inset 0 1px 2px #2537461c}
+#menu{
+ width:248px;padding:5px;
+ border:1px solid #405b70;
+ background:linear-gradient(90deg,#d8e1e7 0 42px,#f0f3f5 42px);
+ box-shadow:3px 4px 12px #07152188;
+}
+.menuhead{height:45px;padding:14px 11px;background:linear-gradient(90deg,#294c68,#7394aa);border:1px solid #a9bdcb}
+.menuitem{height:37px;padding-left:10px;border:1px solid transparent}
+.menuitem:hover{background:#c8dce9;border-color:#91afc2;outline:0}
+.menuitem svg{flex:none}
+.status{height:22px;background:linear-gradient(#f0f3f5,#e1e7ea);color:#536674}
+button:focus-visible,input:focus-visible,.deskicon:focus-visible,.menuitem:focus-visible{
+ outline:2px dotted #164e76;outline-offset:2px;
+}
+@media(max-width:700px){
+ #icons{grid-template-rows:repeat(5,76px);grid-auto-flow:column}
+ .window{left:5px!important;top:5px!important;width:calc(100% - 10px)!important;height:calc(100% - 10px)!important}
+ #menu{width:min(248px,calc(100vw - 12px))}
+ .task{min-width:62px;max-width:120px}
+ #tray{min-width:48px;padding:0 5px}
+}
+@media(max-height:480px){
+ #icons{grid-template-rows:repeat(3,68px);grid-auto-flow:column}
+ .deskicon{height:66px}
+ .window{top:3px!important;height:calc(100% - 36px)!important}
+}
