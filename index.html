@@ -98,7 +98,6 @@ $('#startup').addEventListener('keydown',startFromKey);
 $('#startup').addEventListener('pointerdown',startFromPointer);
 document.addEventListener('keydown',startFromKey);
 window.addEventListener('load',()=>$('#startup').focus());
-function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
 <script src="js/app-suite.js"></script>

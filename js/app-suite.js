@@ -64,7 +64,4 @@ const observe=()=>{
  new MutationObserver(scan).observe(host,{childList:true,subtree:true});scan();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
-window.addEventListener('catlinux:clock-format',e=>{const clock=$('#clock');if(clock)clock.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:!e.detail})});
-const applyClock=()=>{const clock=$('#clock');if(clock)clock.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:localStorage.getItem('catlinux-clock24')!=='true'})};
-setInterval(applyClock,15000);window.addEventListener('storage',applyClock);
 })();

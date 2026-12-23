@@ -1,2 +1,18 @@
 import {$} from './dom.js';
-export function startClock(){const clock=$('#clock');if(!clock)return;const update=()=>{clock.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};update();const timer=setInterval(update,15000);return()=>clearInterval(timer)}
+import {formatClock} from './clock.js';
+
+export function startClock(){
+  const clock=$('#clock');
+  if(!clock)return;
+  const readPreference=()=>{try{return localStorage.getItem('catlinux-clock24')==='true'}catch{return false}};
+  const update=()=>{
+    const use24=readPreference();
+    clock.textContent=formatClock(new Date(),use24);
+    clock.setAttribute('aria-label',use24?'24-hour clock':'12-hour clock');
+  };
+  update();
+  const timer=setInterval(update,1000);
+  window.addEventListener('catlinux:clock-format',update);
+  window.addEventListener('storage',update);
+  return()=>{clearInterval(timer);window.removeEventListener('catlinux:clock-format',update);window.removeEventListener('storage',update)};
+}
