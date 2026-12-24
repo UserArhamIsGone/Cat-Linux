@@ -1,0 +1,36 @@
+/* Cat Linux — restore the visual weight of classic GNOME 2 desktop icons. */
+#icons{
+ grid-template-rows:repeat(6,94px)!important;
+ gap:5px 10px!important;
+}
+.deskicon{
+ width:88px!important;
+ height:90px!important;
+ padding:5px 3px 4px!important;
+}
+.deskicon img.cat-asset-icon,
+.deskicon svg{
+ width:48px!important;
+ height:48px!important;
+ min-width:48px!important;
+ min-height:48px!important;
+ max-width:48px!important;
+ max-height:48px!important;
+ margin:0 auto 5px!important;
+ filter:drop-shadow(1px 2px 1px #14253699)!important;
+}
+.deskicon span{
+ max-width:84px!important;
+ padding:1px 3px!important;
+ line-height:1.2!important;
+ background:#172b3b40!important;
+}
+.deskicon:hover span,.deskicon.selected span{
+ background:#1b354c99!important;
+}
+@media(max-width:650px){
+ #icons{grid-template-rows:repeat(7,88px)!important}
+ .deskicon img.cat-asset-icon,.deskicon svg{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;
+ }
+}
