@@ -118,9 +118,7 @@
 </style>
 <link rel="stylesheet" href="css/gnome-panel-final.css?v=classic-4">
  <link rel="stylesheet" href="css/aero-gloss.css?v=gnome2-balanced-2">
- <link rel="stylesheet" href="css/gnome2-icon-scale.css?v=48px-classic-1">
-<link rel="stylesheet" href="css/accessibility-visibility.css?v=large-clear-1">
-</head>
+ <link rel="stylesheet" href="css/gnome2-icon-scale.css?v=48px-classic-1"></head>
 <body>
 <div id="startup"><div class="brand">Cat Linux <span style="color:#879987">[i386]</span></div><div>Cat Linux bootloader 0.6.4</div><div>Loading initial ramdisk...</div><div>Detecting IDE devices... <span style="color:#9cad9c">hda hdb</span></div><div>Starting init sequence...</div><br><div>Press any key to continue <span class="cursor"></span></div></div>
 <div id="boot"><div class="logo">Cat Linux <span style="font-size:14px;color:#aab8aa">i386</span></div><div id="bootlog"></div><div id="bootbar"><div id="bootfill"></div></div><div style="margin-top:12px;color:#829182">Starting desktop session...</div></div>
@@ -248,5 +246,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.dis
 <script src="js/app-suite.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/system.js"></script>
+
+<script>
+/* Optional large-UI accessibility mode. Alt+Shift+A toggles it; normal GNOME sizing stays the default. */
+(()=>{const key="cat-linux-large-ui";try{if(localStorage.getItem(key)==="1")document.documentElement.classList.add("accessibility-large")}catch(e){}
+document.addEventListener("keydown",e=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==="a"){e.preventDefault();const on=document.documentElement.classList.toggle("accessibility-large");try{localStorage.setItem(key,on?"1":"0")}catch(err){} }});
+})();
+</script>
 </body>
 </html>
