@@ -87,3 +87,7 @@
  color:#173c55;font-size:21px;font-weight:600;
 }
 @media(max-width:500px){.window.calculator-window .win7-calculator{padding:6px}.win7-calc-keys{gap:4px}}
+
+/* Windows 7 calculator layout fallback for standalone stylesheet loading. */
+.window.calculator-window .extra-app-root.extra-calculator{display:flex;flex-direction:column;gap:5px}
+.win7-calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:5px;flex:1;min-height:0}

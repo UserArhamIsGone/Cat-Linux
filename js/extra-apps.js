@@ -9,7 +9,7 @@ const status=(r,s='Ready')=>{const n=el('div','extra-status',s);r.append(n);retu
 const save=(name,data)=>{const u=URL.createObjectURL(new Blob([data],{type:'text/plain'})),a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const apps={
 calculator(r){
- r.classList.add('win7-calculator');
+ r.classList.add('extra-calculator','win7-calculator');
  const menu=el('div','win7-calc-menu');
  ['View','Edit','Help'].forEach(label=>menu.append(el('span','',label)));
  const expression=el('div','win7-calc-expression','');
@@ -22,15 +22,17 @@ calculator(r){
  const calculate=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b===0?NaN:a/b):b;
  const digit=v=>{if(current==='Cannot divide by zero'||waiting){current=v;waiting=false}else current=current==='0'?v:current+v;render()};
  const decimal=()=>{if(waiting){current='0.';waiting=false}else if(!current.includes('.'))current+='.';render()};
- const choose=op=>{const n=Number(current);if(stored!==null&&operator&&!waiting){const result=calculate(stored,n,operator);current=pretty(result);stored=Number(current)}else stored=n;operator=op;waiting=true;lastExpression=pretty(stored)+' '+op;render()};
- const equals=()=>{if(stored===null||!operator)return;const a=stored,b=Number(current),op=operator,result=calculate(a,b,op);lastExpression=pretty(a)+' '+op+' '+pretty(b)+' =';current=pretty(result);stored=null;operator=null;waiting=true;render()};
+ const choose=op=>{const n=Number(current);if(stored!==null&&operator&&!waiting){current=pretty(calculate(stored,n,operator));stored=Number(current)}else stored=n;operator=op;waiting=true;lastExpression=pretty(stored)+' '+op;render()};
+ const equals=()=>{if(stored===null||!operator)return;const left=stored,right=Number(current),op=operator;lastExpression=pretty(left)+' '+op+' '+pretty(right)+' =';current=pretty(calculate(left,right,op));stored=null;operator=null;waiting=true;render()};
  const clear=all=>{current='0';waiting=false;if(all){stored=null;operator=null;lastExpression=''}render()};
  const action=name=>{
   if(name==='back'){if(!waiting)current=current.length>1?current.slice(0,-1):'0';render()}
   else if(name==='ce')clear(false);
   else if(name==='clear')clear(true);
   else if(name==='sign'){if(current!=='0'&&current!=='Cannot divide by zero')current=current.startsWith('-')?current.slice(1):'-'+current;render()}
-  else if(name==='sqrt'){const n=Math.sqrt(Number(current));current=pretty(n);lastExpression='Square root';waiting=true;render()}
+  else if(name==='sqrt'){current=pretty(Math.sqrt(Number(current)));lastExpression='Square root';waiting=true;render()}
+  else if(name==='percent'){current=pretty(Number(current)/100);waiting=true;render()}
+  else if(name==='reciprocal'){current=pretty(1/Number(current));waiting=true;render()}
   else if(name==='equals')equals();
   else if(['+','−','×','÷'].includes(name))choose(name);
   else if(name==='decimal')decimal();
@@ -47,14 +49,20 @@ calculator(r){
  };
  ['MC','MR','MS','M+','M-'].forEach(name=>memory.append(btn(name,()=>memoryAction(name),'win7-calc-memory-key')));
  const rows=[
-  [['back','⌫'],['ce','CE'],['clear','C'],['sign','±']],
-  [['sqrt','√'],['7','7'],['8','8'],['9','9']],
-  [['÷','÷'],['4','4'],['5','5'],['6','6']],
-  [['×','×'],['1','1'],['2','2'],['3','3']],
-  [['−','−'],['0','0'],['decimal','.'],['+','+']]
+  [['back','←'],['ce','CE'],['clear','C'],['sign','±'],['sqrt','√']],
+  [['7','7'],['8','8'],['9','9'],['÷','/'],['percent','%']],
+  [['4','4'],['5','5'],['6','6'],['×','*'],['reciprocal','1/x']],
+  [['1','1'],['2','2'],['3','3'],['−','−']]
  ];
- rows.forEach(row=>row.forEach(([key,label])=>keys.append(btn(label,()=>action(key),['+','−','×','÷'].includes(key)?'win7-calc-key win7-calc-operator':'win7-calc-key'))));
- const equalsButton=btn('=',()=>action('equals'),'win7-calc-key win7-calc-equals');equalsButton.style.gridColumn='1 / -1';keys.append(equalsButton);
+ rows.forEach((row,rowIndex)=>row.forEach(([key,label],colIndex)=>{
+  const button=btn(label,()=>action(key),'win7-calc-key'+(['+','−','×','÷'].includes(key)?' win7-calc-operator':''));
+  button.style.gridRow=String(rowIndex+1);button.style.gridColumn=String(colIndex+1);keys.append(button);
+ }));
+ const zero=btn('0',()=>action('0'),'win7-calc-key');zero.style.gridRow='5';zero.style.gridColumn='1 / span 2';keys.append(zero);
+ const dot=btn('.',()=>action('decimal'),'win7-calc-key');dot.style.gridRow='5';dot.style.gridColumn='3';keys.append(dot);
+ const plus=btn('+',()=>action('+'),'win7-calc-key win7-calc-operator');plus.style.gridRow='5';plus.style.gridColumn='4';keys.append(plus);
+ const minus=keys.querySelector('.win7-calc-operator');
+ const equalsButton=btn('=',()=>action('equals'),'win7-calc-key win7-calc-equals');equalsButton.style.gridColumn='5';equalsButton.style.gridRow='4 / span 2';keys.append(equalsButton);
  r.append(menu,expression,display,memory,keys);
 },
 calendar(r){let m=new Date();m.setDate(1);const now=new Date(),h=el('h3','calendar-heading'),g=el('div','calendar-grid'),st=status(r,now.toDateString());const draw=()=>{h.textContent=m.toLocaleDateString(undefined,{month:'long',year:'numeric'});g.replaceChildren();['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>g.append(el('b','calendar-dayname',x)));const first=m.getDay(),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let i=0;i<first;i++)g.append(el('span','calendar-empty'));for(let d=1;d<=days;d++){const date=new Date(m.getFullYear(),m.getMonth(),d),b=btn(String(d),()=>st.textContent=date.toDateString(),'calendar-date');if(date.toDateString()===now.toDateString())b.classList.add('today');g.append(b)}};r.append(bar(btn('Previous',()=>{m.setMonth(m.getMonth()-1);draw()}),btn('Today',()=>{m=new Date(now.getFullYear(),now.getMonth(),1);draw()}),btn('Next',()=>{m.setMonth(m.getMonth()+1);draw()})),h,g);draw()},

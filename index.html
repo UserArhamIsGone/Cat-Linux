@@ -118,7 +118,29 @@
 </style>
 <link rel="stylesheet" href="css/gnome-panel-final.css?v=classic-4">
  <link rel="stylesheet" href="css/aero-gloss.css?v=gnome2-balanced-2">
- <link rel="stylesheet" href="css/gnome2-icon-scale.css?v=48px-classic-1"></head>
+ <link rel="stylesheet" href="css/gnome2-icon-scale.css?v=48px-classic-1">
+<style id="win7-calculator-final">
+.window.calculator-window{width:340px!important;height:438px!important;min-width:300px!important;min-height:400px!important;max-width:calc(100vw - 12px)!important;max-height:calc(100vh - 42px)!important;background:linear-gradient(#e8f2f8,#dce8ef)!important;border:1px solid #66869a!important}
+.window.calculator-window .titlebar{height:28px!important;min-height:28px!important;background:linear-gradient(#d9edf8 0%,#8fb8d0 16%,#4d819f 50%,#315d78 52%,#244b65 100%)!important;color:#fff!important;border-bottom:1px solid #274e68!important}
+.window.calculator-window .content{display:flex!important;overflow:hidden!important;padding:0!important;background:linear-gradient(#edf4f8,#e1ebf1)!important}
+.window.calculator-window .extra-app-root.extra-calculator{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:5px!important;width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:7px 9px 9px!important;overflow:hidden!important;background:linear-gradient(#edf4f8,#e2edf3)!important;color:#263f50!important;font:12px "Segoe UI",Tahoma,Arial,sans-serif!important}
+.win7-calc-menu{display:flex!important;align-items:center!important;gap:16px!important;flex:0 0 19px!important;height:19px!important;padding:0 2px!important;color:#243b4b!important;font:12px "Segoe UI",Tahoma,sans-serif!important}
+.win7-calc-menu span{cursor:default!important}
+.win7-calc-menu span:first-child{text-decoration:underline!important;text-underline-offset:2px}
+.win7-calc-expression{flex:0 0 14px!important;height:14px!important;padding:0 4px!important;text-align:right!important;color:#738693!important;font:10px "Segoe UI",Tahoma,sans-serif!important;overflow:hidden!important;white-space:nowrap!important}
+.win7-calc-display{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 54px!important;height:54px!important;min-height:54px!important;padding:4px 8px!important;border:1px solid #9babb5!important;border-radius:2px!important;background:linear-gradient(#fbfdfe,#fff 58%,#f4f9fb)!important;box-shadow:inset 0 1px 3px #536b7b24,0 1px #fff!important;color:#1e3545!important;font:30px "Segoe UI",Tahoma,sans-serif!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;overflow:hidden!important}
+.win7-calc-memory{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;flex:0 0 28px!important;height:28px!important}
+.win7-calc-memory-key,.win7-calc-key{box-sizing:border-box!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0 2px!important;border:1px solid #a4b3bd!important;border-radius:2px!important;background:linear-gradient(#fff 0%,#f4f8fa 48%,#dce7ed 100%)!important;color:#3b596d!important;font:16px "Segoe UI",Tahoma,sans-serif!important;box-shadow:inset 0 1px #fff,0 1px 1px #71869522!important;cursor:pointer!important}
+.win7-calc-memory-key{font-size:11px!important}
+.win7-calc-keys{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;gap:5px!important;flex:1 1 auto!important;min-height:0!important}
+.win7-calc-key:hover,.win7-calc-memory-key:hover{border-color:#6f9ab2!important;background:linear-gradient(#fff,#e7f4fa 54%,#cce3ef)!important}
+.win7-calc-key:active,.win7-calc-memory-key:active{background:linear-gradient(#c8dce8,#edf5f9)!important;box-shadow:inset 0 1px 3px #617b8c66!important}
+.win7-calc-operator{background:linear-gradient(#f8fbfc,#e7eff3 54%,#d5e2e9)!important}
+.win7-calc-equals{border-color:#7299b0!important;background:linear-gradient(#f7fcff,#dcecf5 52%,#c0dbe9)!important;color:#21465e!important;font-size:22px!important;font-weight:600!important}
+@media(max-width:500px){.window.calculator-window .extra-app-root.extra-calculator{padding:6px!important}.win7-calc-keys{gap:4px!important}}
+</style>
+
+</head>
 <body>
 <div id="startup"><div class="brand">Cat Linux <span style="color:#879987">[i386]</span></div><div>Cat Linux bootloader 0.6.4</div><div>Loading initial ramdisk...</div><div>Detecting IDE devices... <span style="color:#9cad9c">hda hdb</span></div><div>Starting init sequence...</div><br><div>Press any key to continue <span class="cursor"></span></div></div>
 <div id="boot"><div class="logo">Cat Linux <span style="font-size:14px;color:#aab8aa">i386</span></div><div id="bootlog"></div><div id="bootbar"><div id="bootfill"></div></div><div style="margin-top:12px;color:#829182">Starting desktop session...</div></div>
@@ -250,7 +272,7 @@ startup.addEventListener('click',()=>{if(startupIsVisible())beginBoot()});
 window.addEventListener('load',()=>startup.focus());
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
-<script src="js/extra-apps.js"></script>
+<script src="js/extra-apps.js?v=win7-standard-3"></script>
 <script src="js/app-suite.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/system.js"></script>
