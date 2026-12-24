@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#102b52"/><rect x="5" y="5" width="54" height="54" fill="#d4d0c8" stroke="#fff" stroke-width="2"/><path d="M15 26 17 12 28 20 Q32 18 36 20 L47 12 49 27 Q53 34 49 43 Q43 53 32 53 Q20 53 15 43Z" fill="#777" stroke="#222" stroke-width="2"/><path d="m18 25 2-8 7 7m19 1-2-8-7 7" fill="#aaa" stroke="#222" stroke-width="2"/><path d="M23 34h5m8 0h5" stroke="#111" stroke-width="3"/><path d="M29 42q3 3 6 0" fill="none" stroke="#222" stroke-width="2"/><path d="M7 56h50" stroke="#555" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cat Linux cat logo">
+  <defs>
+    <linearGradient id="frame" x2="0" y2="1"><stop stop-color="#183b68"/><stop offset="1" stop-color="#0b2345"/></linearGradient>
+    <linearGradient id="face" x2=".15" y2="1"><stop stop-color="#aeb3b3"/><stop offset="1" stop-color="#747c80"/></linearGradient>
+    <linearGradient id="inner" x2="0" y2="1"><stop stop-color="#d8dcda"/><stop offset="1" stop-color="#aeb5b4"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="1.2" fill="url(#frame)"/>
+  <rect x="4.5" y="4.5" width="55" height="55" fill="#f7f7f3" stroke="#d8dedf" stroke-width=".8"/>
+  <rect x="6.5" y="6.5" width="51" height="47.5" fill="#d7d6d0"/>
+  <path d="M14.2 26.4C13.2 20.4 14.1 13.5 16.3 10.2C20.8 12.5 25.5 16.2 28.5 19.1C30.7 18.4 33.3 18.4 35.5 19.1C38.5 16.2 43.2 12.5 47.7 10.2C49.9 13.5 50.8 20.4 49.8 26.4C52 30.2 53.1 34.5 52.6 39C51.4 48.1 42.9 53.1 32 53.1C21.1 53.1 12.6 48.1 11.4 39C10.9 34.5 12 30.2 14.2 26.4Z" fill="url(#face)" stroke="#303638" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M17 24.1C16.5 20.4 16.8 16.3 17.8 13.7C21.1 15.6 24.1 18 26.2 20.2L22.8 22.1C20.8 22.3 18.8 23 17 24.1Z" fill="url(#inner)" stroke="#454c4d" stroke-width=".9" stroke-linejoin="round"/>
+  <path d="M47 24.1C47.5 20.4 47.2 16.3 46.2 13.7C42.9 15.6 39.9 18 37.8 20.2L41.2 22.1C43.2 22.3 45.2 23 47 24.1Z" fill="url(#inner)" stroke="#454c4d" stroke-width=".9" stroke-linejoin="round"/>
+  <path d="M22 33.4C22 32.5 22.7 31.9 23.6 31.9H26.3C27.2 31.9 27.9 32.5 27.9 33.4C27.9 34.3 27.2 34.9 26.3 34.9H23.6C22.7 34.9 22 34.3 22 33.4Z" fill="#202729"/>
+  <path d="M36.1 33.4C36.1 32.5 36.8 31.9 37.7 31.9H40.4C41.3 31.9 42 32.5 42 33.4C42 34.3 41.3 34.9 40.4 34.9H37.7C36.8 34.9 36.1 34.3 36.1 33.4Z" fill="#202729"/>
+  <path d="M29.8 39.1Q32 37.8 34.2 39.1Q33.8 41 32 41Q30.2 41 29.8 39.1Z" fill="#343b3d"/>
+  <path d="M32 41C30.9 43 28.9 43.5 27.3 42.2M32 41C33.1 43 35.1 43.5 36.7 42.2" fill="none" stroke="#343b3d" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M7 56.3H57" stroke="#565955" stroke-width="2.2"/>
+  <path d="M5 5H59" stroke="#fff" stroke-opacity=".42" stroke-width=".7"/>
+</svg>
