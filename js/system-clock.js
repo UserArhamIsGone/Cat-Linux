@@ -10,7 +10,7 @@ export function startClock(){
   const showSeconds=read('clock-seconds','false')==='true';
   const visible=read('clock-visible','true')!=='false';
   const date=new Date();
-  clock.textContent=visible?date.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',...(showSeconds?{second:'2-digit'}:{}),hour12:!use24}):'';
+  clock.textContent=visible?formatClock(date,use24,showSeconds):'';
   clock.parentElement?.setAttribute('aria-hidden',String(!visible));
   clock.setAttribute('aria-label',use24?'24-hour clock':'12-hour clock');
  };
