@@ -24,7 +24,7 @@ calculator(r){
  const pretty=n=>{if(typeof n==='bigint')return formatBig(n);if(!Number.isFinite(n))return 'Error';if(Math.abs(n)>=1e15)return n.toExponential(8);return String(Number(n.toPrecision(12)))};
  const render=()=>{display.textContent=current;expression.textContent=lastExpression};
  const formatBig=n=>{let value=n;if(base!==10){const mask=(1n<<BigInt(bits))-1n;value=BigInt.asUintN(bits,value)&mask;return value.toString(base).toUpperCase()}return BigInt.asIntN(bits,value).toString(10)};
- const parseBig=()=>{try{return BigInt(current||'0')}catch{return 0n}};
+ const parseBig=()=>{try{const value=(current||'0').replace(/\s/g,'');return base===16?BigInt('0x'+value):base===8?BigInt('0o'+value):base===2?BigInt('0b'+value):BigInt(value)}catch{return 0n}};
  const digit=v=>{if(current==='Error'||waiting){current=v;waiting=false}else current=current==='0'?v:current+v;render()};
  const decimal=()=>{if(mode==='Programmer')return;if(waiting){current='0.';waiting=false}else if(!current.includes('.'))current+='.';render()};
  const calculate=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b===0?NaN:a/b):op==='^'?Math.pow(a,b):b;
@@ -62,8 +62,8 @@ calculator(r){
   keys.replaceChildren();extras.replaceChildren();keys.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';keys.style.gridTemplateRows='repeat(5,minmax(0,1fr))';
   if(mode==='Programmer'){
    win?.classList.add('calculator-programmer');win?.classList.remove('calculator-scientific');
-   const bases=el('div','win7-calc-base');[['HEX',16],['DEC',10],['OCT',8],['BIN',2]].forEach(([label,value])=>{const b=btn(label,()=>{base=value;bases.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));current=formatBig(parseBig());render()},'win7-calc-mode-option');if(base===value)b.classList.add('selected');bases.append(b)});
-   const widths=el('div','win7-calc-width');[['Qword',64],['Dword',32],['Word',16],['Byte',8]].forEach(([label,value])=>{const b=btn(label,()=>{bits=value;widths.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));current=formatBig(parseBig());render()},'win7-calc-mode-option');if(bits===value)b.classList.add('selected');widths.append(b)});
+   const bases=el('div','win7-calc-base');[['HEX',16],['DEC',10],['OCT',8],['BIN',2]].forEach(([label,value])=>{const b=btn(label,()=>{const oldValue=parseBig();base=value;current=formatBig(oldValue);bases.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));render()},'win7-calc-mode-option');if(base===value)b.classList.add('selected');bases.append(b)});
+   const widths=el('div','win7-calc-width');[['Qword',64],['Dword',32],['Word',16],['Byte',8]].forEach(([label,value])=>{const b=btn(label,()=>{const oldValue=parseBig();bits=value;widths.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));current=formatBig(oldValue);render()},'win7-calc-mode-option');if(bits===value)b.classList.add('selected');widths.append(b)});
    extras.append(bases,widths);
    const rows=[[['RoL','RoL'],['RoR','RoR'],['NOT','Not'],['AND','And'],['OR','Or']], [['7','7'],['8','8'],['9','9'],['Mod','Mod'],['XOR','Xor']], [['4','4'],['5','5'],['6','6'],['Lsh','Lsh'],['Rsh','Rsh']], [['1','1'],['2','2'],['3','3'],['−','−'],['×','×']], [['A','A'],['B','B'],['C','C'],['D','D'],['÷','÷']], [['E','E'],['F','F'],['0','0'],['+','+'],['=','=']]];
    keys.style.gridTemplateRows='repeat(6,minmax(0,1fr))';
@@ -94,7 +94,7 @@ calculator(r){
  drawKeys();render();
  const onKey=e=>{
   if(!r.isConnected||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(/^\d$/.test(e.key)){e.preventDefault();action(e.key)}
+  if(/^\d$/.test(e.key)||mode==='Programmer'&&/^[a-f]$/i.test(e.key)){e.preventDefault();action(e.key.toUpperCase())}
   else if(e.key==='.'||e.key===','){e.preventDefault();action('decimal')}
   else if(e.key==='Enter'||e.key==='='){e.preventDefault();action(mode==='Programmer'?'=':'equals')}
   else if(e.key==='Backspace'){e.preventDefault();action('back')}
