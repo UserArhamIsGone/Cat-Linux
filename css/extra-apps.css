@@ -21,3 +21,12 @@
 .stopwatch-readout{padding:18px;border:1px solid #c2cdd3;background:#fff;text-align:center;color:#27485e;font:36px "DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
 @media(max-width:500px){.extra-app-root{padding:8px}.extra-row{align-items:flex-start;flex-direction:column}.calc-key{min-height:42px}.calendar-date,.calendar-empty{min-height:32px}}
 @media print{#panel,#menu,.titlebar,.extra-toolbar{display:none!important}.window{box-shadow:none!important;border:0!important}}
+
+/* Calculator is a compact fixed-size utility window, not a maximizable workspace. */
+.window.calculator-window{width:340px;height:430px;min-width:300px;min-height:380px;max-width:calc(100vw - 16px);max-height:calc(100vh - 46px)}
+.window.calculator-window .content{display:flex;align-items:stretch;justify-content:center;overflow:auto}
+.window.calculator-window .extra-calculator{width:100%;max-width:none;margin:0;padding:12px;justify-content:center;gap:12px}
+.window.calculator-window .calc-display{height:62px;flex:none;font-size:25px}
+.window.calculator-window .calc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.window.calculator-window .calc-key{min-width:0;min-height:48px;border-radius:2px;font-size:17px}
+.window.calculator-window .calc-equals{font-weight:bold}
