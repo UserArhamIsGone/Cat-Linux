@@ -1,17 +1,39 @@
-/* Restrained GNOME 2 theme with a small Aero-era polish. */
-#gnome-top-panel{background:linear-gradient(180deg,#59666d,#424e55 42%,#333f46)!important;border-top:1px solid #aab8bd!important;border-bottom:1px solid #202a2f!important;box-shadow:0 1px 3px #17252b66,inset 0 1px 0 #ffffff38!important}
-#gnome-top-panel button:hover{background:linear-gradient(#ffffff25,#ffffff08)!important;border:1px solid #91aab8!important;box-shadow:inset 0 1px 0 #ffffff55!important}
-#panel{background:linear-gradient(180deg,#7a898e,#5b6b72 8%,#3e4c53)!important;border-top:1px solid #d1dadd!important;border-bottom:1px solid #26343a!important;box-shadow:0 -1px 2px #17252b66!important}
-#menuBtn{border:1px solid #536a73!important;border-radius:3px!important;background:linear-gradient(180deg,#e6ecec,#c5d0d2 48%,#9baeb3)!important;box-shadow:inset 0 1px 0 #ffffffcc,0 1px 1px #17252b66!important;text-shadow:0 1px #fff!important}
-#menuBtn:hover{background:linear-gradient(180deg,#f5f8f8,#d8e7eb 52%,#afc8d0)!important;box-shadow:inset 0 1px 0 #fff,0 0 4px #a8d5e866!important}
-.task{border:1px solid #596e77!important;border-radius:3px!important;background:linear-gradient(180deg,#dce5e7,#aebfc4)!important;box-shadow:inset 0 1px 0 #ffffffb8,0 1px 1px #17252b44!important}
-.task:hover{background:linear-gradient(#edf4f5,#c0d4da)!important}
-.task.active{background:linear-gradient(180deg,#d5e9f0,#8eafbf)!important;border-color:#496e80!important;box-shadow:inset 0 1px 0 #fff,0 0 3px #9bc8dc88!important}
-.window{border:1px solid #465d68!important;box-shadow:0 2px 7px #14232b88!important}
-.titlebar{background:linear-gradient(180deg,#9bb8c5,#7295a8 48%,#55788c)!important;border-bottom:1px solid #3f5f70!important;box-shadow:inset 0 1px 0 #ffffffaa!important;text-shadow:0 1px 1px #29495b!important}
-.titlebar:after{content:"";position:absolute;left:1px;right:1px;top:1px;height:30%;background:linear-gradient(#ffffff35,transparent);pointer-events:none}
-.titlebar .wtitle,.titlebar .wcontrols{position:relative;z-index:1}
-.wcontrols button,.toolbar button,.classicbtn{border:1px solid #9aaeb5!important;border-radius:3px!important;background:linear-gradient(180deg,#f3f6f6,#d3dddf 55%,#b4c2c6)!important;box-shadow:inset 0 1px 0 #fff,0 1px 1px #263b4522!important}
-.wcontrols button:hover,.toolbar button:hover,.classicbtn:hover{background:linear-gradient(#fff,#e3f0f3 55%,#c0d9e2)!important;border-color:#7899a8!important}
-.wcontrols button.close{background:linear-gradient(#f4e2df,#dba39c)!important;border-color:#a87872!important}
-.deskicon:hover,.deskicon.selected{background:#a9d6ed33!important;border:1px solid #d9f0fb88!important;box-shadow:inset 0 1px 0 #ffffff44!important}
+/* Soft GNOME 2 panel palette: subdued charcoal-sage, no glaring highlights. */
+#gnome-top-panel{
+ background:linear-gradient(180deg,#59645f 0%,#4b5652 48%,#414b47 100%)!important;
+ color:#f0f2ed!important;border-top:1px solid #78847d!important;
+ border-bottom:1px solid #303a35!important;
+ box-shadow:0 1px 3px #17201c66,inset 0 1px 0 #ffffff18!important;
+}
+#gnome-top-panel .gnome-panel-menus>button{color:#f0f2ed!important;text-shadow:0 1px 2px #202923!important}
+#gnome-top-panel .gnome-panel-menus>button:hover,
+#gnome-top-panel .gnome-panel-menus>button:focus-visible{
+ background:linear-gradient(#718079,#59665f)!important;border-color:#87958b!important;
+ box-shadow:inset 0 1px 0 #ffffff20!important;
+}
+#gnome-top-panel #clock,#gnome-top-panel .gnome-battery{color:#f0f2ed!important;text-shadow:0 1px 2px #202923!important}
+#panel{
+ background:linear-gradient(180deg,#59645f 0%,#4b5652 48%,#39443f 100%)!important;
+ border-top:1px solid #849087!important;border-bottom:1px solid #28322d!important;
+ box-shadow:0 -1px 3px #17201c55!important;
+}
+#menuBtn{
+ border:1px solid #68766d!important;border-radius:3px!important;
+ background:linear-gradient(180deg,#89958b,#707d73 52%,#5e6c63)!important;
+ color:#f4f5f0!important;text-shadow:0 1px 2px #344039!important;
+ box-shadow:inset 0 1px 0 #ffffff30,0 1px 1px #17252b55!important;
+}
+#menuBtn:hover{background:linear-gradient(180deg,#9aa69b,#7e8c81 52%,#68776d)!important;box-shadow:inset 0 1px 0 #ffffff38!important}
+.task{
+ border:1px solid #68776e!important;border-radius:3px!important;
+ background:linear-gradient(180deg,#77847a,#626f66)!important;
+ color:#f0f2ed!important;text-shadow:0 1px 2px #26322a!important;
+ box-shadow:inset 0 1px 0 #ffffff20,0 1px 1px #17252b44!important;
+}
+.task:hover{background:linear-gradient(#879489,#6d7c71)!important}
+.task.active{
+ background:linear-gradient(180deg,#8b9a8f,#718477)!important;
+ color:#fff!important;border-color:#a2b0a4!important;
+ box-shadow:inset 0 1px 0 #ffffff38,0 0 2px #25382c66!important;
+}
+}
