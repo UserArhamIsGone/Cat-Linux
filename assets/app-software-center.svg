@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><defs>
-<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".18" stop-color="#e8eef1"/><stop offset=".55" stop-color="#b8c5cb"/><stop offset="1" stop-color="#8798a2"/></linearGradient>
-<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#d9e0d8"/></linearGradient>
-<linearGradient id="button" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#dce4e8"/><stop offset="1" stop-color="#a8b6be"/></linearGradient>
-<linearGradient id="screen" x2="0" y2="1"><stop stop-color="#d9ebd9"/><stop offset="1" stop-color="#9db8a4"/></linearGradient>
-<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#a9d2e8"/><stop offset=".48" stop-color="#5f98bd"/><stop offset="1" stop-color="#315c7c"/></linearGradient>
-<linearGradient id="green" x2="0" y2="1"><stop stop-color="#c1dfad"/><stop offset=".5" stop-color="#78a96e"/><stop offset="1" stop-color="#47744e"/></linearGradient>
-<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#e3bd69"/><stop offset="1" stop-color="#b58a42"/></linearGradient>
-<linearGradient id="red" x2="0" y2="1"><stop stop-color="#f2b0a6"/><stop offset=".5" stop-color="#c96b61"/><stop offset="1" stop-color="#91433e"/></linearGradient>
-<linearGradient id="folder" x2="0" y2="1"><stop stop-color="#ffe6a0"/><stop offset="1" stop-color="#c99b4d"/></linearGradient>
-<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e7c98a"/><stop offset="1" stop-color="#a77a3e"/></linearGradient>
-<linearGradient id="dark" x2="0" y2="1"><stop stop-color="#526d61"/><stop offset=".2" stop-color="#293e35"/><stop offset="1" stop-color="#14251f"/></linearGradient>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d9f0f5"/><stop offset="1" stop-color="#83b3c5"/></linearGradient>
-<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#f5ffff" stop-opacity=".9"/><stop offset="1" stop-color="#73b1ca" stop-opacity=".8"/></linearGradient>
-<linearGradient id="fur" x2="0" y2="1"><stop stop-color="#aeb7b7"/><stop offset="1" stop-color="#59656b"/></linearGradient>
-</defs><g stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="7" width="34" height="34" rx="5" fill="url(#green)" stroke="#42634b"/><path d="M14 17h20v17H14Z" fill="url(#paper)" stroke="#647b6c"/><path d="M19 13v9m10-9v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M19 26h10m-10 4h7" stroke="#91a7a0" stroke-width="1.5"/></g><path d="M8 7h32" stroke="#fff" stroke-width="1.2" opacity=".3" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="32" rx="3" fill="#e5eee7" stroke="#52665b" stroke-width="2"/><path d="M24 15v18m-9-9h18" stroke="#4e805e" stroke-width="4" stroke-linecap="round"/></svg>
