@@ -8,7 +8,55 @@ const panel=(r,h,d)=>{const n=el('section','extra-panel');n.append(el('h3','',h)
 const status=(r,s='Ready')=>{const n=el('div','extra-status',s);r.append(n);return n};
 const save=(name,data)=>{const u=URL.createObjectURL(new Blob([data],{type:'text/plain'})),a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const apps={
-calculator(r){r.classList.add('extra-calculator');const d=field('text','0');d.readOnly=true;d.className='calc-display';let x='';const g=el('div','calc-grid');['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C','⌫','(',')'].forEach(k=>g.append(btn(k,()=>{if(k==='C')x='';else if(k==='⌫')x=x.slice(0,-1);else if(k==='='){try{const s=x.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-');if(!/^[0-9+\-*/().\s]+$/.test(s))throw 0;const v=Function('"use strict";return ('+s+')')();if(!Number.isFinite(v))throw 0;x=String(Number(v.toPrecision(12)))}catch{x='Error'}}else x+=k;d.value=x||'0'},k==='='?'calc-key calc-equals':'calc-key')));r.append(d,g)},
+calculator(r){
+ r.classList.add('win7-calculator');
+ const menu=el('div','win7-calc-menu');
+ ['View','Edit','Help'].forEach(label=>menu.append(el('span','',label)));
+ const expression=el('div','win7-calc-expression','');
+ const display=el('div','win7-calc-display','0');
+ const memory=el('div','win7-calc-memory');
+ const keys=el('div','win7-calc-keys');
+ let current='0',stored=null,operator=null,waiting=false,memoryValue=0,lastExpression='';
+ const pretty=n=>{if(!Number.isFinite(n))return 'Cannot divide by zero';if(Math.abs(n)>=1e15)return n.toExponential(8);return String(Number(n.toPrecision(12)))};
+ const render=()=>{display.textContent=current;expression.textContent=lastExpression};
+ const calculate=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b===0?NaN:a/b):b;
+ const digit=v=>{if(current==='Cannot divide by zero'||waiting){current=v;waiting=false}else current=current==='0'?v:current+v;render()};
+ const decimal=()=>{if(waiting){current='0.';waiting=false}else if(!current.includes('.'))current+='.';render()};
+ const choose=op=>{const n=Number(current);if(stored!==null&&operator&&!waiting){const result=calculate(stored,n,operator);current=pretty(result);stored=Number(current)}else stored=n;operator=op;waiting=true;lastExpression=pretty(stored)+' '+op;render()};
+ const equals=()=>{if(stored===null||!operator)return;const a=stored,b=Number(current),op=operator,result=calculate(a,b,op);lastExpression=pretty(a)+' '+op+' '+pretty(b)+' =';current=pretty(result);stored=null;operator=null;waiting=true;render()};
+ const clear=all=>{current='0';waiting=false;if(all){stored=null;operator=null;lastExpression=''}render()};
+ const action=name=>{
+  if(name==='back'){if(!waiting)current=current.length>1?current.slice(0,-1):'0';render()}
+  else if(name==='ce')clear(false);
+  else if(name==='clear')clear(true);
+  else if(name==='sign'){if(current!=='0'&&current!=='Cannot divide by zero')current=current.startsWith('-')?current.slice(1):'-'+current;render()}
+  else if(name==='sqrt'){const n=Math.sqrt(Number(current));current=pretty(n);lastExpression='Square root';waiting=true;render()}
+  else if(name==='equals')equals();
+  else if(['+','−','×','÷'].includes(name))choose(name);
+  else if(name==='decimal')decimal();
+  else if(/^\d$/.test(name))digit(name);
+ };
+ const memoryAction=name=>{
+  const n=Number(current);
+  if(name==='MC')memoryValue=0;
+  if(name==='MR'){current=pretty(memoryValue);waiting=true}
+  if(name==='MS')memoryValue=n;
+  if(name==='M+')memoryValue+=n;
+  if(name==='M-')memoryValue-=n;
+  render();
+ };
+ ['MC','MR','MS','M+','M-'].forEach(name=>memory.append(btn(name,()=>memoryAction(name),'win7-calc-memory-key')));
+ const rows=[
+  [['back','⌫'],['ce','CE'],['clear','C'],['sign','±']],
+  [['sqrt','√'],['7','7'],['8','8'],['9','9']],
+  [['÷','÷'],['4','4'],['5','5'],['6','6']],
+  [['×','×'],['1','1'],['2','2'],['3','3']],
+  [['−','−'],['0','0'],['decimal','.'],['+','+']]
+ ];
+ rows.forEach(row=>row.forEach(([key,label])=>keys.append(btn(label,()=>action(key),['+','−','×','÷'].includes(key)?'win7-calc-key win7-calc-operator':'win7-calc-key'))));
+ const equalsButton=btn('=',()=>action('equals'),'win7-calc-key win7-calc-equals');equalsButton.style.gridColumn='1 / -1';keys.append(equalsButton);
+ r.append(menu,expression,display,memory,keys);
+},
 calendar(r){let m=new Date();m.setDate(1);const now=new Date(),h=el('h3','calendar-heading'),g=el('div','calendar-grid'),st=status(r,now.toDateString());const draw=()=>{h.textContent=m.toLocaleDateString(undefined,{month:'long',year:'numeric'});g.replaceChildren();['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>g.append(el('b','calendar-dayname',x)));const first=m.getDay(),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let i=0;i<first;i++)g.append(el('span','calendar-empty'));for(let d=1;d<=days;d++){const date=new Date(m.getFullYear(),m.getMonth(),d),b=btn(String(d),()=>st.textContent=date.toDateString(),'calendar-date');if(date.toDateString()===now.toDateString())b.classList.add('today');g.append(b)}};r.append(bar(btn('Previous',()=>{m.setMonth(m.getMonth()-1);draw()}),btn('Today',()=>{m=new Date(now.getFullYear(),now.getMonth(),1);draw()}),btn('Next',()=>{m.setMonth(m.getMonth()+1);draw()})),h,g);draw()},
 notes(r){const a=el('textarea','extra-editor');a.placeholder='Write a note…';a.value=localStorage.getItem('catlinux-notes')||'';const s=status(r,'Notes are stored in this browser.');r.append(bar(btn('Save',()=>{localStorage.setItem('catlinux-notes',a.value);s.textContent='Saved locally.'}),btn('Download',()=>save('cat-linux-notes.txt',a.value)),btn('Clear',()=>{a.value='';localStorage.removeItem('catlinux-notes');s.textContent='Cleared.'})),a)},
 music(r){const p=panel(r,'Local Music Player','Select an audio file from your device. It is not uploaded.');const f=field('file');f.accept='audio/*';const a=el('audio','extra-audio');a.controls=true;const t=el('p','extra-muted','No track selected');f.onchange=()=>{if(f.files[0]){a.src=URL.createObjectURL(f.files[0]);t.textContent=f.files[0].name}};p.append(f,t,a)},
@@ -29,5 +77,5 @@ help(r){const p=panel(r,'Cat Linux Help','Quick reference for the desktop.');[['
 stopwatch(r){const p=panel(r,'Stopwatch','Elapsed-time counter.');const read=el('div','stopwatch-readout','00:00.0');let start=0,elapsed=0,timer=null;const paint=()=>{const ms=elapsed+(timer?Date.now()-start:0);read.textContent=String(Math.floor(ms/60000)).padStart(2,'0')+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+Math.floor(ms/100)%10};p.append(read,bar(btn('Start',()=>{if(!timer){start=Date.now();timer=setInterval(paint,100)}}),btn('Pause',()=>{if(timer){elapsed+=Date.now()-start;clearInterval(timer);timer=null;paint()}}),btn('Reset',()=>{if(timer)clearInterval(timer);timer=null;elapsed=0;paint()})))},
 'file-search'(r){const p=panel(r,'File Search','Search sample entries in the simulated home folder.');const f=field('search');f.placeholder='Search files…';const l=el('div','extra-list'),entries=['Desktop','Documents','Downloads','Pictures','Music','Videos','readme.txt','notes.txt','welcome.html','projects'];const draw=()=>{l.replaceChildren();const hits=entries.filter(x=>x.toLowerCase().includes(f.value.toLowerCase()));hits.forEach(x=>l.append(el('div','extra-row',x)));if(!hits.length)l.append(el('p','extra-muted','No matching items.'))};f.oninput=draw;p.append(f,l);draw()}
 };
-window.initCatExtraApp=(id,w)=>{const r=q(w,'.extra-app-root');if(!r||!apps[id])return;try{apps[id](r,w)}catch(e){r.textContent='Application error: '+e.message;console.error('Cat Linux app:',e)}if(!r.querySelector('.extra-status'))status(r)};
+window.initCatExtraApp=(id,w)=>{const r=q(w,'.extra-app-root');if(!r||!apps[id])return;try{apps[id](r,w)}catch(e){r.textContent='Application error: '+e.message;console.error('Cat Linux app:',e)}if(id!=='calculator'&&!r.querySelector('.extra-status'))status(r)};
 })();

@@ -22,11 +22,68 @@
 @media(max-width:500px){.extra-app-root{padding:8px}.extra-row{align-items:flex-start;flex-direction:column}.calc-key{min-height:42px}.calendar-date,.calendar-empty{min-height:32px}}
 @media print{#panel,#menu,.titlebar,.extra-toolbar{display:none!important}.window{box-shadow:none!important;border:0!important}}
 
-/* Calculator is a compact fixed-size utility window, not a maximizable workspace. */
-.window.calculator-window{width:340px;height:430px;min-width:300px;min-height:380px;max-width:calc(100vw - 16px);max-height:calc(100vh - 46px)}
-.window.calculator-window .content{display:flex;align-items:stretch;justify-content:center;overflow:auto}
-.window.calculator-window .extra-calculator{width:100%;max-width:none;margin:0;padding:12px;justify-content:center;gap:12px}
-.window.calculator-window .calc-display{height:62px;flex:none;font-size:25px}
-.window.calculator-window .calc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.window.calculator-window .calc-key{min-width:0;min-height:48px;border-radius:2px;font-size:17px}
-.window.calculator-window .calc-equals{font-weight:bold}
+
+
+/* Windows 7 Standard Calculator appearance, contained within the Cat Linux window. */
+.window.calculator-window{
+ width:340px;height:438px;min-width:300px;min-height:400px;
+ background:linear-gradient(180deg,#eaf3f8 0%,#d8e6ef 100%);
+ border:1px solid #56788e;box-shadow:0 5px 18px #07152166,inset 0 0 0 1px #ffffffa8;
+}
+.window.calculator-window .titlebar{
+ min-height:29px;padding:4px 7px;
+ background:linear-gradient(180deg,#dcecf5 0%,#8fb5ce 13%,#4c7d9c 48%,#315c78 52%,#244b66 100%);
+ border-bottom:1px solid #244a63;color:#fff;text-shadow:0 1px 2px #18364b;
+}
+.window.calculator-window .wcontrols button{
+ width:22px;height:19px;border:1px solid #7695a8;border-radius:2px;
+ background:linear-gradient(#f7fbfd,#c4d9e5);color:#29485b;box-shadow:inset 0 1px #fff;
+}
+.window.calculator-window .wcontrols button.close{
+ background:linear-gradient(#f8d4cf,#df796e 55%,#c94c43);border-color:#9e3f39;color:#fff;
+}
+.window.calculator-window .content{background:linear-gradient(180deg,#edf4f8,#e2edf3);padding:0;overflow:hidden}
+.window.calculator-window .extra-calculator{width:100%;height:100%;max-width:none;margin:0;padding:0;display:flex;flex-direction:column}
+.window.calculator-window .win7-calculator{
+ width:100%;height:100%;padding:7px 9px 10px;gap:7px;overflow:hidden;
+ background:linear-gradient(180deg,#edf4f8 0%,#e4eef4 100%);
+ color:#243c4d;font:12px "Segoe UI",Tahoma,Arial,sans-serif;
+}
+.win7-calc-menu{height:22px;display:flex;align-items:center;gap:19px;padding:0 3px;color:#243c4d;font:12px "Segoe UI",Tahoma,sans-serif}
+.win7-calc-menu span:first-child{text-decoration:underline;text-underline-offset:2px}
+.win7-calc-expression{height:18px;flex:none;text-align:right;padding:1px 4px;color:#718594;font:11px "Segoe UI",Tahoma,sans-serif;overflow:hidden;white-space:nowrap}
+.win7-calc-display{
+ height:53px;min-height:53px;flex:none;display:flex;align-items:center;justify-content:flex-end;
+ padding:4px 8px;border:1px solid #9aabb6;border-radius:2px;
+ background:linear-gradient(180deg,#f9fcfd,#fff 55%,#f5fafc);
+ box-shadow:inset 0 1px 3px #64798724,0 1px 0 #fff;
+ color:#182f40;font:30px "Segoe UI",Tahoma,sans-serif;font-weight:400;
+ font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap;
+}
+.win7-calc-memory{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;height:27px;flex:none}
+.win7-calc-memory-key{
+ min-width:0;border:1px solid #a7b8c3;border-radius:2px;
+ background:linear-gradient(180deg,#f7fbfd 0%,#e5eff4 48%,#d5e3eb 100%);
+ color:#38566b;font:11px "Segoe UI",Tahoma,sans-serif;
+ box-shadow:inset 0 1px #fff,0 1px 1px #fff;
+}
+.win7-calc-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:5px;flex:1;min-height:0}
+.win7-calc-key{
+ min-width:0;min-height:0;border:1px solid #9eafb9;border-radius:2px;
+ background:linear-gradient(180deg,#ffffff 0%,#f3f8fa 47%,#dce8ee 100%);
+ color:#244257;font:17px "Segoe UI",Tahoma,sans-serif;
+ box-shadow:inset 0 1px 0 #fff,0 1px 1px #9fb0bb55;
+}
+.win7-calc-key:hover,.win7-calc-memory-key:hover{
+ border-color:#6b9ab7;background:linear-gradient(#fff,#e2f2fa 55%,#c7e3f2);
+ box-shadow:inset 0 1px 0 #fff,0 0 3px #79b4d466;
+}
+.win7-calc-key:active,.win7-calc-memory-key:active{
+ background:linear-gradient(#c8dce8,#edf5f9);box-shadow:inset 0 1px 3px #617b8c66;
+}
+.win7-calc-operator{background:linear-gradient(#f8fbfc,#e5eef3 55%,#d2e1e9);font-size:16px}
+.win7-calc-equals{
+ border-color:#6e9bb6;background:linear-gradient(180deg,#f5fbfe,#d8eaf4 55%,#b7d6e7);
+ color:#173c55;font-size:21px;font-weight:600;
+}
+@media(max-width:500px){.window.calculator-window .win7-calculator{padding:6px}.win7-calc-keys{gap:4px}}
