@@ -1,0 +1,276 @@
+/* Cat Linux — GNOME 2 / Clearlooks desktop refinement. */
+:root{
+ --gnome-panel:#343a3e;--gnome-panel-light:#555d62;--gnome-edge:#202529;
+ --gnome-blue:#557f9d;--gnome-blue-deep:#345c78;--gnome-orange:#d58b35;
+ --gnome-face:#e8e8e7;--gnome-ink:#292d30;
+}
+html,body{font-family:"DejaVu Sans",Tahoma,Arial,sans-serif}
+#desktop:before{
+ content:"Applications     Places     System";
+ height:25px;padding-left:10px;
+ font:11px/25px "DejaVu Sans",Tahoma,sans-serif;
+ letter-spacing:0;color:#f0f0ef;
+ background:linear-gradient(#555b5e,#3e4448 55%,#303639);
+ border-top:1px solid #70777a;border-bottom:1px solid #1e2427;
+ box-shadow:0 1px 3px #0008;
+}
+#desktop{
+ background:
+  radial-gradient(ellipse at 70% 20%,#b2c4c9 0,transparent 33%),
+  linear-gradient(135deg,#819da4 0%,#617f8a 34%,#405f6c 70%,#2b4654 100%)!important;
+}
+#desktop:after{inset:26px 0 0;background:linear-gradient(135deg,#ffffff08,transparent 48%,#0d202b25)}
+#icons{top:38px!important}
+#panel{
+ height:34px!important;padding:3px 6px!important;gap:5px!important;
+ background:linear-gradient(#555b5e,#42484c 48%,#303639)!important;
+ border-top:1px solid #777d80!important;border-bottom:1px solid #1d2225!important;
+ box-shadow:0 -1px 4px #0008!important;
+}
+#menuBtn{
+ min-width:112px!important;height:27px!important;gap:7px!important;
+ padding:0 9px!important;border:1px solid #252b2e!important;border-radius:3px!important;
+ background:linear-gradient(#747c80,#535a5e 48%,#41474a)!important;
+ color:#f5f5f2!important;font: bold 11px "DejaVu Sans",Tahoma,sans-serif!important;
+ box-shadow:inset 0 1px #ffffff3b,0 1px 1px #0008!important;
+}
+#menuBtn:hover{background:linear-gradient(#858d90,#626a6e 50%,#4b5256)!important}
+#menuBtn:active{background:linear-gradient(#343a3e,#555d61)!important;box-shadow:inset 0 2px 4px #0008!important}
+.catmark{
+ width:18px!important;height:18px!important;flex:none!important;
+ border:1px solid #e3b06b!important;border-radius:3px!important;
+ background:linear-gradient(#edb75f,#c47b2e)!important;
+ color:#fff!important;font:bold 11px/16px "DejaVu Sans",Tahoma!important;
+ box-shadow:inset 0 1px #fff8,0 1px 1px #0007!important;
+}
+#tasklist{gap:4px!important}
+.task{
+ height:26px!important;min-width:108px!important;
+ border:1px solid #272d30!important;border-radius:3px!important;
+ background:linear-gradient(#626a6e,#4c5357 55%,#3d4448)!important;
+ color:#eceeed!important;font:11px "DejaVu Sans",Tahoma,sans-serif!important;
+ box-shadow:inset 0 1px #ffffff20!important;
+}
+.task.active{
+ background:linear-gradient(#849da9,#637f8e 48%,#506b7a)!important;
+ border-color:#273c47!important;color:#fff!important;
+ box-shadow:inset 0 1px #ffffff55,0 0 0 1px #91a8b355!important;
+}
+#tray{height:26px!important;border-left:1px solid #22282b!important;box-shadow:-1px 0 #ffffff24!important}
+#clock{font:11px "DejaVu Sans",Tahoma,sans-serif!important;color:#f0f1ef!important}
+#menu{
+ box-sizing:border-box!important;
+ display:none;
+ position:fixed!important;left:5px!important;bottom:34px!important;
+ width:286px!important;max-width:calc(100vw - 10px)!important;
+ max-height:calc(100vh - 48px)!important;
+ padding:5px!important;gap:4px!important;
+ overflow:hidden!important;
+ flex-direction:column!important;
+ border:1px solid #252c30!important;border-radius:4px!important;
+ background:linear-gradient(90deg,#d6dadd 0 49px,#f0f1ef 49px 100%)!important;
+ box-shadow:2px 4px 15px #000a, inset 0 1px #ffffff!important;
+ transform-origin:bottom left;
+}
+#menu[style*="display: block"]{
+ display:flex!important;
+ animation:gnome-menu-scroll-in 260ms cubic-bezier(.18,.72,.22,1) both;
+}
+@keyframes gnome-menu-scroll-in{
+ 0%{opacity:0;transform:translateY(24px) scaleY(.88);clip-path:inset(100% 0 0 0)}
+ 72%{opacity:1;transform:translateY(-2px) scaleY(1.015);clip-path:inset(0)}
+ 100%{opacity:1;transform:translateY(0) scaleY(1);clip-path:inset(0)}
+}
+.menuhead{
+ box-sizing:border-box!important;flex:none!important;
+ height:47px!important;min-height:47px!important;margin:0!important;
+ padding:0 12px!important;display:flex!important;align-items:center!important;
+ border:1px solid #344b58!important;border-radius:2px!important;
+ background:linear-gradient(#7794a4,#527589 48%,#3c6177)!important;
+ color:#fff!important;font:bold 12px "DejaVu Sans",Tahoma,sans-serif!important;
+ text-shadow:0 1px 1px #1b3442!important;
+ box-shadow:inset 0 1px #ffffff55!important;
+}
+#menuitems{
+ display:block!important;flex:1 1 auto!important;min-height:0!important;
+ max-height:calc(100vh - 112px)!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ scrollbar-width:thin!important;scrollbar-color:#89969c #dce0e1!important;
+ scroll-behavior:smooth!important;
+ padding:2px 3px 3px 52px!important;
+}
+#menuitems::-webkit-scrollbar{width:10px}
+#menuitems::-webkit-scrollbar-track{background:#dce0e1;border-left:1px solid #c4cbce}
+#menuitems::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#aab4b8,#7e8b91);border:1px solid #6c797f;border-radius:5px}
+#menuitems .menuitem{
+ box-sizing:border-box!important;min-height:35px!important;height:35px!important;
+ margin:1px 0!important;padding:3px 7px!important;gap:9px!important;
+ border:1px solid transparent!important;border-radius:2px!important;
+ color:#303638!important;font:11px "DejaVu Sans",Tahoma,sans-serif!important;
+}
+#menuitems .menuitem:hover,#menuitems .menuitem:focus{
+ background:linear-gradient(#dbe8ee,#c4d8e2)!important;
+ border-color:#9eb8c5!important;outline:0!important;
+ box-shadow:inset 0 1px #fff!important;
+}
+#menuitems .menuitem:active{background:#b2cbd8!important}
+#menuitems .menuitem img.cat-asset-icon,#menuitems .menuitem svg{
+ width:27px!important;height:27px!important;filter:drop-shadow(0 1px 1px #0003)!important;
+}
+#menu>.menuitem[data-app="shutdown"]{
+ box-sizing:border-box!important;flex:none!important;
+ height:34px!important;min-height:34px!important;margin:2px 0 0!important;
+ padding:4px 8px 4px 55px!important;
+ border:0!important;border-top:1px solid #c2c9cb!important;border-radius:0!important;
+ color:#42494c!important;font:11px "DejaVu Sans",Tahoma,sans-serif!important;
+}
+#menu>.menuitem[data-app="shutdown"]:hover{background:#d6e2e7!important}
+.window{
+ border:1px solid #343c40!important;border-radius:4px 4px 2px 2px!important;
+ background:#e8e9e7!important;
+ box-shadow:2px 3px 0 #14242d55,3px 7px 17px #06121b88!important;
+}
+.titlebar{
+ height:27px!important;min-height:27px!important;
+ padding:0 5px 0 9px!important;
+ background:linear-gradient(#91aab8 0%,#718f9f 18%,#55778b 52%,#3c6178 100%)!important;
+ border-bottom:1px solid #294b60!important;
+ box-shadow:inset 0 1px #ffffff80!important;
+ font:bold 11px "DejaVu Sans",Tahoma,sans-serif!important;
+}
+.wtitle{font:bold 11px "DejaVu Sans",Tahoma,sans-serif!important;text-shadow:0 1px #243e4b!important}
+.wcontrols button{
+ width:19px!important;height:18px!important;border:1px solid #455f6e!important;
+ border-radius:3px!important;background:linear-gradient(#f7f8f7,#d5dcde 52%,#b6c2c7)!important;
+ color:#34474f!important;box-shadow:inset 0 1px #fff!important;
+}
+.wcontrols button.close{
+ background:linear-gradient(#f8e7e3,#e3b2a8 55%,#c77e72)!important;
+ border-color:#88564f!important;color:#552b27!important;
+}
+.content{background:#ededeb!important;color:#303638!important}
+.toolbar,.app-toolbar{
+ background:linear-gradient(#f7f8f6,#e0e3e1)!important;
+ border-bottom:1px solid #b7bfbe!important;
+}
+.toolbar button,.classicbtn,.app-toolbar button{
+ border:1px solid #a4adad!important;border-radius:3px!important;
+ background:linear-gradient(#fff,#eceeec 52%,#d8ddda)!important;
+ color:#343b3d!important;box-shadow:inset 0 1px #fff!important;
+}
+.window .content input:not([type="color"]),.address{
+ border:1px solid #a5afaf!important;border-radius:2px!important;
+ box-shadow:inset 0 1px 2px #00000014!important;
+}
+.status,.app-appstatus{
+ background:linear-gradient(#f2f3f1,#e0e3e1)!important;
+ border-top:1px solid #c3c9c6!important;color:#68716f!important;
+}
+.term{font-family:"DejaVu Sans Mono",monospace!important}
+@media(prefers-reduced-motion:reduce){
+ #menu[style*="display: block"]{animation:none!important}
+ #menuitems{scroll-behavior:auto!important}
+}
+:root[data-motion="reduced"] #menu[style*="display: block"]{animation:none!important}
+:root[data-motion="reduced"] #menuitems{scroll-behavior:auto!important}
+@media(max-width:560px){
+ #menu{width:calc(100vw - 10px)!important;max-height:calc(100vh - 46px)!important}
+ #menuitems{max-height:calc(100vh - 110px)!important}
+}
+
+.menu-power-actions{display:flex;flex:none;gap:4px;padding:6px 4px 3px;border-top:1px solid #c2c9cb;background:linear-gradient(#e9ebea,#d9dddc)}.menu-power-action{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0;height:32px;padding:3px 5px;border:1px solid #a4adae;border-radius:3px;background:linear-gradient(#fff,#e7eae8 55%,#d1d7d4);color:#303638;font:10px "DejaVu Sans",Tahoma,sans-serif;cursor:pointer;box-shadow:inset 0 1px #fff}.menu-power-action:hover{background:linear-gradient(#fff,#dce8ec);border-color:#829eac}.menu-power-action:active{background:#c8d2d4;box-shadow:inset 0 1px 3px #0003}.menu-power-action img{width:19px;height:19px;display:block;flex:none}#menu{max-height:calc(100vh - 48px)!important}
+.session-message{margin-top:12px;color:#d7e4d7}.session-prompt{margin-top:20px;max-width:620px;color:#aebdae;line-height:1.8}.session-prompt button{display:block;margin-top:18px;padding:7px 15px;border:1px solid #738673;background:linear-gradient(#dce6dc,#9dad9d);color:#172117;font:bold 12px Tahoma;cursor:pointer}
+.menu-power-action img{object-fit:contain;width:22px;height:22px}
+
+
+/* Compact GNOME 2 menu; remove the decorative CAT rail entirely. */
+#menu{
+ width:min(258px,calc(100vw - 12px))!important;
+ height:min(570px,calc(100vh - 46px))!important;
+ max-height:calc(100vh - 46px)!important;
+ min-height:0!important;
+ padding:4px!important;
+}
+#menu:before{content:none!important;display:none!important}
+#menu .menuhead{
+ height:36px!important;min-height:36px!important;
+ margin:0 0 4px!important;padding:9px 10px!important;
+ text-align:left!important;line-height:18px!important;
+}
+#menuitems{
+ padding:2px 3px!important;
+ height:0!important;min-height:0!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+}
+#menuitems .menuitem{
+ height:30px!important;min-height:30px!important;
+ margin:1px 0!important;padding:2px 7px!important;
+ gap:8px!important;font-size:11px!important;
+}
+#menuitems .menuitem img.cat-asset-icon,
+#menuitems .menuitem svg{
+ width:23px!important;height:23px!important;flex:0 0 23px!important;
+}
+.menu-power-actions{
+ padding:5px 2px 2px!important;
+ gap:4px!important;
+}
+.menu-power-action{
+ height:30px!important;padding:2px 3px!important;
+ gap:3px!important;font-size:9px!important;
+}
+.menu-power-action img{width:19px!important;height:19px!important}
+@media(max-height:520px){
+ #menu{height:calc(100vh - 44px)!important}
+ #menuitems .menuitem{height:27px!important;min-height:27px!important}
+ #menuitems .menuitem img.cat-asset-icon,
+ #menuitems .menuitem svg{width:21px!important;height:21px!important;flex-basis:21px!important}
+}
+
+
+/* Final compact menu layout: no decorative rail or reserved sidebar gutter. */
+#menu{
+ box-sizing:border-box!important;
+ width:238px!important;max-width:calc(100vw - 12px)!important;
+ height:min(500px,calc(100vh - 46px))!important;
+ max-height:calc(100vh - 46px)!important;min-height:0!important;
+ padding:3px!important;overflow:hidden!important;
+ display:none;
+}
+#menu::before,#menu:before,#menu::after,#menu:after{
+ content:none!important;display:none!important;visibility:hidden!important;
+ width:0!important;height:0!important;padding:0!important;margin:0!important;
+ border:0!important;background:none!important;
+}
+#menu .menuhead{
+ height:32px!important;min-height:32px!important;
+ margin:0 0 3px!important;padding:7px 9px!important;
+ line-height:18px!important;text-align:left!important;
+}
+#menuitems{
+ box-sizing:border-box!important;flex:1 1 auto!important;
+ height:0!important;min-height:0!important;max-height:none!important;
+ padding:1px 2px!important;margin:0!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+}
+#menuitems .menuitem{
+ box-sizing:border-box!important;height:27px!important;min-height:27px!important;
+ margin:1px 0!important;padding:1px 6px!important;
+ gap:7px!important;font-size:10px!important;
+}
+#menuitems .menuitem img.cat-asset-icon,#menuitems .menuitem svg{
+ width:21px!important;height:21px!important;flex:0 0 21px!important;
+}
+#menu .menu-power-actions{
+ flex:0 0 auto!important;padding:4px 2px 2px!important;gap:3px!important;
+}
+#menu .menu-power-action{
+ height:27px!important;padding:1px 3px!important;gap:2px!important;
+ font-size:9px!important;
+}
+#menu .menu-power-action img{width:17px!important;height:17px!important}
+@media(max-height:480px){
+ #menu{height:calc(100vh - 44px)!important}
+ #menuitems .menuitem{height:25px!important;min-height:25px!important}
+}

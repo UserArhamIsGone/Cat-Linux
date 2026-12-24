@@ -1,0 +1,23 @@
+/* Cat Linux 2006 — additional application styling */
+.extra-app-root{height:100%;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px;overflow:auto;background:#eef2f4;color:#263b49;font:12px Tahoma,Arial,sans-serif}
+.extra-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px;border:1px solid #bdc9d0;background:linear-gradient(#fbfcfd,#dce4e8)}
+.extra-toolbar input[type=file]{max-width:230px;font:11px Tahoma}.extra-label{display:inline-flex;align-items:center;gap:6px;color:#405867}
+.extra-field{min-height:27px;padding:4px 7px;border:1px solid #9eafb9;background:#fff;color:#263b49;font:12px Tahoma}
+.extra-editor{flex:1;min-height:220px;width:100%;resize:vertical;padding:10px;border:1px solid #9eafb9;background:#fff;color:#243744;font:13px/1.55 "DejaVu Sans Mono",monospace}
+.extra-panel{padding:13px;border:1px solid #c2cdd3;background:linear-gradient(#fff,#f4f7f8);box-shadow:inset 0 1px #fff}
+.extra-panel h3{margin:0 0 7px;color:#355a72;font:normal 17px Tahoma}.extra-muted{color:#71818a;font:11px/1.5 Tahoma}
+.extra-status{margin-top:auto;padding:5px 8px;border:1px solid #c5d0d6;background:#e2e9ed;color:#637681;font:10px Tahoma}
+.extra-list{display:flex;flex-direction:column;gap:3px}.extra-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;border:1px solid #d1dbe0;background:#fff;color:#405563}
+.extra-row b{font-weight:normal;color:#294d65}.extra-stats{display:grid;gap:5px;margin-top:9px}
+.extra-calculator{max-width:350px;margin:0 auto;width:100%;justify-content:center}.calc-display{width:100%;height:58px;padding:8px 12px;border:1px solid #91a3ad;background:#fff;text-align:right;color:#203b4d;font:24px "DejaVu Sans Mono",monospace}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.calc-key{min-height:48px;border:1px solid #9eafb9;background:linear-gradient(#fff,#dce4e8);color:#2d4656;font:16px Tahoma}.calc-equals{background:linear-gradient(#e4eff5,#b7cedc);font-weight:bold}
+.calendar-heading{margin:5px 0;text-align:center;color:#355a72;font:18px Tahoma}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.calendar-dayname{text-align:center;padding:7px 0;color:#607784;font:11px Tahoma}
+.calendar-date,.calendar-empty{min-height:38px}.calendar-date{border:1px solid #c3cfd6;background:#fff;color:#334c5b}.calendar-date.today{border:2px solid #537d98;background:#e3eef4;font-weight:bold}
+.extra-audio{width:100%;margin-top:12px}.image-preview{display:block;max-width:100%;max-height:calc(100% - 70px);object-fit:contain;margin:auto;background:#dce3e7;border:1px solid #c3cdd3}
+.pdf-frame{flex:1;min-height:280px;width:100%;border:1px solid #aab8c1;background:#fff}.color-large{width:100%;height:100px;padding:4px;border:1px solid #aab8c1;background:#fff}
+.font-preview{padding:22px;margin-top:10px;border:1px solid #c4cfd5;background:#fff;font:22px Tahoma;line-height:1.6}
+.software-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px}.software-card{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid #c7d2d8;background:#fff}
+.help-entry{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid #e0e6e9;color:#586d79}.help-entry b{color:#35586f}
+.stopwatch-readout{padding:18px;border:1px solid #c2cdd3;background:#fff;text-align:center;color:#27485e;font:36px "DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+@media(max-width:500px){.extra-app-root{padding:8px}.extra-row{align-items:flex-start;flex-direction:column}.calc-key{min-height:42px}.calendar-date,.calendar-empty{min-height:32px}}
+@media print{#panel,#menu,.titlebar,.extra-toolbar{display:none!important}.window{box-shadow:none!important;border:0!important}}

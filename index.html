@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/filemanager.css">
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/panel.css">
+<link rel="stylesheet" href="css/gnome-top-panel.css?v=classic-3">
 <link rel="stylesheet" href="css/terminal.css">
 <link rel="stylesheet" href="css/windows.css">
 <title>Cat Linux (2006)</title>
@@ -33,7 +34,7 @@
 #icons{position:absolute;left:12px;top:12px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,84px);gap:4px 10px}
 .deskicon{width:78px;height:78px;color:#fff;text-shadow:1px 1px 2px #111;text-align:center;padding:5px 2px;border:1px solid transparent;cursor:default;user-select:none}
 .deskicon:hover,.deskicon.selected{background:#ffffff24;border:1px dotted #e8f1f7}
-.deskicon svg{width:34px;height:34px;display:block;margin:0 auto 5px;filter:drop-shadow(1px 2px 1px #17212a)}
+.deskicon svg,.deskicon .cat-asset-icon{width:34px;height:34px;display:block;margin:0 auto 5px;filter:drop-shadow(1px 2px 1px #17212a)}
 #panel{height:30px;position:fixed;bottom:0;left:0;right:0;background:linear-gradient(#e7e8e8,#b8bdc2 48%,#9099a2);border-top:1px solid #f8f8f8;display:flex;align-items:center;padding:3px 5px;gap:4px;box-shadow:0 -1px 4px #1118;z-index:900}
 #menuBtn{height:23px;min-width:92px;font-weight:bold;color:#16212a;border:1px solid #64727e;border-radius:3px;background:linear-gradient(#f8fafb,#c1cbd2);box-shadow:inset 0 1px #fff;display:flex;align-items:center;gap:6px;padding:0 8px;cursor:pointer}
 .catmark{width:16px;height:16px;background:#42647d;border:1px solid #304b61;color:#fff;text-align:center;font:bold 11px/14px Tahoma}
@@ -41,7 +42,7 @@
 #tray{border-left:1px solid #87919a;padding:0 8px;font-weight:bold;color:#25323c;min-width:60px;text-align:center}
 #menu{display:none;position:fixed;bottom:30px;left:4px;width:236px;background:#e8edf0;border:1px solid #526879;box-shadow:2px 2px 7px #0008;z-index:950;padding:5px}
 .menuhead{height:42px;background:linear-gradient(90deg,#31536d,#7292a7);color:#fff;font-weight:bold;padding:13px 10px;margin-bottom:5px}
-.menuitem{height:35px;display:flex;align-items:center;gap:10px;padding:4px 8px;cursor:pointer}.menuitem:hover{background:#c5d7e4;outline:1px solid #8aa6ba}.menuitem svg{width:24px;height:24px}
+.menuitem{height:35px;display:flex;align-items:center;gap:10px;padding:4px 8px;cursor:pointer}.menuitem:hover{background:#c5d7e4;outline:1px solid #8aa6ba}.menuitem svg,.menuitem .cat-asset-icon{width:24px;height:24px;display:block;flex:none}
 #windows{position:fixed;inset:0 0 30px;pointer-events:none;z-index:10}
 .window{position:absolute;left:calc(50% - 300px);top:calc(50% - 210px);width:600px;height:420px;min-width:300px;min-height:180px;background:#e8ecef;border:1px solid #526271;box-shadow:3px 4px 14px #0008;pointer-events:auto;display:flex;flex-direction:column}
 .window.max{left:3px!important;top:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important}
@@ -56,50 +57,191 @@
 </style>
 <link rel="stylesheet" href="css/desktop-refinement.css">
 <link rel="stylesheet" href="css/app-suite.css">
+<link rel="stylesheet" href="css/system-redesign.css">
+<link rel="stylesheet" href="css/extra-apps.css">
+<link rel="stylesheet" href="css/linux-classic.css">
+<link rel="stylesheet" href="css/gnome2-refinement.css?v=compact-2">
+
+<style id="cat-linux-compact-menu-final">
+/* Final override: compact GNOME menu, with no CAT side rail. */
+#menu{box-sizing:border-box!important;width:258px!important;max-width:calc(100vw - 12px)!important;height:min(570px,calc(100vh - 46px))!important;max-height:calc(100vh - 46px)!important;min-height:0!important;padding:4px!important;overflow:hidden!important;display:none}
+#menu:before,#menu::before{content:none!important;display:none!important;width:0!important}
+#menu .menuhead{box-sizing:border-box!important;height:36px!important;min-height:36px!important;margin:0 0 4px!important;padding:9px 10px!important;text-align:left!important;line-height:18px!important}
+#menuitems{box-sizing:border-box!important;flex:1 1 auto!important;height:0!important;min-height:0!important;max-height:none!important;padding:2px 3px!important;overflow-y:auto!important;overflow-x:hidden!important}
+#menuitems .menuitem{box-sizing:border-box!important;height:30px!important;min-height:30px!important;margin:1px 0!important;padding:2px 7px!important;gap:8px!important;font-size:11px!important}
+#menuitems .menuitem img.cat-asset-icon,#menuitems .menuitem svg{width:23px!important;height:23px!important;flex:0 0 23px!important}
+#menu .menu-power-actions{box-sizing:border-box!important;flex:0 0 auto!important;padding:5px 2px 2px!important;gap:4px!important}
+#menu .menu-power-action{height:30px!important;padding:2px 3px!important;gap:3px!important;font-size:9px!important}
+#menu .menu-power-action img{width:19px!important;height:19px!important}
+@media(max-height:520px){#menu{height:calc(100vh - 44px)!important}#menuitems .menuitem{height:27px!important;min-height:27px!important}}
+
+/* Screenshot-driven correction: remove the leftover shaded rail and compact the launcher. */
+#menu{
+ box-sizing:border-box!important;
+ width:232px!important;max-width:calc(100vw - 12px)!important;
+ height:min(440px,calc(100vh - 46px))!important;
+ max-height:calc(100vh - 46px)!important;
+ padding:3px!important;
+ background:#e9eded!important;
+ border:1px solid #667b86!important;
+ box-shadow:2px 3px 10px #0008!important;
+}
+#menuitems{
+ padding:1px 2px!important;
+ background:#e9eded!important;
+}
+#menuitems .menuitem{
+ height:25px!important;min-height:25px!important;
+ margin:0!important;padding:1px 5px!important;gap:6px!important;
+ font-size:10px!important;line-height:1.1!important;
+}
+#menuitems .menuitem img.cat-asset-icon,
+#menuitems .menuitem svg{
+ width:19px!important;height:19px!important;flex:0 0 19px!important;
+}
+#menu .menuhead{
+ height:29px!important;min-height:29px!important;
+ margin:0 0 2px!important;padding:5px 8px!important;
+}
+#menu .menu-power-actions{
+ padding:3px 1px 1px!important;gap:3px!important;
+}
+#menu .menu-power-action{
+ height:25px!important;padding:1px 2px!important;
+ font-size:9px!important;gap:2px!important;
+}
+#menu .menu-power-action img{width:16px!important;height:16px!important}
+@media(max-height:480px){
+ #menu{height:calc(100vh - 44px)!important}
+ #menuitems .menuitem{height:23px!important;min-height:23px!important}
+}
+</style>
+<link rel="stylesheet" href="css/gnome-panel-final.css?v=classic-4">
 </head>
 <body>
-<div id="startup"><div class="brand">Cat Linux 2006 <span style="color:#879987">[i386]</span></div><div>Cat Linux bootloader 0.6.4</div><div>Loading initial ramdisk...</div><div>Detecting IDE devices... <span style="color:#9cad9c">hda hdb</span></div><div>Starting init sequence...</div><br><div>Press any key to continue <span class="cursor"></span></div></div>
+<div id="startup"><div class="brand">Cat Linux <span style="color:#879987">[i386]</span></div><div>Cat Linux bootloader 0.6.4</div><div>Loading initial ramdisk...</div><div>Detecting IDE devices... <span style="color:#9cad9c">hda hdb</span></div><div>Starting init sequence...</div><br><div>Press any key to continue <span class="cursor"></span></div></div>
 <div id="boot"><div class="logo">Cat Linux <span style="font-size:14px;color:#aab8aa">i386</span></div><div id="bootlog"></div><div id="bootbar"><div id="bootfill"></div></div><div style="margin-top:12px;color:#829182">Starting desktop session...</div></div>
-<div id="desktop"><div class="wallpaper-mark">CAT</div><div id="icons"></div></div>
+<div id="desktop">
+<div id="gnome-top-panel" role="navigation" aria-label="GNOME desktop panel">
+ <div class="gnome-panel-menus">
+  <button id="gnome-applications" type="button">Applications</button>
+  <button id="gnome-places" type="button">Places</button>
+  <button id="gnome-system" type="button">System</button>
+  <span class="gnome-panel-divider"></span>
+  <button class="gnome-panel-launcher" id="gnome-launch-browser" type="button" title="Web Browser" aria-label="Launch Web Browser"><svg viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="panelGlobe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9d7e5"/><stop offset=".55" stop-color="#6d9bb4"/><stop offset="1" stop-color="#416d88"/></linearGradient></defs><circle cx="10" cy="10" r="8.1" fill="url(#panelGlobe)" stroke="#3e5d70" stroke-width=".9"/><path d="M4.4 5.1 6.8 4.2 8.1 5.4 7.2 7 5.8 7.2 5 9.1 6.2 10.3 7.9 9.8 8.8 11.2 8 13.1 9.2 15.7 7.4 17.1 5.5 15.5 4.1 13.2 3.2 10.8 3.7 8Z" fill="#8eae83" stroke="#527657" stroke-width=".45"/><path d="m12.1 3.1 1.7.5 1.1 1.5 1.6.5.4 2-1.4 1.1-1.6-.4-1.2 1.3.7 1.6-1.2 1.1-1.5-1.2-.4-2.2 1.2-1.4-.6-1.8-1.4-.7.2-1.4Z" fill="#a2bd91" stroke="#587b5e" stroke-width=".45"/><path d="M2.3 10h15.4M10 2c-3.8 4-3.8 12 0 16M10 2c3.8 4 3.8 12 0 16" fill="none" stroke="#edf5f5" stroke-width=".65" opacity=".9"/></svg></button>
+  <button class="gnome-panel-launcher" id="gnome-launch-settings" type="button" title="System Settings" aria-label="Launch System Settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1.5h4l.6 2.2 1.5.9 2.2-.6 2 3.5-1.6 1.7v1.7l1.6 1.7-2 3.5-2.2-.6-1.5.9-.6 2.2H8l-.6-2.2-1.5-.9-2.2.6-2-3.5 1.6-1.7V9.2L1.7 7.5l2-3.5 2.2.6 1.5-.9z" fill="#aeb8b9" stroke="#58696c" stroke-width=".9" stroke-linejoin="round"/><circle cx="10" cy="10" r="3" fill="#e9eeee" stroke="#5b6c70" stroke-width="1"/></svg></button>
+ </div>
+ <div class="gnome-panel-spacer"></div>
+ <div class="gnome-panel-status" aria-label="System status">
+  <span id="gnome-network" title="Network status" aria-label="Network status"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.2Q10 .5 18 7.2L15.8 9.5Q10 4.7 4.2 9.5Z" fill="#809baa" stroke="#526a75" stroke-width=".8"/><path d="M5.7 11.4Q10 7.8 14.3 11.4L12.2 13.7Q10 12 7.8 13.7Z" fill="#a7bbc3" stroke="#637983" stroke-width=".7"/><circle cx="10" cy="16.5" r="1.5" fill="#526d78"/></svg></span>
+  <button class="gnome-status-button" id="gnome-search" type="button" title="Search files" aria-label="Search files"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5" fill="#d9e0e1" stroke="#67777c" stroke-width="1.4"/><path d="m12 12 5 5" stroke="#52646b" stroke-width="2"/></svg></button>
+  <span id="gnome-battery" class="gnome-battery" role="status" aria-live="polite" title="Battery status unavailable"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pinwheel-blade blade-a" d="M10 9.5C7.8 8.8 5.4 5.1 7.3 2.8c2.4-1.2 4.1 3.1 3.2 6.7Z"/><path class="pinwheel-blade blade-b" d="M10.5 10C11.2 7.8 14.9 5.4 17.2 7.3c1.2 2.4-3.1 4.1-6.7 3.2Z"/><path class="pinwheel-blade blade-c" d="M10 10.5c2.2.7 4.6 4.4 2.7 6.7-2.4 1.2-4.1-3.1-3.2-6.7Z"/><path class="pinwheel-blade blade-d" d="M9.5 10C8.8 12.2 5.1 14.6 2.8 12.7c-1.2-2.4 3.1-4.1 6.7-3.2Z"/><circle cx="10" cy="10" r="1.55" fill="#f2f1e9" stroke="#5e6a62" stroke-width=".65"/></svg><span id="gnome-battery-level">--%</span></span>
+  <span id="clock" aria-live="off"></span>
+  <button id="gnome-volume" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 20 20"><path d="M2 8h4l5-4v12l-5-4H2z" fill="#87999e" stroke="#56666a"/><path d="M13 7q4 3 0 6M15 5q6 5 0 10" fill="none" stroke="#66777c" stroke-width="1.3"/></svg></button>
+ </div>
+</div>
+<div class="wallpaper-mark">CAT</div><div id="icons"></div></div>
 <div id="windows"></div>
-<div id="menu"><div class="menuhead">Cat Linux 2006</div><div id="menuitems"></div><div class="menuitem" data-app="shutdown">Log Out / Shut Down</div></div>
-<div id="panel"><button id="menuBtn"><span class="catmark">C</span> Cat Menu</button><div id="tasklist"></div><div id="tray"><span id="clock"></span></div></div>
+<div id="menu"><div class="menuhead">Cat Linux</div><div id="menuitems"></div><div class="menu-power-actions"><button class="menu-power-action" type="button" data-power-action="shutdown"><img src="assets/shutdown.svg" alt="">Shutdown</button><button class="menu-power-action" type="button" data-power-action="restart"><img src="assets/restart.svg" alt="">Restart</button><button class="menu-power-action" type="button" data-power-action="logoff"><img src="assets/logoff.svg" alt="">Log Off</button></div></div>
+<div id="panel"><button id="menuBtn"><img class="catmark" src="assets/cat-linux-mark.svg" alt=""> Cat Menu</button><div id="tasklist"></div></div>
 <script>
 const $=s=>document.querySelector(s);
-const icon=(kind)=>{const assetMap={computer:'computer',folder:'folder',browser:'browser',terminal:'terminal',info:'about',paint:'paint',settings:'settings',trash:'trash',document:'home',cat:'cat-linux-mark',network:'network'};const asset=assetMap[kind];if(asset)return '<img class="cat-asset-icon" src="assets/'+asset+'.svg" alt="" draggable="false">';const paths={computer:'<rect x="3" y="4" width="26" height="19" rx="1"/><path d="M11 28h10M16 23v5"/>',folder:'<path d="M2 9h12l3 4h13v15H2z"/><path d="M2 9V6h11l3 3"/>',browser:'<circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c8 9 8 17 0 26M16 3c-8 9-8 17 0 26"/>',terminal:'<rect x="2" y="4" width="28" height="24" rx="1"/><path d="m7 11 5 4-5 4m8 1h8"/>',info:'<circle cx="16" cy="16" r="13"/><path d="M16 14v9m0-15v2"/>',paint:'<path d="M16 3C8 3 3 9 3 16c0 6 5 11 11 11h2c2 0 3-2 2-4-1-2 0-4 3-4h2c4 0 5-3 4-7C26 7 21 3 16 3Z"/><circle cx="10" cy="12" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="22" cy="12" r="1"/>',settings:'<circle cx="16" cy="16" r="5"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4M26 6l-4 4M10 22l-4 4"/>',trash:'<path d="M5 8h22l-2 21H7zM3 5h26M12 5V2h8v3m-8 7v12m8-12v12"/>',document:'<path d="M7 2h13l7 7v21H7zM20 2v8h7M11 16h12m-12 5h12"/>',cat:'<path d="M5 13 4 4l8 5h8l8-5-1 9c2 8-3 14-11 14S3 21 5 13Z"/><path d="M11 17h1m8 0h1M12 22q4 3 8 0"/>',camera:'<path d="M3 9h7l2-4h8l2 4h7v18H3z"/><circle cx="16" cy="18" r="6"/>',clock:'<circle cx="16" cy="16" r="13"/><path d="M16 8v9l6 3"/>'};return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">'+(paths[kind]||paths.document)+'</svg>'};
-const apps=[['File Manager','files','folder'],['Terminal','terminal','terminal'],['Web Browser','browser','browser'],['System Settings','settings','settings'],['About Cat Linux','about','info'],['Paint','paint','paint']];
+const icon=(kind,appId)=>{const appAssets={'files':'app-file-manager','terminal':'app-terminal','browser':'app-web-browser','settings':'app-system-settings','about':'app-about-cat-linux','paint':'app-paint','calculator':'app-calculator','calendar':'app-calendar','notes':'app-notes','music':'app-music-player','image-viewer':'app-image-viewer','archives':'app-archive-manager','task-manager':'app-task-manager','system-monitor':'app-system-monitor','disk-usage':'app-disk-usage','network-tools':'app-network-tools','text-editor':'app-text-editor','pdf-viewer':'app-pdf-viewer','screenshot':'app-screenshot-tool','color-picker':'app-color-picker','font-viewer':'app-font-viewer','packages':'app-package-manager','software':'app-software-center','help':'app-help-viewer','stopwatch':'app-stopwatch','file-search':'app-file-search'};const appAsset=appAssets[appId];if(appAsset)return '<img class="cat-asset-icon" src="assets/'+appAsset+'.svg" alt="" draggable="false">';const assetMap={computer:'computer',folder:'folder',browser:'browser',terminal:'terminal',info:'about',paint:'paint',settings:'settings',trash:'trash',document:'home',cat:'cat-linux-mark',network:'network'};const asset=assetMap[kind];if(asset)return '<img class="cat-asset-icon" src="assets/'+asset+'.svg" alt="" draggable="false">';const paths={computer:'<rect x="3" y="4" width="26" height="19" rx="1"/><path d="M11 28h10M16 23v5"/>',folder:'<path d="M2 9h12l3 4h13v15H2z"/><path d="M2 9V6h11l3 3"/>',browser:'<circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c8 9 8 17 0 26M16 3c-8 9-8 17 0 26"/>',terminal:'<rect x="2" y="4" width="28" height="24" rx="1"/><path d="m7 11 5 4-5 4m8 1h8"/>',info:'<circle cx="16" cy="16" r="13"/><path d="M16 14v9m0-15v2"/>',paint:'<path d="M16 3C8 3 3 9 3 16c0 6 5 11 11 11h2c2 0 3-2 2-4-1-2 0-4 3-4h2c4 0 5-3 4-7C26 7 21 3 16 3Z"/><circle cx="10" cy="12" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="22" cy="12" r="1"/>',settings:'<circle cx="16" cy="16" r="5"/><path d="M16 2v5m0 18v5M2 16h5m18 0h5M6 6l4 4m12 12 4 4M26 6l-4 4M10 22l-4 4"/>',trash:'<path d="M5 8h22l-2 21H7zM3 5h26M12 5V2h8v3m-8 7v12m8-12v12"/>',document:'<path d="M7 2h13l7 7v21H7zM20 2v8h7M11 16h12m-12 5h12"/>',cat:'<path d="M5 13 4 4l8 5h8l8-5-1 9c2 8-3 14-11 14S3 21 5 13Z"/><path d="M11 17h1m8 0h1M12 22q4 3 8 0"/>',camera:'<path d="M3 9h7l2-4h8l2 4h7v18H3z"/><circle cx="16" cy="18" r="6"/>',clock:'<circle cx="16" cy="16" r="13"/><path d="M16 8v9l6 3"/>'};return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">'+(paths[kind]||paths.document)+'</svg>'};
+const apps=[
+['File Manager','files','folder'],['Terminal','terminal','terminal'],['Web Browser','browser','browser'],['System Settings','settings','settings'],['About Cat Linux','about','info'],['Paint','paint','paint'],
+['Calculator','calculator','document'],['Calendar','calendar','clock'],['Notes','notes','document'],['Music Player','music','camera'],['Image Viewer','image-viewer','camera'],['Archive Manager','archives','folder'],['Task Manager','task-manager','computer'],['System Monitor','system-monitor','computer'],['Disk Usage','disk-usage','computer'],['Network Tools','network-tools','network'],['Text Editor','text-editor','document'],['PDF Viewer','pdf-viewer','document'],['Screenshot Tool','screenshot','camera'],['Color Picker','color-picker','paint'],['Font Viewer','font-viewer','document'],['Package Manager','packages','folder'],['Software Center','software','computer'],['Help Viewer','help','info'],['Stopwatch','stopwatch','clock'],['File Search','file-search','folder']
+];
 const menuitems=$('#menuitems'),icons=$('#icons');
-apps.forEach(([name,id,ic])=>{const el=document.createElement('div');el.className='deskicon';el.innerHTML=icon(ic)+'<span>'+name+'</span>';el.ondblclick=()=>openApp(id);el.onclick=()=>{document.querySelectorAll('.deskicon').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')};icons.append(el);const m=document.createElement('div');m.className='menuitem';m.innerHTML=icon(ic)+'<span>'+name+'</span>';m.onclick=()=>{openApp(id);$('#menu').style.display='none'};menuitems.append(m)});
+apps.forEach(([name,id,ic])=>{const el=document.createElement('div');el.className='deskicon';el.innerHTML=icon(ic,id)+'<span>'+name+'</span>';el.ondblclick=()=>openApp(id);el.onclick=()=>{document.querySelectorAll('.deskicon').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')};icons.append(el);const m=document.createElement('div');m.className='menuitem';m.innerHTML=icon(ic,id)+'<span>'+name+'</span>';m.onclick=()=>{openApp(id);$('#menu').style.display='none'};menuitems.append(m)});
 let z=20,windows=new Map(),nextId=0;
 function openApp(app){if(windows.has(app)){restore(windows.get(app));return}let id=++nextId,title=apps.find(a=>a[1]===app)?.[0]||app;let w=document.createElement('section');w.className='window';w.style.zIndex=++z;w.dataset.id=id;
 let body='';
 if(app==='terminal')body='<div class="term" id="term'+id+'"><div id="out'+id+'">Cat Linux 2.6.18-cat (i386)<br>Copyright (C) Cat Linux Project<br><br>catlinux login: user<br>Password: ********<br>Last login: today on tty1<br><br></div><div><span>user@catlinux:~$ </span><input aria-label="Terminal command" id="cmd'+id+'" autocomplete="off"></div></div>';
 else if(app==='files')body='<div class="filebar">Location: <b>/home/user</b></div><div class="filegrid">'+[['Home','folder'],['Documents','folder'],['Downloads','folder'],['Pictures','folder'],['Desktop','folder'],['readme.txt','document'],['Trash','trash'],['Network','network'],['Home','document']].map(x=>'<div class="filetile">'+icon(x[1])+'<span>'+x[0]+'</span></div>').join('')+'</div><div class="status">7 items</div>';
 else if(app==='browser')body='<div class="toolbar browser-toolbar"><button id="back'+id+'" title="Back">◀</button><button id="forward'+id+'" title="Forward">▶</button><button id="reload'+id+'" title="Reload">↻</button><button id="home'+id+'">Home</button><input class="address" id="url'+id+'" value="catlinux://home" aria-label="Web address"><button id="go'+id+'">Go</button></div><div class="browserbody browser-body"><div id="browserhome'+id+'" class="browser-home"><div class="browser-brand">Cat Linux</div><div class="browser-tagline">A simple browser for Cat Linux</div><div class="browser-welcome"><b>Welcome</b><p>Enter a web address above to navigate.</p><p style="color:#657582">Some websites prevent display inside embedded browser windows.</p><div class="browser-links"><button class="classicbtn" data-site="https://example.com">Example Domain</button><button class="classicbtn" data-site="https://www.wikipedia.org">Wikipedia</button><button class="classicbtn" data-site="https://www.mozilla.org">Mozilla</button></div></div><div class="browser-version">Cat Linux 0.7 · Classic interface</div></div><iframe class="browserframe" id="frame'+id+'" title="Browser page" referrerpolicy="no-referrer" style="display:none"></iframe></div><div class="status" id="browserstatus'+id+'" data-cat-status>Ready</div>';
-else if(app==='about')body='<div style="padding:24px;line-height:1.8"><h2 style="font-size:22px;color:#385a72">Cat Linux 2006</h2><p>Version 0.7.0 · i386</p><p>A small desktop environment inspired by the Linux desktops of 2004–2006.</p><hr><p>Kernel: 2.6.18-cat</p><p>Desktop: Cat Desktop 0.7</p><p>Architecture: Intel 80386 compatible</p><p>Window manager: CatWM</p></div>';
+else if(app==='about')body='<div style="padding:24px;line-height:1.8"><h2 style="font-size:22px;color:#385a72">Cat Linux</h2><p>Version 0.7.0 · i386</p><p>A small desktop environment inspired by the Linux desktops of 2004–2006.</p><hr><p>Kernel: 2.6.18-cat</p><p>Desktop: Cat Desktop 0.7</p><p>Architecture: Intel 80386 compatible</p><p>Window manager: CatWM</p></div>';
 else if(app==='settings')body='<div style="padding:18px"><h3>System Settings</h3><p>Desktop appearance</p><button class="classicbtn" id="wall'+id+'">Change wallpaper shade</button><p>Display: 1024 × 768 (simulated)</p><p>Theme: Classic Blue / GTK 2</p></div>';
-else body='<div style="padding:14px"><div style="margin-bottom:8px">Paint — Untitled</div><canvas id="canvas'+id+'" width="640" height="360" style="width:100%;height:calc(100% - 36px);background:white;border:1px solid #9da8af;touch-action:none"></canvas><div><button class="classicbtn" id="clear'+id+'">Clear canvas</button> <input type="color" id="color'+id+'" value="#244f75"></div></div>';
+else if(app==='paint')body='<div style="padding:14px"><div style="margin-bottom:8px">Paint — Untitled</div><canvas id="canvas'+id+'" width="640" height="360" style="width:100%;height:calc(100% - 36px);background:white;border:1px solid #9da8af;touch-action:none"></canvas><div><button class="classicbtn" id="clear'+id+'">Clear canvas</button> <input type="color" id="color'+id+'" value="#244f75"></div></div>';
+else body='<div class="extra-app-root" data-extra-app="'+app+'"></div>';
 w.innerHTML='<div class="titlebar"><span class="wtitle">'+title+'</span><div class="wcontrols"><button data-act="min" title="Minimize">_</button><button data-act="max" title="Maximize">□</button><button class="close" data-act="close" title="Close">×</button></div></div><div class="content">'+body+'</div>';
-$('#windows').append(w);windows.set(app,w);w.addEventListener('pointerdown',()=>{w.style.zIndex=++z;updateTasks()});w.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.act==='close'){w.remove();windows.delete(app);updateTasks()}else if(b.dataset.act==='min'){w.style.display='none';updateTasks()}else w.classList.toggle('max')});
+$('#windows').append(w);windows.set(app,w);window.initCatExtraApp?.(app,w);w.addEventListener('pointerdown',()=>{w.style.zIndex=++z;updateTasks()});w.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.act==='close'){w.remove();windows.delete(app);updateTasks()}else if(b.dataset.act==='min'){w.style.display='none';updateTasks()}else w.classList.toggle('max')});
 const bar=w.querySelector('.titlebar');let drag=null;bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||w.classList.contains('max'))return;drag={x:e.clientX-w.offsetLeft,y:e.clientY-w.offsetTop};bar.setPointerCapture(e.pointerId)});bar.addEventListener('pointermove',e=>{if(drag){w.style.left=Math.max(0,e.clientX-drag.x)+'px';w.style.top=Math.max(0,e.clientY-drag.y)+'px'}});bar.addEventListener('pointerup',()=>drag=null);
 if(app==='browser'){const inp=$('#url'+id),frame=$('#frame'+id),home=$('#browserhome'+id),status=$('#browserstatus'+id);let current='',scramjetFrame=null;const showHome=()=>{frame.style.display='none';home.style.display='block';inp.value='catlinux://home';status.textContent='Cat Linux home'};const go=async()=>{let v=inp.value.trim();if(!v||v==='catlinux://home'){showHome();return}if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol))throw new Error('Only HTTP and HTTPS addresses are supported');current=u.href;home.style.display='none';frame.style.display='block';status.textContent='Starting Scramjet for '+u.hostname+'...';if(typeof window.catLinuxNavigate!=='function')throw new Error('Scramjet browser module is not ready. Reload Cat Linux and try again.');scramjetFrame=await window.catLinuxNavigate(frame,current);inp.value=current;status.textContent='Loading through Scramjet: '+u.hostname}catch(error){status.textContent='Scramjet error: '+(error?.message||error);home.style.display='block';frame.style.display='none';inp.focus()}};$('#go'+id).onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};$('#reload'+id).onclick=()=>{if(current)go()};$('#back'+id).onclick=()=>{if(scramjetFrame)try{scramjetFrame.back()}catch{status.textContent='Back navigation is unavailable for this page'}};$('#forward'+id).onclick=()=>{if(scramjetFrame)try{scramjetFrame.forward()}catch{status.textContent='Forward navigation is unavailable for this page'}};$('#home'+id).onclick=showHome;home.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.site;go()});showHome()}
 updateTasks()}
 function restore(w){w.style.display='flex';w.style.zIndex=++z;updateTasks()}
 function updateTasks(){const t=$('#tasklist');t.innerHTML='';for(const [app,w] of windows){let b=document.createElement('button');b.className='task'+(w.style.display!=='none'&&+w.style.zIndex===z?' active':'');b.textContent=apps.find(a=>a[1]===app)?.[0]||app;b.onclick=()=>w.style.display==='none'?restore(w):(w.style.display='none',updateTasks());t.append(b)}}
 $('#menuBtn').onclick=()=>{$('#menu').style.display=$('#menu').style.display==='block'?'none':'block'};
+function toggleCatMenu(){const menu=$('#menu');menu.style.display=getComputedStyle(menu).display==='none'?'block':'none'}
+$('#gnome-applications').onclick=toggleCatMenu;
+$('#gnome-places').onclick=()=>{toggleCatMenuIfOpen();openApp('files')};
+$('#gnome-system').onclick=()=>{toggleCatMenuIfOpen();openApp('settings')};
+function toggleCatMenuIfOpen(){if(getComputedStyle($('#menu')).display!=='none')$('#menu').style.display='none'}
+$('#gnome-launch-browser').onclick=()=>openApp('browser');
+$('#gnome-launch-settings').onclick=()=>openApp('settings');
+$('#gnome-search').onclick=()=>openApp('file-search');
+/* Notes remains available from Applications; the former clipboard slot is now battery status. */
+function updateBatteryDisplay(battery){const el=$('#gnome-battery'),level=$('#gnome-battery-level');const pct=Math.round(battery.level*100);level.textContent=pct+'%';const state=(battery.charging?'Charging · ':'')+pct+'% battery';el.title=state;el.setAttribute('aria-label',state);el.classList.toggle('charging',battery.charging);el.style.setProperty('--battery-level',pct+'%')}
+async function initBatteryDisplay(){const el=$('#gnome-battery');if(!navigator.getBattery){el.title='Battery information is not supported by this browser';el.setAttribute('aria-label','Battery information unavailable');$('#gnome-battery-level').textContent='N/A';return}try{const battery=await navigator.getBattery();const update=()=>updateBatteryDisplay(battery);update();battery.addEventListener('levelchange',update);battery.addEventListener('chargingchange',update)}catch{el.title='Battery information is unavailable';el.setAttribute('aria-label','Battery information unavailable');$('#gnome-battery-level').textContent='N/A'}}
+initBatteryDisplay();
+function updateGnomeClock(){const now=new Date();$('#clock').textContent=now.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});$('#clock').title=now.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+updateGnomeClock();setInterval(updateGnomeClock,1000);
+function updateNetworkStatus(){const online=navigator.onLine;const el=$('#gnome-network');el.title=online?'Network connected':'Network offline';el.setAttribute('aria-label',el.title);el.classList.toggle('offline',!online)}
+updateNetworkStatus();window.addEventListener('online',updateNetworkStatus);window.addEventListener('offline',updateNetworkStatus);
+$('#gnome-volume').onclick=e=>{const b=e.currentTarget,muted=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!muted));b.setAttribute('aria-label',muted?'Mute sound':'Unmute sound');b.classList.toggle('muted',!muted)};
+function showSessionScreen(message,prompt){const s=$('#startup');s.innerHTML='<div class="brand">Cat Linux <span style="color:#879987">[i386]</span></div><div class="session-message"></div><div class="session-prompt"></div>';s.querySelector('.session-message').textContent=message;s.querySelector('.session-prompt').innerHTML=prompt;s.style.display='block';s.focus()}
+function powerAction(action){
+ $('#menu').style.display='none';
+ if(action==='restart'){window.location.reload();return}
+ if(action==='shutdown'){
+  resetSession();
+  try{window.close()}catch{}
+  setTimeout(()=>{if(!window.closed){showSessionScreen('The Cat Linux session has shut down.','Your browser does not allow this page to close itself. Close this tab to finish shutting down. <button id="close-tab" type="button">Close tab</button>');$('#close-tab').onclick=()=>window.close()}},120);
+  return;
+ }
+ if(action==='logoff'){resetSession();bootStarted=false;showSessionScreen('Session ended.','Press any key to log in <span class="cursor"></span>');return}
+}
+document.querySelectorAll('[data-power-action]').forEach(b=>b.addEventListener('click',()=>powerAction(b.dataset.powerAction)));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu')&&!e.target.closest('#menuBtn'))$('#menu').style.display='none'});
-function boot(){const lines=['[    0.000000] Linux version 2.6.18-cat (i386)','[    0.182300] BIOS-provided physical RAM map','[    0.294100] Initializing CPU#0','[    0.481200] IDE: probing interfaces','[    0.733100] Mounting root filesystem','[    1.024500] Starting system logger','[    1.281100] Starting network manager','[    1.560300] Starting display manager','[    1.812900] Starting Cat Desktop session'];$('#startup').style.display='none';$('#boot').style.display='block';let i=0;const timer=setInterval(()=>{if(i<lines.length){$('#bootlog').textContent+=lines[i++]+'\n';$('#bootfill').style.width=(i/lines.length*100)+'%'}else{clearInterval(timer);$('#boot').style.display='none';$('#desktop').style.display='block';openApp('about')}},210)}
+
+function resetSession(){
+ for(const w of windows.values())w.remove();
+ windows.clear();
+ updateTasks();
+ $('#desktop').style.display='none';
+ $('#boot').style.display='none';
+ $('#startup').style.display='block';
+ $('#menu').style.display='none';
+ bootStarted=false;
+}
+function boot(){resetSession();$('#bootlog').textContent='';$('#bootfill').style.width='0';const lines=['[    0.000000] Linux version 2.6.18-cat (i386)','[    0.182300] BIOS-provided physical RAM map','[    0.294100] Initializing CPU#0','[    0.481200] IDE: probing interfaces','[    0.733100] Mounting root filesystem','[    1.024500] Starting system logger','[    1.281100] Starting network manager','[    1.560300] Starting display manager','[    1.812900] Starting Cat Desktop session'];$('#startup').style.display='none';$('#boot').style.display='block';let i=0;const timer=setInterval(()=>{if(i<lines.length){$('#bootlog').textContent+=lines[i++]+'\n';$('#bootfill').style.width=(i/lines.length*100)+'%'}else{clearInterval(timer);$('#boot').style.display='none';$('#desktop').style.display='block';openApp('about')}},210)}
 let bootStarted=false;
-function beginBoot(){if(bootStarted)return;bootStarted=true;$('#startup').removeEventListener('keydown',startFromKey);$('#startup').removeEventListener('pointerdown',startFromPointer);document.removeEventListener('keydown',startFromKey);boot()}
+function beginBoot(){if(bootStarted)return;bootStarted=true;boot()}
 function startFromKey(e){if(e.repeat)return;e.preventDefault();beginBoot()}
 function startFromPointer(){beginBoot()}
-$('#startup').tabIndex=0;
-$('#startup').addEventListener('keydown',startFromKey);
-$('#startup').addEventListener('pointerdown',startFromPointer);
-document.addEventListener('keydown',startFromKey);
-window.addEventListener('load',()=>$('#startup').focus());
+const startup=$('#startup');
+startup.tabIndex=0;
+startup.setAttribute('role','button');
+startup.setAttribute('aria-label','Cat Linux startup screen. Press any key or click to continue.');
+function startupIsVisible(){return startup && getComputedStyle(startup).display!=='none' && !bootStarted}
+function startFromKey(e){
+ if(!startupIsVisible() || e.isComposing || e.ctrlKey || e.altKey || e.metaKey)return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ beginBoot();
+}
+function startFromPointer(e){
+ if(!startupIsVisible())return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ beginBoot();
+}
+document.addEventListener('keydown',startFromKey,true);
+document.addEventListener('pointerdown',startFromPointer,true);
+startup.addEventListener('click',()=>{if(startupIsVisible())beginBoot()});
+window.addEventListener('load',()=>startup.focus());
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
+<script src="js/extra-apps.js"></script>
 <script src="js/app-suite.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/system.js"></script>

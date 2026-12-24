@@ -1,0 +1,5 @@
+/* Compact crisp 20px SVG artwork; no raster scaling or oversized launcher art. */
+#gnome-top-panel .gnome-panel-launcher{width:22px!important;min-width:22px!important;flex-basis:22px!important;height:23px!important;padding:2px!important}
+#gnome-top-panel .gnome-panel-launcher svg{width:18px!important;height:18px!important;display:block!important;overflow:visible!important}
+#gnome-top-panel #gnome-network{width:20px!important;flex-basis:20px!important;height:21px!important}
+#gnome-top-panel #gnome-network svg{width:18px!important;height:18px!important;display:block!important;overflow:visible!important}

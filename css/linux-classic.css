@@ -1,0 +1,150 @@
+/* Cat Linux 2006 — restore the GTK2 / GNOME 2 desktop character. */
+:root{
+  --linux-panel:#292d32;--linux-panel-hi:#454b52;--linux-edge:#171a1d;
+  --linux-blue:#315f86;--linux-blue-hi:#5688ad;--linux-face:#e6e8e8;
+  --linux-text:#202629;
+}
+#desktop{
+  background:
+    radial-gradient(ellipse at 73% 24%,#9ab3c0 0,transparent 34%),
+    radial-gradient(ellipse at 18% 88%,#17334a 0,transparent 48%),
+    linear-gradient(135deg,#64879d 0%,#416b86 42%,#294d67 76%,#1c394f 100%) !important;
+}
+#desktop:before{
+  content:"Cat Linux   Applications   Places   System";
+  position:absolute;z-index:4;left:0;right:0;top:0;height:27px;
+  display:flex;align-items:center;padding:0 13px;
+  color:#f1f2f2;font:11px Tahoma,"DejaVu Sans",sans-serif;letter-spacing:.15px;
+  background:linear-gradient(#555b61 0%,#383d42 48%,#292d31 100%);
+  border-top:1px solid #777d82;border-bottom:1px solid #171a1d;
+  box-shadow:0 1px 3px #0008;
+  pointer-events:none;
+}
+#desktop:after{
+  content:"";position:absolute;inset:28px 0 0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,#ffffff0a,transparent 40%,#0b1e2b18);
+}
+#icons{top:42px!important;left:13px!important;z-index:1!important;grid-template-rows:repeat(6,91px)!important;gap:5px 10px!important}
+.deskicon{
+  width:86px!important;height:88px!important;padding:5px 3px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:3px!important;
+  border:1px solid transparent!important;border-radius:2px!important;
+  color:#fff!important;text-shadow:1px 1px 2px #17232c,0 1px 3px #17232c!important;
+  font:11px/1.25 Tahoma,"DejaVu Sans",sans-serif!important;
+}
+.deskicon img.cat-asset-icon,.deskicon svg{
+  width:46px!important;height:46px!important;margin:0 auto 2px!important;
+  filter:drop-shadow(1px 2px 1px #10233088)!important;
+}
+.deskicon span{max-width:82px;padding:2px 4px!important;background:#152c3c45!important;border-radius:2px!important}
+.deskicon:hover,.deskicon.selected{background:#dcebf32c!important;border:1px solid #e6f2f5a8!important;box-shadow:inset 0 0 0 1px #24445b!important}
+#panel{
+  height:34px!important;z-index:900!important;padding:3px 6px!important;gap:5px!important;
+  background:linear-gradient(#50565c 0%,#383d42 45%,#292d31 100%)!important;
+  border-top:1px solid #777e84!important;border-bottom:1px solid #171a1d!important;
+  box-shadow:0 -1px 4px #0008!important;
+}
+#menuBtn{
+  position:relative;height:26px!important;min-width:106px!important;padding:0 9px!important;
+  color:#f1f2f2!important;font: bold 11px Tahoma,Arial,sans-serif!important;
+  border:1px solid #202428!important;border-radius:3px!important;
+  background:linear-gradient(#6b7379,#454b50 50%,#34393e)!important;
+  box-shadow:inset 0 1px #ffffff35,0 1px 1px #0008!important;
+}
+#menuBtn:hover{background:linear-gradient(#7b858c,#525a60 50%,#3c4247)!important}
+.catmark{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:17px!important;height:17px!important;margin-right:2px;
+  color:#fff!important;font:bold 11px/1 Tahoma!important;
+  border:1px solid #9bb2c1!important;background:linear-gradient(#6f9bb6,#315b78)!important;
+  box-shadow:inset 0 1px #ffffff55!important;
+}
+#tasklist{gap:4px!important;padding:0 3px!important}
+.task{
+  height:25px!important;min-width:112px!important;max-width:210px!important;
+  color:#e6e8e9!important;font:11px Tahoma,Arial,sans-serif!important;
+  border:1px solid #22272b!important;border-radius:2px!important;
+  background:linear-gradient(#51585e,#3c4247 52%,#30353a)!important;
+  box-shadow:inset 0 1px #ffffff18!important;
+}
+.task.active{
+  color:#fff!important;border-color:#18232b!important;
+  background:linear-gradient(#7194ad,#4c718a 52%,#3c5e75)!important;
+  box-shadow:inset 0 1px #ffffff50,0 0 0 1px #7e9bad55!important;
+}
+#tray{
+  min-width:70px!important;height:25px!important;padding:0 10px!important;
+  color:#e4e7e8!important;border-left:1px solid #171a1d!important;
+  box-shadow:-1px 0 #ffffff22!important;font-weight:normal!important;
+}
+#clock{color:#f0f1f2!important;font:11px Tahoma,Arial,sans-serif!important;text-shadow:0 1px #000}
+#menu{
+  bottom:34px!important;left:5px!important;width:258px!important;padding:4px!important;
+  color:#20272c!important;background:#e5e7e8!important;
+  border:1px solid #1b2227!important;border-radius:3px!important;
+  box-shadow:2px 4px 13px #0009!important;
+}
+.menuhead{
+  height:39px!important;margin:0 0 4px!important;padding:12px 10px!important;
+  color:#fff!important;font:bold 12px Tahoma,Arial,sans-serif!important;
+  background:linear-gradient(#527b98,#315875)!important;
+  border:1px solid #25465d!important;
+}
+.menuitem{
+  height:36px!important;padding:4px 9px!important;gap:10px!important;
+  color:#20272c!important;font:11px Tahoma,"DejaVu Sans",sans-serif!important;
+  border:1px solid transparent!important;
+}
+.menuitem:hover{background:#c9dce8!important;border-color:#8aa9bc!important;outline:0!important}
+.menuitem img.cat-asset-icon,.menuitem svg{width:27px!important;height:27px!important}
+.menuitem[data-app="shutdown"]{border-top:1px solid #b8c0c4!important;margin-top:4px;padding-top:6px!important}
+#windows{inset:0 0 34px!important}
+.window{
+  color:#20272b!important;background:#e5e7e8!important;
+  border:1px solid #1c303d!important;border-radius:3px!important;
+  outline:1px solid #aebbc2!important;
+  box-shadow:2px 3px 0 #10283855,3px 6px 16px #07152188!important;
+}
+.titlebar{
+  height:27px!important;min-height:27px!important;padding:0 5px 0 9px!important;
+  color:#fff!important;font:bold 11px Tahoma,Arial,sans-serif!important;
+  text-shadow:0 1px #1c3445!important;
+  background:linear-gradient(#7394aa 0%,#4d718b 46%,#31546e 100%)!important;
+  border-bottom:1px solid #1c3b50!important;box-shadow:inset 0 1px #c3d4df88!important;
+}
+.wcontrols button{
+  width:21px!important;height:19px!important;padding:0!important;
+  color:#25343e!important;font:bold 12px/15px Tahoma!important;
+  border:1px solid #263f50!important;border-radius:2px!important;
+  background:linear-gradient(#f4f6f6,#c6d0d5)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+.wcontrols button.close{color:#4d201d!important;background:linear-gradient(#f5dedb,#c9857b)!important;border-color:#7c4944!important}
+.content{background:#eceeef!important;color:#252c30!important}
+.toolbar{
+  background:linear-gradient(#f4f5f5,#d8dddf)!important;
+  border-bottom:1px solid #aeb7bb!important;box-shadow:inset 0 1px #fff!important;
+}
+.toolbar button,.classicbtn,.window .content button:not(.wcontrols button){
+  color:#252d31!important;border:1px solid #9ba7ac!important;border-radius:2px!important;
+  background:linear-gradient(#fff,#e7e9e9 48%,#d1d6d8)!important;
+  box-shadow:inset 0 1px #fff,0 1px 1px #00000012!important;
+}
+.toolbar button:hover,.classicbtn:hover,.window .content button:hover{border-color:#64849a!important;background:linear-gradient(#fff,#e7f0f4 50%,#cbdce5)!important}
+.address,.window .content input:not([type="color"]){border:1px solid #9aa5aa!important;border-radius:1px!important;background:#fff!important;box-shadow:inset 0 1px 2px #00000016!important}
+.status{background:linear-gradient(#f1f2f2,#e0e3e4)!important;border-top:1px solid #c0c7ca!important;color:#58666d!important}
+.window .content h2,.window .content h3{color:#315c78!important;font-weight:normal!important}
+.window .content p{color:#46565e!important}
+.window:has(.term) .content{background:#101714!important}
+.term{background:#101714!important;color:#c5d6c8!important;font-family:"DejaVu Sans Mono",monospace!important}
+.filegrid{background:#f7f8f8!important}
+.filetile{border-radius:2px!important}
+.filetile:hover{background:#dce9ef!important;border-color:#aac1ce!important}
+@media(max-width:700px){
+  #desktop:before{font-size:10px;padding-left:8px}
+  #icons{top:38px!important;grid-template-rows:repeat(5,83px)!important}
+  .window{left:4px!important;top:4px!important;width:calc(100% - 8px)!important;height:calc(100% - 42px)!important}
+  .task{min-width:66px!important;max-width:118px!important}
+  #menu{width:min(258px,calc(100vw - 10px))!important}
+}

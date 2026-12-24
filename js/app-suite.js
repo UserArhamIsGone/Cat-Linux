@@ -1,4 +1,4 @@
-/* Cat Linux 2006 application suite upgrades. No external dependencies. */
+/* Cat Linux application suite upgrades. No external dependencies. */
 (()=>{
 'use strict';
 const $=(root,sel)=>sel===undefined?document.querySelector(root):root?.querySelector(sel);
@@ -25,13 +25,69 @@ const enhanceFiles=w=>{
 };
 const enhanceSettings=w=>{
  const content=$(w,'.content'),old=content.firstElementChild;if(!old||content.dataset.enhanced)return;content.dataset.enhanced='1';
+ const get=(key,fallback)=>storageGet('catlinux-'+key,fallback);
+ const set=(key,value)=>{storageSet('catlinux-'+key,String(value));applyPreferences()};
+ const applyPreferences=()=>{
+  applyWallpaper(get('wallpaper','blue'));
+  const root=document.documentElement,desktop=document.querySelector('#desktop'),panel=document.querySelector('#panel');
+  root.dataset.fontScale=get('font-scale','normal');
+  root.dataset.contrast=get('contrast','normal');
+  root.dataset.motion=get('reduce-motion','false')==='true'?'reduced':'normal';
+  root.dataset.windowShadow=get('window-shadows','true');
+  root.dataset.panelSize=get('panel-size','standard');
+  root.dataset.clockVisible=get('clock-visible','true');
+  root.dataset.clockSeconds=get('clock-seconds','false');
+  root.dataset.iconScale=get('icon-scale','normal');
+  if(desktop)desktop.dataset.logoVisible=get('desktop-logo','true');
+  window.dispatchEvent(new CustomEvent('catlinux:clock-format',{detail:get('clock24','false')==='true'}));
+ };
+ applyPreferences();
  const layout=make('div','settings-layout'),nav=make('nav','settings-nav'),pane=make('section','settings-pane');
- const pages=[['Appearance',()=>{pane.replaceChildren(make('h3','','Appearance'));const group=make('div','settings-group');group.append(make('strong','','Desktop wallpaper'));const select=make('select');[['blue','Classic blue'],['green','Forest green'],['slate','Slate grey'],['sand','Warm sand']].forEach(([v,t])=>{const o=make('option','',t);o.value=v;select.append(o)});select.value=storageGet('catlinux-wallpaper','blue');select.addEventListener('change',()=>{applyWallpaper(select.value);storageSet('catlinux-wallpaper',select.value)});group.append(select,make('p','app-note','Changes apply immediately to the desktop.'));pane.append(group)}],
- ['Panel & clock',()=>{pane.replaceChildren(make('h3','','Panel & clock'));const group=make('div','settings-group');group.append(make('strong','','Clock format'));const label=make('label');const check=make('input');check.type='checkbox';check.checked=storageGet('catlinux-clock24','false')==='true';check.addEventListener('change',()=>{storageSet('catlinux-clock24',String(check.checked));window.dispatchEvent(new CustomEvent('catlinux:clock-format',{detail:check.checked}))});label.append(check,make('span','','Use 24-hour time'));group.append(label,make('p','app-note','The panel clock updates with this preference.'));pane.append(group)}],
- ['About',()=>{pane.replaceChildren(make('h3','','System information'));const group=make('div','settings-group');['Cat Linux 2006','Desktop environment: Cat Desktop','Architecture: i386 (simulated)','Theme: Classic Blue / GTK 2'].forEach(t=>group.append(make('p','',t)));pane.append(group)}]];
- pages.forEach(([name,render],i)=>{const b=button(name,()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});if(!i)b.classList.add('active');nav.append(b)});
+ const group=(heading,description)=>{const box=make('div','settings-group');box.append(make('strong','',heading));if(description)box.append(make('p','app-note',description));pane.append(box);return box};
+ const selectControl=(box,label,key,options,fallback)=>{const wrap=make('label','settings-control'),name=make('span','',label),select=make('select');options.forEach(([value,text])=>{const option=make('option','',text);option.value=value;select.append(option)});select.value=get(key,fallback);select.addEventListener('change',()=>set(key,select.value));wrap.append(name,select);box.append(wrap);return select};
+ const checkControl=(box,label,key,fallback)=>{const wrap=make('label','settings-check'),input=make('input');input.type='checkbox';input.checked=get(key,String(fallback))==='true';input.addEventListener('change',()=>set(key,input.checked));wrap.append(input,make('span','',label));box.append(wrap);return input};
+ const pages=[
+  ['Appearance',()=>{
+   pane.replaceChildren(make('h3','','Appearance'),make('p','settings-intro','Choose the desktop finish and interface scale.'));
+   const wall=group('Desktop wallpaper','Changes are applied immediately and saved on this device.');
+   selectControl(wall,'Wallpaper','wallpaper',[['blue','Classic blue'],['green','Forest green'],['slate','Slate grey'],['sand','Warm sand']],'blue');
+   const ui=group('Interface','Adjust the size of text throughout Cat Linux.');
+   selectControl(ui,'Interface text','font-scale',[['small','Small'],['normal','Normal'],['large','Large']],'normal');
+  }],
+  ['Desktop',()=>{
+   pane.replaceChildren(make('h3','','Desktop'),make('p','settings-intro','Control the desktop surface and launcher appearance.'));
+   const icons=group('Desktop icons','These options affect the desktop launchers.');
+   selectControl(icons,'Icon size','icon-scale',[['compact','Compact'],['normal','Normal'],['large','Large']],'normal');
+   checkControl(icons,'Show the Cat Linux desktop watermark','desktop-logo',true);
+  }],
+  ['Panel & clock',()=>{
+   pane.replaceChildren(make('h3','','Panel & clock'),make('p','settings-intro','Customize the bottom panel and its clock.'));
+   const panel=group('Panel','Choose the panel height and clock visibility.');
+   selectControl(panel,'Panel size','panel-size',[['compact','Compact'],['standard','Standard'],['large','Large']],'standard');
+   checkControl(panel,'Show the panel clock','clock-visible',true);
+   const clock=group('Clock format','The clock updates continuously and keeps this preference.');
+   checkControl(clock,'Use 24-hour time','clock24',false);
+   checkControl(clock,'Show seconds','clock-seconds',false);
+  }],
+  ['Windows',()=>{
+   pane.replaceChildren(make('h3','','Windows'),make('p','settings-intro','Tune the classic CatWM window presentation.'));
+   const win=group('Window appearance','Apply these changes to open and future windows.');
+   checkControl(win,'Enable window shadows','window-shadows',true);
+  }],
+  ['Accessibility',()=>{
+   pane.replaceChildren(make('h3','','Accessibility'),make('p','settings-intro','Make the interface easier to read and more comfortable to use.'));
+   const access=group('Display options','These settings are applied across the desktop.');
+   selectControl(access,'Contrast','contrast',[['normal','Standard'],['high','High contrast']],'normal');
+   checkControl(access,'Reduce interface motion','reduce-motion',false);
+  }],
+  ['About',()=>{
+   pane.replaceChildren(make('h3','','About Cat Linux'));
+   const info=group('System information','A browser-based desktop simulation with a classic i386-era interface.');
+   [['Release','0.7.0'],['Architecture','i386 (simulated)'],['Desktop','Cat Desktop 0.7'],['Window manager','CatWM'],['Browser engine','Scramjet integration'],['Storage','Local browser storage']].forEach(([key,value])=>{const line=make('div','settings-info-row');line.append(make('span','',key),make('b','',value));info.append(line)});
+  }]
+ ];
+ pages.forEach(([name,render],index)=>{const b=button(name,()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});if(index===0)b.classList.add('active');nav.append(b)});
  layout.append(nav,pane);content.replaceChildren(layout);pages[0][1]();
- const wallpaper=localStorage.getItem('catlinux-wallpaper');if(wallpaper){const themes={blue:'linear-gradient(145deg,#5d7d96,#42647f 38%,#1c3449)',green:'linear-gradient(145deg,#687b65,#405a43 48%,#263b2b)',slate:'linear-gradient(145deg,#78828a,#4b5963 48%,#29343c)',sand:'linear-gradient(145deg,#9b927e,#756c59 48%,#403b32)'};$('#desktop').style.background=themes[wallpaper]||themes.blue}
 };
 const enhancePaint=w=>{
  const content=$(w,'.content'),canvas=$(content,'canvas');if(!canvas||content.dataset.enhanced)return;content.dataset.enhanced='1';
@@ -54,7 +110,7 @@ const enhanceTerminal=w=>{const content=$(w,'.content'),term=$(content,'.term');
 const enhanceAbout=w=>{
  const content=$(w,'.content'),old=content.firstElementChild;if(!old||content.dataset.enhanced)return;content.dataset.enhanced='1';
  const card=make('div','about-card'),logo=make('div','about-logo'),img=make('img');img.src='assets/cat-linux-mark.svg';img.alt='Cat Linux mark';logo.append(img);
- const intro=make('div');intro.append(make('h2','','Cat Linux 2006'),make('p','subtitle','A classic desktop environment concept'));
+ const intro=make('div');intro.append(make('h2','','Cat Linux'),make('p','subtitle','A classic desktop environment concept'));
  const specs=make('div','about-specs');[['Release','0.7.0'],['Architecture','i386 · simulated'],['Desktop','Cat Desktop 0.7'],['Window manager','CatWM'],['Visual style','GTK 2 / classic Windows'],['Browser engine','Scramjet integration']].forEach(([k,v])=>{const box=make('div','about-spec');box.append(make('b','',k),make('span','',v));specs.append(box)});
  card.append(logo,intro,specs,make('p','app-note','Cat Linux is a browser-based desktop simulation. It does not install a kernel or modify your computer.'));content.replaceChildren(card);
 };
