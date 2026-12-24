@@ -120,7 +120,7 @@ archives(r){const p=panel(r,'Archive Manager','Select an archive to inspect its 
  const label=w=>w.querySelector('.wtitle')?.textContent?.trim()||w.dataset.app||'Application';
  const draw=()=>{
   list.replaceChildren();const windows=getWindows();
-  windows.forEach((w,i)=>{const row=btn('',()=>{selected=w;draw()},'tm-process-row'+(selected===w?' selected':''));const name=el('span','tm-process-name',label(w));const state=el('span','tm-process-state',w.style.display==='none'?'Not responding / minimized':'Running');row.append(name,state);row.dataset.index=String(i);list.append(row)});
+  windows.forEach((w,i)=>{const row=btn('',()=>{selected=w;draw()},'tm-process-row'+(selected===w?' selected':''));const name=el('span','tm-process-name',label(w));const state=el('span','tm-process-state',w.style.display==='none'?'Minimized':'Running');row.append(name,state);row.dataset.index=String(i);list.append(row)});
   if(!windows.length)list.append(el('div','tm-empty','No open applications.'));
   switchBtn.disabled=!selected||!selected.isConnected;endBtn.disabled=!selected||!selected.isConnected;
   footer.textContent=windows.length+' application window'+(windows.length===1?'':'s')+' · Browser simulation';
@@ -130,7 +130,7 @@ archives(r){const p=panel(r,'Archive Manager','Select an archive to inspect its 
  const endSelected=()=>{if(!selected?.isConnected)return;const name=label(selected);selected.querySelector('[data-act="close"]')?.click();if(selected?.isConnected)selected.remove();selected=null;draw();footer.textContent='Closed '+name};
  toolbar.append(refresh,switchBtn,endBtn);tabs.append(appsTab,perfTab);r.append(tabs,toolbar,body,footer);showTab('Applications');
  const observer=new MutationObserver(()=>{if(tab==='Applications')draw()});observer.observe(document.querySelector('#windows')||document.body,{childList:true,subtree:true});
- const cleanup=new MutationObserver(()=>{if(!r.isConnected)cleanup.disconnect()});cleanup.observe(document.body,{childList:true,subtree:true});
+ const cleanup=new MutationObserver(()=>{if(!r.isConnected){observer.disconnect();cleanup.disconnect()}});cleanup.observe(document.body,{childList:true,subtree:true});
 },
 'system-monitor'(r){const p=panel(r,'System Monitor','Browser-reported environment information.');const l=el('div','extra-stats');const draw=()=>{l.replaceChildren();[['Platform',navigator.platform||'Browser'],['Logical CPU cores',navigator.hardwareConcurrency||'Not reported'],['Device memory',navigator.deviceMemory?navigator.deviceMemory+' GB reported':'Not reported'],['Network',navigator.onLine?'Online':'Offline'],['Screen',screen.width+' × '+screen.height]].forEach(([k,v])=>{const x=el('div','extra-row');x.append(el('span','',k),el('b','',String(v)));l.append(x)})};p.append(btn('Refresh',draw),l);draw()},
 'disk-usage'(r){const p=panel(r,'Browser Storage','Usage for this site only, not your physical disk.');const l=el('div','extra-stats');const draw=async()=>{l.replaceChildren();try{const e=await navigator.storage?.estimate()||{};[['Used',((e.usage||0)/1048576).toFixed(2)+' MB'],['Quota',e.quota?(e.quota/1048576).toFixed(1)+' MB':'Not reported']].forEach(([k,v])=>{const x=el('div','extra-row');x.append(el('span','',k),el('b','',v));l.append(x)})}catch{l.textContent='Storage estimate unavailable'}};p.append(btn('Refresh',draw),l);draw()},
