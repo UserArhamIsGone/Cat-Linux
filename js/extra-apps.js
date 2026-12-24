@@ -12,107 +12,126 @@ calculator(r){
  r.classList.add('extra-calculator','win7-calculator');
  const win=r.closest('.window');
  const menu=el('div','win7-calc-menu');
- const modeBtn=el('button','win7-calc-menuitem','Mode');
- const editBtn=el('button','win7-calc-menuitem','Edit');
- const optionsBtn=el('button','win7-calc-menuitem','Options');
- const helpBtn=el('button','win7-calc-menuitem','Help');
- const modePopup=el('div','win7-calc-mode-popup');
- const menuWrap=el('div','win7-calc-menu-wrap');
- const expression=el('div','win7-calc-expression','');
- const display=el('div','win7-calc-display','0');
- const memory=el('div','win7-calc-memory');
- const keys=el('div','win7-calc-keys');
- let current='0',stored=null,operator=null,waiting=false,memoryValue=0,lastExpression='',mode='Standard',angle='DEG';
- const pretty=n=>{if(!Number.isFinite(n))return 'Error';if(Math.abs(n)>=1e15)return n.toExponential(8);return String(Number(n.toPrecision(12)))};
+ const makeMenu=(label)=>btn(label,()=>{},'win7-calc-menuitem');
+ const modeBtn=makeMenu('Mode'),editBtn=makeMenu('Edit'),optionsBtn=makeMenu('Options'),helpBtn=makeMenu('Help');
+ const pop=(cls)=>el('div',cls);
+ const modePopup=pop('win7-calc-popup'),editPopup=pop('win7-calc-popup'),optionsPopup=pop('win7-calc-popup'),helpPopup=pop('win7-calc-popup');
+ const menuItems=[['Standard',()=>setMode('Standard')],['Scientific',()=>setMode('Scientific')],['Programmer',()=>setMode('Programmer')]];
+ const wrap=(button,popup,items)=>{const holder=el('div','win7-calc-menu-wrap');holder.append(button,popup);items.forEach(([label,fn])=>popup.append(btn(label,()=>{popup.classList.remove('open');fn()},'win7-calc-popup-item')));button.addEventListener('click',()=>{[modePopup,editPopup,optionsPopup,helpPopup].forEach(p=>{if(p!==popup)p.classList.remove('open')});popup.classList.toggle('open')});menu.append(holder)};
+ const expression=el('div','win7-calc-expression',''),display=el('div','win7-calc-display','0'),memory=el('div','win7-calc-memory'),keys=el('div','win7-calc-keys');
+ const extras=el('div','win7-calc-extras'),status=el('div','win7-calc-status','Ready');
+ let current='0',stored=null,operator=null,waiting=false,memoryValue=0,lastExpression='',mode='Standard',angle='DEG',base=10,bits=64,progStored=null,progOperator=null,progWaiting=false;
+ const pretty=n=>{if(typeof n==='bigint')return formatBig(n);if(!Number.isFinite(n))return 'Error';if(Math.abs(n)>=1e15)return n.toExponential(8);return String(Number(n.toPrecision(12)))};
  const render=()=>{display.textContent=current;expression.textContent=lastExpression};
- const calculate=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b===0?NaN:a/b):op==='^'?Math.pow(a,b):b;
+ const formatBig=n=>{let value=n;if(base!==10){const mask=(1n<<BigInt(bits))-1n;value=BigInt.asUintN(bits,value)&mask;return value.toString(base).toUpperCase()}return BigInt.asIntN(bits,value).toString(10)};
+ const parseBig=()=>{try{return BigInt(current||'0')}catch{return 0n}};
  const digit=v=>{if(current==='Error'||waiting){current=v;waiting=false}else current=current==='0'?v:current+v;render()};
- const decimal=()=>{if(waiting){current='0.';waiting=false}else if(!current.includes('.'))current+='.';render()};
+ const decimal=()=>{if(mode==='Programmer')return;if(waiting){current='0.';waiting=false}else if(!current.includes('.'))current+='.';render()};
+ const calculate=(a,b,op)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'?(b===0?NaN:a/b):op==='^'?Math.pow(a,b):b;
  const choose=op=>{const n=Number(current);if(stored!==null&&operator&&!waiting){current=pretty(calculate(stored,n,operator));stored=Number(current)}else stored=n;operator=op;waiting=true;lastExpression=pretty(stored)+' '+op;render()};
  const equals=()=>{if(stored===null||!operator)return;const left=stored,right=Number(current),op=operator;lastExpression=pretty(left)+' '+op+' '+pretty(right)+' =';current=pretty(calculate(left,right,op));stored=null;operator=null;waiting=true;render()};
  const clear=all=>{current='0';waiting=false;if(all){stored=null;operator=null;lastExpression=''}render()};
  const unary=name=>{
   const x=Number(current),rad=angle==='DEG'?Math.PI/180:1;
-  const funcs={
-   '√':()=>Math.sqrt(x),'x²':()=>x*x,'x³':()=>x*x*x,'1/x':()=>1/x,
-   'sin':()=>Math.sin(x*rad),'cos':()=>Math.cos(x*rad),'tan':()=>Math.tan(x*rad),
-   'asin':()=>Math.asin(x)/rad,'acos':()=>Math.acos(x)/rad,'atan':()=>Math.atan(x)/rad,
-   'sinh':()=>Math.sinh(x),'cosh':()=>Math.cosh(x),'tanh':()=>Math.tanh(x),
-   'log':()=>Math.log10(x),'ln':()=>Math.log(x),'10ˣ':()=>10**x,'eˣ':()=>Math.exp(x),
-   'n!':()=>{if(x<0||x>170||!Number.isInteger(x))return NaN;let n=1;for(let i=2;i<=x;i++)n*=i;return n},
-   '±':()=>-x,'%':()=>x/100
-  };
-  if(name==='π')current=String(Math.PI);
-  else if(name==='e')current=String(Math.E);
-  else if(name==='DEG/RAD'){angle=angle==='DEG'?'RAD':'DEG';optionsBtn.textContent=angle;return}
-  else if(funcs[name]){lastExpression=name+'('+current+')';current=pretty(funcs[name]())}
+  const funcs={'√':()=>Math.sqrt(x),'x²':()=>x*x,'x³':()=>x*x*x,'1/x':()=>1/x,'sin':()=>Math.sin(x*rad),'cos':()=>Math.cos(x*rad),'tan':()=>Math.tan(x*rad),'asin':()=>Math.asin(x)/rad,'acos':()=>Math.acos(x)/rad,'atan':()=>Math.atan(x)/rad,'sinh':()=>Math.sinh(x),'cosh':()=>Math.cosh(x),'tanh':()=>Math.tanh(x),'log':()=>Math.log10(x),'ln':()=>Math.log(x),'10ˣ':()=>10**x,'eˣ':()=>Math.exp(x),'n!':()=>{if(x<0||x>170||!Number.isInteger(x))return NaN;let n=1;for(let i=2;i<=x;i++)n*=i;return n},'±':()=>-x,'%':()=>x/100};
+  if(name==='π')current=String(Math.PI);else if(name==='e')current=String(Math.E);else if(funcs[name]){lastExpression=name+'('+current+')';current=pretty(funcs[name]())}
   waiting=true;render();
  };
- const action=name=>{
-  if(name==='back'){if(!waiting)current=current.length>1?current.slice(0,-1):'0';render()}
-  else if(name==='ce')clear(false);
-  else if(name==='clear')clear(true);
-  else if(name==='sign')unary('±');
-  else if(name==='sqrt')unary('√');
-  else if(name==='percent')unary('%');
-  else if(name==='reciprocal')unary('1/x');
-  else if(name==='equals')equals();
-  else if(['+','−','×','÷','^'].includes(name))choose(name);
-  else if(name==='decimal')decimal();
-  else if(name==='pi')unary('π');
-  else if(name==='econst')unary('e');
-  else if(/^\d$/.test(name))digit(name);
-  else unary(name);
+ const programmerAction=name=>{
+  if(/^[0-9A-F]$/.test(name)){const n=parseInt(name,16);if(n<base){if(progWaiting||current==='0'){current=name;progWaiting=false}else current+=name}render();return}
+  if(name==='back'){if(!progWaiting)current=current.length>1?current.slice(0,-1):'0';render();return}
+  if(name==='CE'){current='0';progWaiting=false;render();return}
+  if(name==='C'){current='0';progStored=null;progOperator=null;progWaiting=false;lastExpression='';render();return}
+  if(name==='NOT'){current=formatBig(~parseBig());progWaiting=true;lastExpression='NOT';render();return}
+  if(name==='RoL'||name==='RoR'){const mask=(1n<<BigInt(bits))-1n,x=BigInt.asUintN(bits,parseBig()),shift=1n;const v=name==='RoL'?((x<<shift)|(x>>(BigInt(bits)-shift)))&mask:((x>>shift)|(x<<(BigInt(bits)-shift)))&mask;current=formatBig(v);progWaiting=true;render();return}
+  if(name==='('||name===')'){status.textContent='Parentheses are not used in programmer mode.';return}
+  if(['AND','OR','XOR','Mod','Lsh','Rsh','+','−','×','÷'].includes(name)){progStored=parseBig();progOperator=name;progWaiting=true;lastExpression=current+' '+name;render();return}
+  if(name==='='){if(progStored===null||!progOperator)return;const x=progStored,y=parseBig();let v=0n;switch(progOperator){case'AND':v=x&y;break;case'OR':v=x|y;break;case'XOR':v=x^y;break;case'Mod':v=y===0n?0n:x%y;break;case'Lsh':v=x<<BigInt(Number(y%BigInt(bits)));break;case'Rsh':v=x>>BigInt(Number(y%BigInt(bits)));break;case'+':v=x+y;break;case'−':v=x-y;break;case'×':v=x*y;break;case'÷':v=y===0n?0n:x/y;break}lastExpression=formatBig(x)+' '+progOperator+' '+formatBig(y)+' =';current=formatBig(v);progStored=null;progOperator=null;progWaiting=true;render();return}
  };
- const memoryAction=name=>{const n=Number(current);if(name==='MC')memoryValue=0;if(name==='MR'){current=pretty(memoryValue);waiting=true}if(name==='MS')memoryValue=n;if(name==='M+')memoryValue+=n;if(name==='M-')memoryValue-=n;render()};
+ const action=name=>{
+  if(mode==='Programmer'){programmerAction(name);return}
+  if(name==='back'){if(!waiting)current=current.length>1?current.slice(0,-1):'0';render()}
+  else if(name==='ce')clear(false);else if(name==='clear')clear(true);
+  else if(name==='sign')unary('±');else if(name==='sqrt')unary('√');else if(name==='percent')unary('%');else if(name==='reciprocal')unary('1/x');
+  else if(name==='equals'||name==='=')equals();else if(['+','−','×','÷','^'].includes(name))choose(name);else if(name==='decimal')decimal();else if(name==='pi')unary('π');else if(name==='econst')unary('e');else if(/^\d$/.test(name))digit(name);else unary(name);
+ };
+ const memoryAction=name=>{const n=Number(current);if(name==='MC')memoryValue=0;if(name==='MR'){current=pretty(memoryValue);waiting=true}if(name==='MS')memoryValue=n;if(name==='M+')memoryValue+=n;if(name==='M-')memoryValue-=n;render();status.textContent='Memory '+name};
  ['MC','MR','MS','M+','M-'].forEach(name=>memory.append(btn(name,()=>memoryAction(name),'win7-calc-memory-key')));
  const makeKey=(key,label,extra='')=>btn(label,()=>action(key),'win7-calc-key'+(extra?' '+extra:''));
  const drawKeys=()=>{
-  keys.replaceChildren();
+  keys.replaceChildren();extras.replaceChildren();keys.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';keys.style.gridTemplateRows='repeat(5,minmax(0,1fr))';
+  if(mode==='Programmer'){
+   win?.classList.add('calculator-programmer');win?.classList.remove('calculator-scientific');
+   const bases=el('div','win7-calc-base');[['HEX',16],['DEC',10],['OCT',8],['BIN',2]].forEach(([label,value])=>{const b=btn(label,()=>{base=value;bases.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));current=formatBig(parseBig());render()},'win7-calc-mode-option');if(base===value)b.classList.add('selected');bases.append(b)});
+   const widths=el('div','win7-calc-width');[['Qword',64],['Dword',32],['Word',16],['Byte',8]].forEach(([label,value])=>{const b=btn(label,()=>{bits=value;widths.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));current=formatBig(parseBig());render()},'win7-calc-mode-option');if(bits===value)b.classList.add('selected');widths.append(b)});
+   extras.append(bases,widths);
+   const rows=[[['RoL','RoL'],['RoR','RoR'],['NOT','Not'],['AND','And'],['OR','Or']], [['7','7'],['8','8'],['9','9'],['Mod','Mod'],['XOR','Xor']], [['4','4'],['5','5'],['6','6'],['Lsh','Lsh'],['Rsh','Rsh']], [['1','1'],['2','2'],['3','3'],['−','−'],['×','×']], [['A','A'],['B','B'],['C','C'],['D','D'],['÷','÷']], [['E','E'],['F','F'],['0','0'],['+','+'],['=','=']]];
+   keys.style.gridTemplateRows='repeat(6,minmax(0,1fr))';
+   rows.forEach((row,ri)=>row.forEach(([key,label],ci)=>{const k=makeKey(key,label,['AND','OR','XOR','Mod','Lsh','Rsh','+','−','×','÷'].includes(key)?'win7-calc-operator':'');k.style.gridRow=String(ri+1);k.style.gridColumn=String(ci+1);keys.append(k)}));
+   return;
+  }
+  win?.classList.remove('calculator-programmer');
   if(mode==='Scientific'){
-   const rows=[
-    [['sin','sin'],['cos','cos'],['tan','tan'],['log','log'],['ln','ln']],
-    [['asin','sin⁻¹'],['acos','cos⁻¹'],['atan','tan⁻¹'],['sinh','sinh'],['cosh','cosh']],
-    [['x²','x²'],['x³','x³'],['^','xʸ'],['sqrt','√'],['reciprocal','1/x']],
-    [['pi','π'],['econst','e'],['10ˣ','10ˣ'],['eˣ','eˣ'],['n!','n!']],
-    [['7','7'],['8','8'],['9','9'],['÷','÷'],['percent','%']],
-    [['4','4'],['5','5'],['6','6'],['×','×'],['sign','±']],
-    [['1','1'],['2','2'],['3','3'],['−','−'],['back','←']],
-    [['0','0'],['decimal','.'],['clear','C'],['+','+'],['equals','=']]
-   ];
-   keys.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';keys.style.gridTemplateRows='repeat(8,minmax(0,1fr))';
-   rows.forEach((row,ri)=>row.forEach(([key,label],ci)=>{const k=makeKey(key,label,['+','−','×','÷','^'].includes(key)?'win7-calc-operator':'');k.style.gridRow=String(ri+1);k.style.gridColumn=String(ci+1);keys.append(k)}));
+   win?.classList.add('calculator-scientific');
+   const rows=[[['sin','sin'],['cos','cos'],['tan','tan'],['log','log'],['ln','ln']],[['asin','sin⁻¹'],['acos','cos⁻¹'],['atan','tan⁻¹'],['sinh','sinh'],['cosh','cosh']],[['x²','x²'],['x³','x³'],['^','xʸ'],['sqrt','√'],['reciprocal','1/x']],[['pi','π'],['econst','e'],['10ˣ','10ˣ'],['eˣ','eˣ'],['n!','n!']],[['7','7'],['8','8'],['9','9'],['÷','÷'],['percent','%']],[['4','4'],['5','5'],['6','6'],['×','×'],['sign','±']],[['1','1'],['2','2'],['3','3'],['−','−'],['back','←']],[['0','0'],['decimal','.'],['clear','C'],['+','+'],['equals','=']]];
+   keys.style.gridTemplateRows='repeat(8,minmax(0,1fr))';rows.forEach((row,ri)=>row.forEach(([key,label],ci)=>{const k=makeKey(key,label,['+','−','×','÷','^'].includes(key)?'win7-calc-operator':'');k.style.gridRow=String(ri+1);k.style.gridColumn=String(ci+1);keys.append(k)}));
   }else{
-   keys.style.gridTemplateColumns='repeat(5,minmax(0,1fr))';keys.style.gridTemplateRows='repeat(5,minmax(0,1fr))';
-   const rows=[
-    [['back','←'],['ce','CE'],['clear','C'],['sign','±'],['sqrt','√']],
-    [['7','7'],['8','8'],['9','9'],['÷','/'],['percent','%']],
-    [['4','4'],['5','5'],['6','6'],['×','*'],['reciprocal','1/x']],
-    [['1','1'],['2','2'],['3','3'],['−','−']]
-   ];
-   rows.forEach((row,ri)=>row.forEach(([key,label],ci)=>{const k=makeKey(key,label,['+','−','×','÷'].includes(key)?'win7-calc-operator':'');k.style.gridRow=String(ri+1);k.style.gridColumn=String(ci+1);keys.append(k)}));
+   win?.classList.remove('calculator-scientific');
+   const rows=[[['back','←'],['ce','CE'],['clear','C'],['sign','±'],['sqrt','√']],[['7','7'],['8','8'],['9','9'],['÷','/'],['percent','%']],[['4','4'],['5','5'],['6','6'],['×','*'],['reciprocal','1/x']],[['1','1'],['2','2'],['3','3'],['−','−']]];
+   keys.style.gridTemplateRows='repeat(5,minmax(0,1fr))';rows.forEach((row,ri)=>row.forEach(([key,label],ci)=>{const k=makeKey(key,label,['+','−','×','÷'].includes(key)?'win7-calc-operator':'');k.style.gridRow=String(ri+1);k.style.gridColumn=String(ci+1);keys.append(k)}));
    const zero=makeKey('0','0');zero.style.gridRow='5';zero.style.gridColumn='1 / span 2';keys.append(zero);
    const dot=makeKey('decimal','.');dot.style.gridRow='5';dot.style.gridColumn='3';keys.append(dot);
    const plus=makeKey('+','+','win7-calc-operator');plus.style.gridRow='5';plus.style.gridColumn='4';keys.append(plus);
    const eq=makeKey('equals','= ','win7-calc-equals');eq.style.gridColumn='5';eq.style.gridRow='4 / span 2';keys.append(eq);
   }
  };
- const setMode=value=>{mode=value;modePopup.classList.remove('open');modeBtn.textContent='Mode';if(win)win.classList.toggle('calculator-scientific',mode==='Scientific');drawKeys();render()};
- ['Standard','Scientific','Programmer'].forEach(name=>{const item=btn(name,()=>setMode(name),'win7-calc-mode-option');modePopup.append(item)});
- modeBtn.addEventListener('click',()=>modePopup.classList.toggle('open'));
- menuWrap.append(modeBtn,modePopup);
- [editBtn,optionsBtn,helpBtn].forEach(x=>menu.append(x));
- menu.prepend(menuWrap);
- optionsBtn.addEventListener('click',()=>{angle=angle==='DEG'?'RAD':'DEG';optionsBtn.textContent=angle});
- r.append(menu,expression,display,memory,keys);
- drawKeys();
+ const setMode=value=>{mode=value;[modePopup,editPopup,optionsPopup,helpPopup].forEach(p=>p.classList.remove('open'));drawKeys();status.textContent=value+' mode';render()};
+ wrap(modeBtn,modePopup,menuItems);
+ wrap(editBtn,editPopup,[['Copy',()=>{navigator.clipboard?.writeText(current).then(()=>status.textContent='Copied result').catch(()=>status.textContent='Clipboard unavailable')}],['Paste',async()=>{try{const v=await navigator.clipboard.readText();if(/^[0-9A-Fa-f.+-]+$/.test(v)){current=v;waiting=false;render()}}catch{status.textContent='Clipboard permission denied'}}],['Clear',()=>clear(true)]]);
+ wrap(optionsBtn,optionsPopup,[['Degrees (DEG)',()=>{angle='DEG';status.textContent='Angle unit: degrees'}],['Radians (RAD)',()=>{angle='RAD';status.textContent='Angle unit: radians'}]]);
+ wrap(helpBtn,helpPopup,[['Keyboard shortcuts',()=>status.textContent='Digits, + − * /, Enter, Backspace, Escape (clear)'],['About Calculator',()=>status.textContent='Cat Linux Calculator · Standard, Scientific and Programmer modes']]);
+ r.append(menu,expression,display,memory,extras,keys,status);
+ drawKeys();render();
+ const onKey=e=>{
+  if(!r.isConnected||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^\d$/.test(e.key)){e.preventDefault();action(e.key)}
+  else if(e.key==='.'||e.key===','){e.preventDefault();action('decimal')}
+  else if(e.key==='Enter'||e.key==='='){e.preventDefault();action(mode==='Programmer'?'=':'equals')}
+  else if(e.key==='Backspace'){e.preventDefault();action('back')}
+  else if(e.key==='Escape'){e.preventDefault();action('clear')}
+  else if(e.key==='+')action('+');else if(e.key==='-')action('−');else if(e.key==='*')action('×');else if(e.key==='/'){e.preventDefault();action('÷')}
+ };
+ document.addEventListener('keydown',onKey);
+ const observer=new MutationObserver(()=>{if(!r.isConnected){document.removeEventListener('keydown',onKey);observer.disconnect()}});
+ observer.observe(document.body,{childList:true,subtree:true});
 },
 calendar(r){let m=new Date();m.setDate(1);const now=new Date(),h=el('h3','calendar-heading'),g=el('div','calendar-grid'),st=status(r,now.toDateString());const draw=()=>{h.textContent=m.toLocaleDateString(undefined,{month:'long',year:'numeric'});g.replaceChildren();['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>g.append(el('b','calendar-dayname',x)));const first=m.getDay(),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let i=0;i<first;i++)g.append(el('span','calendar-empty'));for(let d=1;d<=days;d++){const date=new Date(m.getFullYear(),m.getMonth(),d),b=btn(String(d),()=>st.textContent=date.toDateString(),'calendar-date');if(date.toDateString()===now.toDateString())b.classList.add('today');g.append(b)}};r.append(bar(btn('Previous',()=>{m.setMonth(m.getMonth()-1);draw()}),btn('Today',()=>{m=new Date(now.getFullYear(),now.getMonth(),1);draw()}),btn('Next',()=>{m.setMonth(m.getMonth()+1);draw()})),h,g);draw()},
 notes(r){const a=el('textarea','extra-editor');a.placeholder='Write a note…';a.value=localStorage.getItem('catlinux-notes')||'';const s=status(r,'Notes are stored in this browser.');r.append(bar(btn('Save',()=>{localStorage.setItem('catlinux-notes',a.value);s.textContent='Saved locally.'}),btn('Download',()=>save('cat-linux-notes.txt',a.value)),btn('Clear',()=>{a.value='';localStorage.removeItem('catlinux-notes');s.textContent='Cleared.'})),a)},
 music(r){const p=panel(r,'Local Music Player','Select an audio file from your device. It is not uploaded.');const f=field('file');f.accept='audio/*';const a=el('audio','extra-audio');a.controls=true;const t=el('p','extra-muted','No track selected');f.onchange=()=>{if(f.files[0]){a.src=URL.createObjectURL(f.files[0]);t.textContent=f.files[0].name}};p.append(f,t,a)},
 'image-viewer'(r){const f=field('file');f.accept='image/*';const img=el('img','image-preview');img.alt='Image preview';const s=status(r,'Choose an image to view it locally.');f.onchange=()=>{if(f.files[0]){img.src=URL.createObjectURL(f.files[0]);s.textContent=f.files[0].name}};r.append(bar(el('label','extra-label','Open image'),f),img)},
 archives(r){const p=panel(r,'Archive Manager','Select an archive to inspect its name and size. Extraction is not included in this browser build.');const f=field('file');f.accept='.zip,.tar,.gz,.7z,.rar';const t=el('p','extra-muted','No archive selected.');f.onchange=()=>{if(f.files[0])t.textContent=f.files[0].name+' — '+f.files[0].size.toLocaleString()+' bytes'};p.append(f,t)},
-'task-manager'(r){const l=el('div','extra-list');const draw=()=>{l.replaceChildren();document.querySelectorAll('#windows .window').forEach(w=>{const row=el('div','extra-row');row.append(el('span','',w.querySelector('.wtitle')?.textContent||'Application'),btn(w.style.display==='none'?'Restore':'Minimize',()=>{w.style.display=w.style.display==='none'?'flex':'none';draw()}));l.append(row)})};r.append(bar(btn('Refresh',draw)),l);draw()},
+'task-manager'(r){
+ const tabs=el('div','tm-tabs'),toolbar=el('div','tm-toolbar'),body=el('div','tm-body'),footer=el('div','tm-footer','Ready');
+ const appsTab=btn('Applications',()=>showTab('Applications'),'tm-tab active'),perfTab=btn('Performance',()=>showTab('Performance'),'tm-tab');
+ const refresh=btn('Refresh',draw,'tm-action'),switchBtn=btn('Switch To',switchSelected,'tm-action'),endBtn=btn('End Task',endSelected,'tm-action tm-danger');
+ const list=el('div','tm-process-list'),perf=el('div','tm-performance');
+ let selected=null,tab='Applications';
+ const getWindows=()=>[...document.querySelectorAll('#windows .window')].filter(w=>w!==r.closest('.window'));
+ const label=w=>w.querySelector('.wtitle')?.textContent?.trim()||w.dataset.app||'Application';
+ const draw=()=>{
+  list.replaceChildren();const windows=getWindows();
+  windows.forEach((w,i)=>{const row=btn('',()=>{selected=w;draw()},'tm-process-row'+(selected===w?' selected':''));const name=el('span','tm-process-name',label(w));const state=el('span','tm-process-state',w.style.display==='none'?'Not responding / minimized':'Running');row.append(name,state);row.dataset.index=String(i);list.append(row)});
+  if(!windows.length)list.append(el('div','tm-empty','No open applications.'));
+  switchBtn.disabled=!selected||!selected.isConnected;endBtn.disabled=!selected||!selected.isConnected;
+  footer.textContent=windows.length+' application window'+(windows.length===1?'':'s')+' · Browser simulation';
+ };
+ const showTab=value=>{tab=value;appsTab.classList.toggle('active',tab==='Applications');perfTab.classList.toggle('active',tab==='Performance');body.replaceChildren();if(tab==='Applications'){body.append(list);draw()}else{const p=el('div','tm-perf-grid');[['Processor',navigator.hardwareConcurrency?navigator.hardwareConcurrency+' logical cores':'Not reported'],['Memory',navigator.deviceMemory?navigator.deviceMemory+' GB device memory reported':'Not exposed by browser'],['Platform',navigator.platform||'Browser'],['Network',navigator.onLine?'Online':'Offline'],['Screen',screen.width+' × '+screen.height]].forEach(([k,v])=>{const card=el('section','tm-perf-card');card.append(el('span','',k),el('strong','',v));p.append(card)});p.append(el('p','tm-note','Browser security does not expose live per-process CPU or RAM usage.'));perf.replaceChildren(p);body.append(perf)}};
+ const switchSelected=()=>{if(!selected?.isConnected)return;selected.style.display='flex';selected.style.zIndex=String(Date.now());selected.querySelector('.titlebar')?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));footer.textContent='Switched to '+label(selected)};
+ const endSelected=()=>{if(!selected?.isConnected)return;const name=label(selected);selected.querySelector('[data-act="close"]')?.click();if(selected?.isConnected)selected.remove();selected=null;draw();footer.textContent='Closed '+name};
+ toolbar.append(refresh,switchBtn,endBtn);tabs.append(appsTab,perfTab);r.append(tabs,toolbar,body,footer);showTab('Applications');
+ const observer=new MutationObserver(()=>{if(tab==='Applications')draw()});observer.observe(document.querySelector('#windows')||document.body,{childList:true,subtree:true});
+ const cleanup=new MutationObserver(()=>{if(!r.isConnected)cleanup.disconnect()});cleanup.observe(document.body,{childList:true,subtree:true});
+},
 'system-monitor'(r){const p=panel(r,'System Monitor','Browser-reported environment information.');const l=el('div','extra-stats');const draw=()=>{l.replaceChildren();[['Platform',navigator.platform||'Browser'],['Logical CPU cores',navigator.hardwareConcurrency||'Not reported'],['Device memory',navigator.deviceMemory?navigator.deviceMemory+' GB reported':'Not reported'],['Network',navigator.onLine?'Online':'Offline'],['Screen',screen.width+' × '+screen.height]].forEach(([k,v])=>{const x=el('div','extra-row');x.append(el('span','',k),el('b','',String(v)));l.append(x)})};p.append(btn('Refresh',draw),l);draw()},
 'disk-usage'(r){const p=panel(r,'Browser Storage','Usage for this site only, not your physical disk.');const l=el('div','extra-stats');const draw=async()=>{l.replaceChildren();try{const e=await navigator.storage?.estimate()||{};[['Used',((e.usage||0)/1048576).toFixed(2)+' MB'],['Quota',e.quota?(e.quota/1048576).toFixed(1)+' MB':'Not reported']].forEach(([k,v])=>{const x=el('div','extra-row');x.append(el('span','',k),el('b','',v));l.append(x)})}catch{l.textContent='Storage estimate unavailable'}};p.append(btn('Refresh',draw),l);draw()},
 'network-tools'(r){const p=panel(r,'Network Tools','Basic details exposed by the browser.');const l=el('div','extra-stats');const draw=()=>{l.replaceChildren();[['Status',navigator.onLine?'Online':'Offline'],['Connection type',navigator.connection?.effectiveType||'Not exposed'],['Downlink',navigator.connection?.downlink?navigator.connection.downlink+' Mb/s':'Not exposed'],['Language',navigator.language||'Unknown']].forEach(([k,v])=>{const x=el('div','extra-row');x.append(el('span','',k),el('b','',String(v)));l.append(x)})};p.append(btn('Refresh',draw),l);draw();window.addEventListener('online',draw);window.addEventListener('offline',draw)},
