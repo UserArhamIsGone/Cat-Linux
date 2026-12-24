@@ -113,21 +113,24 @@ archives(r){const p=panel(r,'Archive Manager','Select an archive to inspect its 
 'task-manager'(r){
  const tabs=el('div','tm-tabs'),toolbar=el('div','tm-toolbar'),body=el('div','tm-body'),footer=el('div','tm-footer','Ready');
  const appsTab=btn('Applications',()=>showTab('Applications'),'tm-tab active'),perfTab=btn('Performance',()=>showTab('Performance'),'tm-tab');
- const refresh=btn('Refresh',draw,'tm-action'),switchBtn=btn('Switch To',switchSelected,'tm-action'),endBtn=btn('End Task',endSelected,'tm-action tm-danger');
  const list=el('div','tm-process-list'),perf=el('div','tm-performance');
- let selected=null,tab='Applications';
+ let selected=null,tab='Applications',switchBtn,endBtn;
+ const refresh=btn('Refresh',()=>draw(),'tm-action');
  const getWindows=()=>[...document.querySelectorAll('#windows .window')].filter(w=>w!==r.closest('.window'));
  const label=w=>w.querySelector('.wtitle')?.textContent?.trim()||w.dataset.app||'Application';
  const draw=()=>{
   list.replaceChildren();const windows=getWindows();
   windows.forEach((w,i)=>{const row=btn('',()=>{selected=w;draw()},'tm-process-row'+(selected===w?' selected':''));const name=el('span','tm-process-name',label(w));const state=el('span','tm-process-state',w.style.display==='none'?'Minimized':'Running');row.append(name,state);row.dataset.index=String(i);list.append(row)});
   if(!windows.length)list.append(el('div','tm-empty','No open applications.'));
-  switchBtn.disabled=!selected||!selected.isConnected;endBtn.disabled=!selected||!selected.isConnected;
+  if(switchBtn)switchBtn.disabled=!selected||!selected.isConnected;
+  if(endBtn)endBtn.disabled=!selected||!selected.isConnected;
   footer.textContent=windows.length+' application window'+(windows.length===1?'':'s')+' · Browser simulation';
  };
  const showTab=value=>{tab=value;appsTab.classList.toggle('active',tab==='Applications');perfTab.classList.toggle('active',tab==='Performance');body.replaceChildren();if(tab==='Applications'){body.append(list);draw()}else{const p=el('div','tm-perf-grid');[['Processor',navigator.hardwareConcurrency?navigator.hardwareConcurrency+' logical cores':'Not reported'],['Memory',navigator.deviceMemory?navigator.deviceMemory+' GB device memory reported':'Not exposed by browser'],['Platform',navigator.platform||'Browser'],['Network',navigator.onLine?'Online':'Offline'],['Screen',screen.width+' × '+screen.height]].forEach(([k,v])=>{const card=el('section','tm-perf-card');card.append(el('span','',k),el('strong','',v));p.append(card)});p.append(el('p','tm-note','Browser security does not expose live per-process CPU or RAM usage.'));perf.replaceChildren(p);body.append(perf)}};
  const switchSelected=()=>{if(!selected?.isConnected)return;selected.style.display='flex';selected.style.zIndex=String(Date.now());selected.querySelector('.titlebar')?.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));footer.textContent='Switched to '+label(selected)};
  const endSelected=()=>{if(!selected?.isConnected)return;const name=label(selected);selected.querySelector('[data-act="close"]')?.click();if(selected?.isConnected)selected.remove();selected=null;draw();footer.textContent='Closed '+name};
+ switchBtn=btn('Switch To',switchSelected,'tm-action');
+ endBtn=btn('End Task',endSelected,'tm-action tm-danger');
  toolbar.append(refresh,switchBtn,endBtn);tabs.append(appsTab,perfTab);r.append(tabs,toolbar,body,footer);showTab('Applications');
  const observer=new MutationObserver(()=>{if(tab==='Applications')draw()});observer.observe(document.querySelector('#windows')||document.body,{childList:true,subtree:true});
  const cleanup=new MutationObserver(()=>{if(!r.isConnected){observer.disconnect();cleanup.disconnect()}});cleanup.observe(document.body,{childList:true,subtree:true});
