@@ -152,6 +152,53 @@
 .window.calculator-window.calculator-scientific .win7-calc-key{font-size:14px!important}
 </style>
 
+
+<style id="compact-calculator-task-manager">
+.window.calculator-window{width:330px!important;height:405px!important;min-width:300px!important;min-height:370px!important;max-width:calc(100vw - 12px)!important;max-height:calc(100vh - 42px)!important}
+.window.calculator-window.calculator-scientific{width:370px!important;height:440px!important;min-width:340px!important;min-height:420px!important}
+.window.calculator-window.calculator-programmer{width:390px!important;height:455px!important;min-width:350px!important;min-height:420px!important}
+.window.calculator-window .content{min-height:0!important}
+.window.calculator-window .extra-app-root.extra-calculator{box-sizing:border-box!important;padding:5px 7px 6px!important;gap:4px!important;overflow:hidden!important}
+.window.calculator-window .win7-calc-menu{height:18px!important;min-height:18px!important;flex:0 0 18px!important;gap:5px!important}
+.win7-calc-menu-wrap{position:relative!important}
+.win7-calc-popup{display:none;position:absolute;z-index:30;left:0;top:19px;min-width:126px;padding:3px;background:#f3f7fa;border:1px solid #819cac;box-shadow:2px 3px 7px #1d344455}
+.win7-calc-popup.open{display:flex;flex-direction:column}
+.win7-calc-popup-item{padding:5px 9px!important;text-align:left!important;border:0!important;background:transparent!important;color:#29465a!important;font:12px "Segoe UI",Tahoma,sans-serif!important;box-shadow:none!important}
+.win7-calc-popup-item:hover,.win7-calc-mode-option.selected{background:#d6eaf5!important}
+.win7-calc-display{height:43px!important;min-height:43px!important;flex:0 0 43px!important;font-size:25px!important}
+.win7-calc-memory{height:23px!important;flex:0 0 23px!important;gap:3px!important}
+.win7-calc-memory-key{font-size:10px!important}
+.win7-calc-keys{gap:4px!important}
+.win7-calc-key{font-size:14px!important}
+.win7-calc-equals{font-size:19px!important}
+.win7-calc-extras{display:flex;gap:4px;flex:0 0 auto;min-height:20px}
+.win7-calc-base,.win7-calc-width{display:flex;gap:2px;flex:1}
+.win7-calc-base button,.win7-calc-width button{flex:1;min-width:0;padding:2px!important;font-size:9px!important}
+.win7-calc-status{flex:0 0 16px;height:16px;padding:2px 5px;border:1px solid #c2cfd6;background:#e7eef2;color:#6c7d87;font:10px "Segoe UI",Tahoma,sans-serif}
+.window.calculator-window.calculator-programmer .win7-calc-display{height:36px!important;min-height:36px!important;flex-basis:36px!important;font-size:21px!important}
+.window.calculator-window.calculator-programmer .win7-calc-memory{display:none!important}
+.window.calculator-window.calculator-programmer .win7-calc-key{font-size:12px!important}
+.tm-tabs{display:flex;gap:3px;border-bottom:1px solid #9aabb5;padding:0 5px}
+.tm-tab{padding:6px 12px;border:1px solid transparent;border-bottom:0;background:transparent;color:#425c6d;font:12px Tahoma}
+.tm-tab.active{background:linear-gradient(#fff,#e8eef2);border-color:#aab9c2;color:#294d65}
+.tm-toolbar{display:flex;gap:5px;padding:7px;border-bottom:1px solid #c4d0d6;background:linear-gradient(#f8fafb,#e1e9ed)}
+.tm-action{padding:5px 10px;border:1px solid #a6b6c0;border-radius:2px;background:linear-gradient(#fff,#dce6eb);color:#355367;font:11px Tahoma}
+.tm-action:disabled{opacity:.45}
+.tm-danger:not(:disabled){color:#853e36}
+.tm-body{flex:1;min-height:0;overflow:auto;padding:7px;background:#f7f9fa}
+.tm-process-list{display:flex;flex-direction:column;gap:3px}
+.tm-process-row{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px;border:1px solid #d0dbe0;background:#fff;color:#354e5e;text-align:left;font:12px Tahoma}
+.tm-process-row.selected{border-color:#6d9ab5;background:#e3f0f6}
+.tm-process-state{color:#75858e;font-size:10px}
+.tm-empty{padding:18px;text-align:center;color:#7c8c94}
+.tm-footer{padding:5px 8px;border-top:1px solid #c4d0d6;background:#e5ecef;color:#657780;font:10px Tahoma}
+.tm-perf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tm-perf-card{padding:10px;border:1px solid #cbd6dc;background:linear-gradient(#fff,#f0f4f6)}
+.tm-perf-card span{display:block;margin-bottom:5px;color:#75848d;font:10px Tahoma}
+.tm-perf-card strong{color:#35566d;font:12px Tahoma}
+.tm-note{grid-column:1/-1;color:#75848d;font:10px/1.5 Tahoma}
+</style>
+
 </head>
 <body>
 <div id="startup"><div class="brand">Cat Linux <span style="color:#879987">[i386]</span></div><div>Cat Linux bootloader 0.6.4</div><div>Loading initial ramdisk...</div><div>Detecting IDE devices... <span style="color:#9cad9c">hda hdb</span></div><div>Starting init sequence...</div><br><div>Press any key to continue <span class="cursor"></span></div></div>
@@ -284,7 +331,7 @@ startup.addEventListener('click',()=>{if(startupIsVisible())beginBoot()});
 window.addEventListener('load',()=>startup.focus());
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').style.display='none';if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='t')openApp('terminal')});
 </script>
-<script src="js/extra-apps.js?v=scientific-mode-4"></script>
+<script src="js/extra-apps.js?v=programmer-taskmanager-5"></script>
 <script src="js/app-suite.js"></script>
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/system.js"></script>
