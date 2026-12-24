@@ -184,8 +184,8 @@ $('#gnome-search').onclick=()=>openApp('file-search');
 function updateBatteryDisplay(battery){const el=$('#gnome-battery'),level=$('#gnome-battery-level');const pct=Math.round(battery.level*100);level.textContent=pct+'%';const state=(battery.charging?'Charging · ':'')+pct+'% battery';el.title=state;el.setAttribute('aria-label',state);el.classList.toggle('charging',battery.charging);el.style.setProperty('--battery-level',pct+'%')}
 async function initBatteryDisplay(){const el=$('#gnome-battery');if(!navigator.getBattery){el.title='Battery information is not supported by this browser';el.setAttribute('aria-label','Battery information unavailable');$('#gnome-battery-level').textContent='N/A';return}try{const battery=await navigator.getBattery();const update=()=>updateBatteryDisplay(battery);update();battery.addEventListener('levelchange',update);battery.addEventListener('chargingchange',update)}catch{el.title='Battery information is unavailable';el.setAttribute('aria-label','Battery information unavailable');$('#gnome-battery-level').textContent='N/A'}}
 initBatteryDisplay();
-function updateGnomeClock(){const now=new Date();$('#clock').textContent=now.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});$('#clock').title=now.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'})}
-updateGnomeClock();setInterval(updateGnomeClock,1000);
+/* The panel clock is owned by js/system-clock.js. Avoid a second
+   inline timer that overrides its formatting and settings. */
 function updateNetworkStatus(){const online=navigator.onLine;const el=$('#gnome-network');el.title=online?'Network connected':'Network offline';el.setAttribute('aria-label',el.title);el.classList.toggle('offline',!online)}
 updateNetworkStatus();window.addEventListener('online',updateNetworkStatus);window.addEventListener('offline',updateNetworkStatus);
 $('#gnome-volume').onclick=e=>{const b=e.currentTarget,muted=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!muted));b.setAttribute('aria-label',muted?'Mute sound':'Unmute sound');b.classList.toggle('muted',!muted)};
