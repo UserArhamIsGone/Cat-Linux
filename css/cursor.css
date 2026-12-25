@@ -1,4 +1,4 @@
-/* Use the exact pointer image supplied by the user. */
-html, body, * {
-  cursor: url("https://miro.medium.com/0*oa0XcvM99Y5clDsj.png") 8 8, auto !important;
+/* Exact, tightly-cropped pointer supplied by the user. Keep this final so older cursor rules cannot win. */
+html, body, body *, body *::before, body *::after {
+  cursor: url("../assets/cursor.png") 0 0, auto !important;
 }
