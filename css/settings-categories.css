@@ -4,3 +4,15 @@
 :root[data-key-repeat="off"]{--cat-key-repeat:0}
 :root[data-pointer-speed="slow"]{cursor:default}
 :root[data-pointer-speed="fast"]{cursor:default}
+
+/* Live effects for the extended Control Center preferences. */
+:root[data-power-saving="true"] #desktop{filter:brightness(.94) saturate(.9)}
+:root[data-screen-dimmed="true"] #desktop{filter:brightness(.48)!important;transition:filter .6s ease}
+:root[data-screen-dimmed="true"] #panel{filter:brightness(.65)}
+:root[data-pointer-speed="slow"]{--cat-pointer-profile:slow}
+:root[data-pointer-speed="normal"]{--cat-pointer-profile:normal}
+:root[data-pointer-speed="fast"]{--cat-pointer-profile:fast}
+:root[data-audio-volume="0"] #gnome-volume,:root[data-sound-muted="true"] #gnome-volume{opacity:.55}
+:root[data-tap-to-click="false"] #desktop{--cat-tap-to-click:disabled}
+:root[data-natural-scroll="true"] .window .content{overscroll-behavior:contain}
+.settings-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px}

@@ -69,7 +69,7 @@
 :root[data-panel-size="large"] #menu{bottom:44px}
 :root[data-panel-size="compact"] #menuBtn,:root[data-panel-size="compact"] .task,:root[data-panel-size="compact"] #tray{height:23px}
 :root[data-panel-size="large"] #menuBtn,:root[data-panel-size="large"] .task,:root[data-panel-size="large"] #tray{height:35px}
-:root[data-clock-visible="false"] #tray{display:none}
+:root[data-clock-visible="false"] #clock{visibility:hidden}
 :root[data-icon-scale="compact"] .deskicon{transform:scale(.88);transform-origin:top left}
 :root[data-icon-scale="large"] .deskicon{transform:scale(1.12);transform-origin:top left}
 :root[data-motion="reduced"] *, :root[data-motion="reduced"] *:before,:root[data-motion="reduced"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

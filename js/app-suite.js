@@ -26,21 +26,51 @@ const enhanceFiles=w=>{
 const enhanceSettings=w=>{
  const content=$(w,'.content'),old=content.firstElementChild;if(!old||content.dataset.enhanced)return;content.dataset.enhanced='1';
  const get=(key,fallback)=>storageGet('catlinux-'+key,fallback);
- const set=(key,value)=>{storageSet('catlinux-'+key,String(value));applyPreferences()};
+ let dimTimer=null;
  const applyPreferences=()=>{
   applyWallpaper(get('wallpaper','blue'));
-  const root=document.documentElement,desktop=document.querySelector('#desktop'),panel=document.querySelector('#panel');
-  root.dataset.fontScale=get('font-scale','normal');
-  root.dataset.contrast=get('contrast','normal');
-  root.dataset.motion=get('reduce-motion','false')==='true'?'reduced':'normal';
-  root.dataset.windowShadow=get('window-shadows','true');
-  root.dataset.panelSize=get('panel-size','standard');
-  root.dataset.clockVisible=get('clock-visible','true');
-  root.dataset.clockSeconds=get('clock-seconds','false');
-  root.dataset.iconScale=get('icon-scale','normal');
+  const root=document.documentElement,desktop=document.querySelector('#desktop');
+  const put=(attr,key,fallback)=>root.dataset[attr]=get(key,fallback);
+  put('fontScale','font-scale','normal');
+  put('contrast','contrast','normal');
+  put('motion','reduce-motion','false')==='true'?(root.dataset.motion='reduced'):(root.dataset.motion='normal');
+  put('windowShadow','window-shadows','true');
+  put('panelSize','panel-size','standard');
+  put('clockVisible','clock-visible','true');
+  put('clockSeconds','clock-seconds','false');
+  put('iconScale','icon-scale','normal');
+  put('desktopIcons','desktop-icons','true');
+  put('taskButtons','task-buttons','true');
+  put('menuButton','menu-button','true');
+  put('focusRing','focus-ring','false')==='true'?(root.dataset.focusRing='high'):(root.dataset.focusRing='normal');
+  put('powerSaving','power-saving','false');
+  put('networkEnabled','network-enabled','true');
+  put('networkType','network-type','wired');
+  put('audioVolume','audio-volume','75');
+  put('soundMuted','sound-muted','false');
+  put('mediaNotifications','media-notifications','true');
+  put('pointerSpeed','pointer-speed','normal');
+  put('doubleClickSpeed','double-click-speed','normal');
+  put('tapToClick','tap-to-click','true');
+  put('naturalScroll','natural-scroll','false');
+  put('keyRepeat','key-repeat','normal');
+  put('keyRepeatDelay','key-repeat-delay','medium');
   if(desktop)desktop.dataset.logoVisible=get('desktop-logo','true');
-  window.dispatchEvent(new CustomEvent('catlinux:clock-format',{detail:get('clock24','false')==='true'}));
+  const network=document.querySelector('#gnome-network');
+  if(network){const online=get('network-enabled','true')==='true'&&navigator.onLine;network.classList.toggle('offline',!online);network.title=online?'Simulated network enabled · '+get('network-type','wired'):'Network disabled';network.setAttribute('aria-label',network.title)}
+  const volume=document.querySelector('#gnome-volume');
+  if(volume){const muted=get('sound-muted','false')==='true'||get('audio-volume','75')==='0';volume.classList.toggle('muted',muted);volume.setAttribute('aria-pressed',String(muted));volume.title=muted?'Sound muted':'Volume '+get('audio-volume','75')+'%';volume.setAttribute('aria-label',volume.title);volume.style.setProperty('--cat-volume',get('audio-volume','75')+'%')}
+  if(dimTimer)clearTimeout(dimTimer);
+  root.dataset.screenDimmed='false';
+  const delay=get('screen-dim-delay','never');
+  if(delay!=='never'&&get('keep-awake','true')!=='true'){
+   dimTimer=setTimeout(()=>{root.dataset.screenDimmed='true'},Number(delay)*60000);
+  }
+  window.dispatchEvent(new Event('catlinux:clock-format'));
  };
+ const set=(key,value)=>{storageSet('catlinux-'+key,String(value));applyPreferences()};
+ const resetDim=()=>{const root=document.documentElement;root.dataset.screenDimmed='false';if(dimTimer)clearTimeout(dimTimer);const delay=get('screen-dim-delay','never');if(delay!=='never'&&get('keep-awake','true')!=='true')dimTimer=setTimeout(()=>{root.dataset.screenDimmed='true'},Number(delay)*60000)};
+ ['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(type=>window.addEventListener(type,resetDim,{passive:true}));
  applyPreferences();
  const layout=make('div','settings-layout'),nav=make('nav','settings-nav'),pane=make('section','settings-pane');
  const group=(heading,description)=>{const box=make('div','settings-group');box.append(make('strong','',heading));if(description)box.append(make('p','app-note',description));pane.append(box);return box};
@@ -86,7 +116,7 @@ const enhanceSettings=w=>{
    checkControl(net,'Enable network connection','network-enabled',true);
    selectControl(net,'Connection type','network-type',[['wired','Wired connection'],['wireless','Wireless connection']],'wired');
    const host=group('Computer identity','Set the display name used by the simulated network.');
-   const wrap=make('label','settings-control'),name=make('span','','Computer name'),field=make('input');field.type='text';field.maxLength=32;field.value=get('hostname','catlinux');field.className='extra-field';field.addEventListener('change',()=>set('hostname',field.value.trim()||'catlinux'));wrap.append(name,field);host.append(wrap);
+   const wrap=make('label','settings-control'),name=make('span','','Computer name'),field=make('input');field.type='text';field.maxLength=32;field.value=get('hostname','catlinux');field.className='extra-field';field.addEventListener('change',()=>{field.value=field.value.trim().replace(/[^a-zA-Z0-9-]/g,'').slice(0,32)||'catlinux';set('hostname',field.value)});wrap.append(name,field);host.append(wrap);
   }],
   ['Devices',()=>{
    pane.replaceChildren(make('h3','','Devices'),make('p','settings-intro','Configure the simulated audio and connected-device preferences.'));
