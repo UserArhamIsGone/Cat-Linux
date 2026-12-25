@@ -362,64 +362,99 @@ Open the catlinux folder to browse the Linux kernel source-tree layout.
 function initSystemSettings(w){
  const root=w.querySelector('.settings-layout');if(!root)return;
  const pane=root.querySelector('.settings-pane'),nav=root.querySelector('.settings-nav');
- const read=(key,fallback)=>{try{return localStorage.getItem('catlinux-'+key)??fallback}catch{return fallback}};
- const write=(key,value)=>{try{localStorage.setItem('catlinux-'+key,String(value))}catch{}};
- const setAttr=(key,value)=>{document.documentElement.dataset[key]=value;write('ui-'+key,value)};
+ const read=(key,fallback)=>{try{return localStorage.getItem('catlinux-'+key)??String(fallback)}catch{return String(fallback)}};
+ const write=(key,value)=>{try{localStorage.setItem('catlinux-'+key,String(value))}catch(error){console.warn('Settings could not be saved',error)}};
+ const rootEl=document.documentElement;
  const wallpapers={
   blue:'radial-gradient(ellipse at 74% 16%,#d7e2e733 0,transparent 34%),linear-gradient(135deg,#6f8da2 0%,#456a84 38%,#29475f 72%,#172f43 100%)',
   gnome:'radial-gradient(ellipse at 70% 20%,#b2c4c9 0,transparent 33%),linear-gradient(135deg,#819da4 0%,#617f8a 34%,#405f6c 70%,#2b4654 100%)',
   olive:'radial-gradient(ellipse at 75% 18%,#d6d7b755 0,transparent 35%),linear-gradient(135deg,#8d9875,#657b5e 48%,#354e42)',
   night:'radial-gradient(ellipse at 75% 18%,#7186a455 0,transparent 34%),linear-gradient(135deg,#35445e,#202f49 55%,#111c2e)'
  };
- function applyWallpaper(value){if(!wallpapers[value])value='blue';const desk=document.querySelector('#desktop');if(desk)desk.style.setProperty('background',wallpapers[value],'important');write('wallpaper',value);const select=pane.querySelector('[data-setting="wallpaper"]');if(select)select.value=value}
- function page(name){
-  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.settingsPage===name));
-  const pages={
-   appearance:['Appearance','Customize the look and feel of your Cat Linux desktop.','<div class="settings-group"><strong>Desktop background</strong><label class="settings-control"><span>Wallpaper</span><select data-setting="wallpaper"><option value="blue">Cat Linux Blue</option><option value="gnome">GNOME 2 Slate</option><option value="olive">Olive Garden</option><option value="night">Midnight</option></select></label><p class="app-note">Changes apply immediately and are saved on this device.</p></div><div class="settings-group"><strong>Window theme</strong><div class="settings-info-row"><span>Current theme</span><b>GNOME 2 · Clearlooks</b></div><div class="settings-info-row"><span>Display mode</span><b>Automatic</b></div></div>'],
-   desktop:['Desktop','Manage desktop icons and visual effects.','<div class="settings-group"><strong>Desktop icons</strong><label class="settings-check"><input type="checkbox" data-setting="logo-visible"> Show Cat Linux desktop watermark</label><label class="settings-check"><input type="checkbox" data-setting="desktop-icons"> Show desktop icons</label><label class="settings-control"><span>Icon size</span><select data-setting="icon-scale"><option value="compact">Compact</option><option value="normal">Normal</option><option value="large">Large</option></select></label></div><div class="settings-group"><strong>Effects</strong><label class="settings-check"><input type="checkbox" data-setting="motion"> Reduce animations and transitions</label></div>'],
-   panel:['Panel & Clock','Adjust the desktop panel and clock display.','<div class="settings-group"><strong>Panel</strong><label class="settings-control"><span>Panel size</span><select data-setting="panel-size"><option value="compact">Compact</option><option value="normal">Normal</option><option value="large">Large</option></select></label><label class="settings-check"><input type="checkbox" data-setting="clock-visible"> Show clock in panel</label><label class="settings-check"><input type="checkbox" data-setting="clock24"> Use 24-hour clock</label><label class="settings-check"><input type="checkbox" data-setting="clock-seconds"> Show seconds</label><label class="settings-check"><input type="checkbox" data-setting="clock-date"> Show date beside the clock</label><label class="settings-check"><input type="checkbox" data-setting="task-buttons"> Show open-window buttons</label><label class="settings-check"><input type="checkbox" data-setting="menu-button"> Show Applications menu button</label></div>'],
-   accessibility:['Accessibility','Optional display preferences. Normal desktop sizing remains unchanged by default.','<div class="settings-group"><strong>Text size</strong><label class="settings-control"><span>Interface text</span><select data-setting="font-scale"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label><label class="settings-check"><input type="checkbox" data-setting="contrast"> Increase interface contrast</label><label class="settings-check"><input type="checkbox" data-setting="focus-ring"> Strong keyboard focus indicators</label><label class="settings-check"><input type="checkbox" data-setting="window-shadow"> Show window shadows</label><p class="app-note">These options change the interface only; they do not alter your display resolution.</p></div>'],
-   sound:['Sound','Control the desktop notification and system sound state.','<div class="settings-group"><strong>System sound</strong><label class="settings-check"><input type="checkbox" data-setting="sound-enabled"> Enable system sound</label><p class="app-note">Sound output depends on browser and device support.</p></div>'],
-   about:['System Information','Information about this Cat Linux session.','<div class="settings-group"><div class="settings-info-row"><span>Operating system</span><b>Cat Linux 0.7.0</b></div><div class="settings-info-row"><span>Kernel</span><b>2.6.18-cat · i386</b></div><div class="settings-info-row"><span>Desktop</span><b>Cat Desktop 0.7</b></div><div class="settings-info-row"><span>Window manager</span><b>CatWM</b></div><div class="settings-info-row"><span>Theme</span><b>GNOME 2 · Clearlooks</b></div></div>']
+ const defaults={
+  wallpaper:'blue',fontScale:'normal',logoVisible:'true',desktopIcons:'true',iconScale:'normal',
+  motion:'false',panelSize:'normal',clockVisible:'true',clock24:'false',clockSeconds:'false',
+  clockDate:'false',taskButtons:'true',menuButton:'true',contrast:'false',focusRing:'false',
+  windowShadow:'true',soundEnabled:'true',networkEnabled:'true',networkType:'wired',hostname:'catlinux',
+  audioOutput:'speakers',audioVolume:'75',soundMuted:'false',mediaNotifications:'true',
+  powerSaving:'false',screenDimDelay:'never',keepAwake:'true',keyRepeat:'normal',
+  keyRepeatDelay:'medium',pointerSpeed:'normal',doubleClickSpeed:'normal',
+  tapToClick:'true',naturalScroll:'false',dateFormat:'short',weekStart:'sunday'
+ };
+ const keyFor=key=>key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase());
+ const get=key=>read(key,defaults[key]??'');
+ const put=(key,value)=>{write(key,value);};
+ let dimTimer=null;
+ const apply=()=>{
+  const desk=document.querySelector('#desktop');
+  if(desk){desk.style.setProperty('background',wallpapers[get('wallpaper')]||wallpapers.blue,'important');desk.dataset.logoVisible=get('logoVisible')}
+  const attrs={
+   fontScale:get('fontScale'),desktopIcons:get('desktopIcons'),iconScale:get('iconScale'),
+   motion:get('motion')==='true'?'reduced':'normal',panelSize:get('panelSize'),
+   clockVisible:get('clockVisible'),taskButtons:get('taskButtons'),menuButton:get('menuButton'),
+   contrast:get('contrast')==='true'?'high':'normal',focusRing:get('focusRing')==='true'?'high':'normal',
+   windowShadow:get('windowShadow')==='true'?'true':'false',powerSaving:get('powerSaving'),
+   networkEnabled:get('networkEnabled'),networkType:get('networkType'),audioVolume:get('audioVolume'),
+   soundMuted:get('soundMuted'),pointerSpeed:get('pointerSpeed'),tapToClick:get('tapToClick'),
+   naturalScroll:get('naturalScroll')
   };
-  const [title,desc,body]=pages[name]||pages.appearance;
-  pane.innerHTML='<h3>'+title+'</h3><p class="settings-intro">'+desc+'</p>'+body;
+  Object.entries(attrs).forEach(([key,value])=>rootEl.dataset[key]=value);
+  const network=document.querySelector('#gnome-network');
+  if(network){const online=get('networkEnabled')==='true'&&navigator.onLine;network.classList.toggle('offline',!online);network.title=(online?'Simulated connection active':'Network disabled')+' · '+get('networkType');network.setAttribute('aria-label',network.title)}
+  const volume=document.querySelector('#gnome-volume');
+  if(volume){const muted=get('soundMuted')==='true'||get('audioVolume')==='0'||get('soundEnabled')==='false';volume.classList.toggle('muted',muted);volume.setAttribute('aria-pressed',String(muted));volume.title=muted?'Sound muted':'Volume '+get('audioVolume')+'%';volume.setAttribute('aria-label',volume.title)}
+  window.dispatchEvent(new Event('catlinux:clock-format'));
+  if(dimTimer)clearTimeout(dimTimer);
+  rootEl.dataset.screenDimmed='false';
+  const delay=get('screenDimDelay');
+  if(delay!=='never'&&get('keepAwake')!=='true')dimTimer=setTimeout(()=>rootEl.dataset.screenDimmed='true',Number(delay)*60000);
+ };
+ const resetDim=()=>{if(dimTimer){clearTimeout(dimTimer);dimTimer=null}rootEl.dataset.screenDimmed='false';const delay=get('screenDimDelay');if(delay!=='never'&&get('keepAwake')!=='true')dimTimer=setTimeout(()=>rootEl.dataset.screenDimmed='true',Number(delay)*60000)};
+ ['pointerdown','keydown','wheel','touchstart'].forEach(type=>window.addEventListener(type,resetDim,{passive:true}));
+ const select=(label,key,options)=>'<label class="settings-control"><span>'+label+'</span><select data-setting="'+key+'">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>';
+ const check=(label,key)=>'<label class="settings-check"><input type="checkbox" data-setting="'+key+'"><span>'+label+'</span></label>';
+ const field=(label,key)=>'<label class="settings-control"><span>'+label+'</span><input class="extra-field" type="text" maxlength="32" data-setting="'+key+'"></label>';
+ const group=(title,body,note='')=>'<div class="settings-group"><strong>'+title+'</strong>'+body+(note?'<p class="app-note">'+note+'</p>':'')+'</div>';
+ const info=(label,value)=>'<div class="settings-info-row"><span>'+label+'</span><b>'+value+'</b></div>';
+ const pages={
+  appearance:['Appearance','Customize the Cat Linux desktop.',group('Desktop background',select('Wallpaper','wallpaper',[['blue','Cat Linux Blue'],['gnome','GNOME 2 Slate'],['olive','Olive Garden'],['night','Midnight']]),'Changes apply immediately and are saved on this device.')+group('Window theme',info('Current theme','GNOME 2 · Clearlooks')+info('Display mode','Automatic'))],
+  desktop:['Desktop','Manage desktop icons and visual effects.',group('Desktop icons',check('Show Cat Linux desktop watermark','logoVisible')+check('Show desktop icons','desktopIcons')+select('Icon size','iconScale',[['compact','Compact'],['normal','Normal'],['large','Large']] ))+group('Effects',check('Reduce animations and transitions','motion'))],
+  panel:['Panel & Clock','Adjust the panel and clock.',group('Panel',select('Panel size','panelSize',[['compact','Compact'],['normal','Normal'],['large','Large']])+check('Show clock in panel','clockVisible')+check('Show open-window buttons','taskButtons')+check('Show Applications menu button','menuButton'))+group('Clock format',check('Use 24-hour clock','clock24')+check('Show seconds','clockSeconds')+check('Show date beside the clock','clockDate'))],
+  accessibility:['Accessibility','Optional interface readability and navigation settings.',group('Display',select('Interface text','fontScale',[['small','Small'],['normal','Normal'],['large','Large']])+check('Increase interface contrast','contrast')+check('Strong keyboard focus indicators','focusRing')+check('Show window shadows','windowShadow'))],
+  sound:['Sound','Configure simulated Cat Linux system sound.',group('System sound',check('Enable system sound','soundEnabled')+check('Mute system sounds','soundMuted')+select('System volume','audioVolume',[['0','Muted'],['25','25%'],['50','50%'],['75','75%'],['100','100%']]))],
+  network:['Network','Manage the simulated network state for this browser session.',group('Connection',check('Enable network connection','networkEnabled')+select('Connection type','networkType',[['wired','Wired connection'],['wireless','Wireless connection']]))+group('Computer identity',field('Computer name','hostname'),'This name is local to the Cat Linux simulation.')],
+  devices:['Devices','Configure simulated audio and removable-device preferences.',group('Audio output',select('Output device','audioOutput',[['speakers','Built-in speakers'],['headphones','Headphones'],['hdmi','HDMI output']])+select('System volume','audioVolume',[['0','Muted'],['25','25%'],['50','50%'],['75','75%'],['100','100%']]))+group('Device behavior',check('Mute system sounds','soundMuted')+check('Show removable-media notifications','mediaNotifications'))],
+  power:['Power Management','Set power-saving behavior for this desktop simulation.',group('Power saving',check('Enable power-saving mode','powerSaving')+select('Dim desktop after','screenDimDelay',[['never','Never'],['5','5 minutes'],['10','10 minutes'],['15','15 minutes'],['30','30 minutes']])+check('Keep display awake while an app is open','keepAwake'),'Screen dimming is a visual simulation; it does not change your monitor power state.')],
+  keyboard:['Keyboard','Review simulated keyboard preferences.',group('Typing',select('Key repeat','keyRepeat',[['off','Off'],['slow','Slow'],['normal','Normal'],['fast','Fast']])+select('Repeat delay','keyRepeatDelay',[['long','Long'],['medium','Medium'],['short','Short']]),'The browser cannot change your operating system keyboard settings.')+group('Desktop shortcuts',info('Ctrl + Alt + T','Open Terminal')+info('Esc','Close the Applications menu'))],
+  mouse:['Mouse & Touchpad','Configure simulated pointer and touchpad preferences.',group('Pointer',select('Pointer speed','pointerSpeed',[['slow','Slow'],['normal','Normal'],['fast','Fast']])+select('Double-click speed','doubleClickSpeed',[['slow','Slow'],['normal','Normal'],['fast','Fast']]))+group('Touchpad',check('Enable tap-to-click','tapToClick')+check('Natural scrolling','naturalScroll'),'These preferences are stored locally; browser pointer hardware settings are unchanged.')],
+  date:['Date & Time','Choose how Cat Linux displays date and time.',group('Time display',check('Use 24-hour time','clock24')+check('Show seconds','clockSeconds')+select('Date format','dateFormat',[['short','Short date'],['long','Long date'],['weekday','Weekday and date']])+select('First day of week','weekStart',[['sunday','Sunday'],['monday','Monday']]))],
+  about:['System Information','Information about this Cat Linux session.',group('System',info('Operating system','Cat Linux 0.7.0')+info('Kernel','2.6.18-cat · i386 (simulated)')+info('Desktop','Cat Desktop 0.7')+info('Window manager','CatWM'))]
+ };
+ const render=name=>{
+  const data=pages[name]||pages.appearance;
+  nav.querySelectorAll('[data-settings-page]').forEach(b=>b.classList.toggle('active',b.dataset.settingsPage===name));
+  pane.innerHTML='<h3>'+data[0]+'</h3><p class="settings-intro">'+data[1]+'</p>'+data[2];
   pane.querySelectorAll('[data-setting]').forEach(control=>{
-   const key=control.dataset.setting;
-   let value=read(key, key==='wallpaper'?'blue':key==='panel-size'||key==='font-scale'||key==='icon-scale'?'normal':key==='clock-visible'||key==='logo-visible'||key==='desktop-icons'||key==='task-buttons'||key==='menu-button'||key==='window-shadow'?'true':'false');
-   if(control.type==='checkbox')control.checked=value==='true'||(key==='logo-visible'&&document.querySelector('#desktop')?.dataset.logoVisible==='true');
+   const key=control.dataset.setting,value=get(key);
+   if(control.type==='checkbox')control.checked=value==='true';
    else control.value=value;
   });
- }
- nav.addEventListener('click',e=>{const b=e.target.closest('[data-settings-page]');if(b)page(b.dataset.settingsPage)});
+ };
+ nav.replaceChildren();
+ Object.entries(pages).forEach(([key,data])=>{
+  const b=document.createElement('button');b.type='button';b.dataset.settingsPage=key;b.textContent=data[0];nav.append(b);
+ });
+ nav.addEventListener('click',e=>{const b=e.target.closest('[data-settings-page]');if(b)render(b.dataset.settingsPage)});
  pane.addEventListener('change',e=>{
   const c=e.target.closest('[data-setting]');if(!c)return;
-  const key=c.dataset.setting,value=c.type==='checkbox'?String(c.checked):c.value;
-  if(key==='wallpaper')applyWallpaper(value);
-  else if(key==='clock24'||key==='clock-seconds'||key==='clock-visible'){write(key,value);window.dispatchEvent(new Event('catlinux:clock-format'))}
-  else if(key==='sound-enabled'){write(key,value);const vol=document.querySelector('#gnome-volume');if(vol){vol.setAttribute('aria-pressed',String(value!=='true'));vol.setAttribute('aria-label',value==='true'?'Mute sound':'Unmute sound');vol.classList.toggle('muted',value!=='true')}}
-  else if(key==='logo-visible'){document.querySelector('#desktop')?.setAttribute('data-logo-visible',value)}
-  else if(key==='motion')setAttr('motion',value==='true'?'reduced':'normal');
-  else if(key==='desktop-icons')setAttr('desktop-icons',value);
-  else if(key==='task-buttons')setAttr('task-buttons',value);
-  else if(key==='menu-button')setAttr('menu-button',value);
-  else if(key==='window-shadow')setAttr('window-shadow',value);
-  else if(key==='focus-ring')setAttr('focus-ring',value==='true'?'high':'normal');
-  else if(key==='clock-date'){write(key,value);window.dispatchEvent(new Event('catlinux:clock-format'))}
-  else if(key==='contrast')setAttr('contrast',value==='true'?'high':'normal');
-  else if(key==='icon-scale')setAttr('icon-scale',value);
-  else if(key==='font-scale')setAttr('font-scale',value);
-  else if(key==='panel-size')setAttr('panel-size',value);
-  write(key,value);
+  let value=c.type==='checkbox'?String(c.checked):c.value;
+  const key=c.dataset.setting;
+  if(key==='hostname'){value=value.trim().replace(/[^a-zA-Z0-9-]/g,'').slice(0,32)||'catlinux';c.value=value}
+  put(key,value);apply();
  });
- const desk=document.querySelector('#desktop');
- const savedWallpaper=read('wallpaper','blue');applyWallpaper(savedWallpaper);if(desk&&!desk.hasAttribute('data-logo-visible'))desk.setAttribute('data-logo-visible','true');
- for(const key of ['motion','contrast','icon-scale','font-scale','panel-size','desktop-icons','task-buttons','menu-button','window-shadow','focus-ring']){
-  const value=read('ui-'+key,key==='icon-scale'||key==='font-scale'||key==='panel-size'?'normal':'normal');
-  if(value!=='normal'&&value!=='true')document.documentElement.dataset[key]=value;else if(value==='true')document.documentElement.dataset[key]=value;
- }
- page('appearance');
+ apply();render('appearance');
 }
+
 function openApp(app){if(windows.has(app)){restore(windows.get(app));return}let id=++nextId,title=apps.find(a=>a[1]===app)?.[0]||app;let w=document.createElement('section');w.className='window';w.style.zIndex=++z;w.dataset.id=id;
 let body='';
 if(app==='terminal')body='<div class="term" id="term'+id+'"><div id="out'+id+'">Cat Linux 2.6.18-cat (i386)<br>Copyright (C) Cat Linux Project<br><br>catlinux login: user<br>Password: ********<br>Last login: today on tty1<br><br></div><div><span>user@catlinux:~$ </span><input aria-label="Terminal command" id="cmd'+id+'" autocomplete="off"></div></div>';

@@ -16,3 +16,13 @@
 :root[data-tap-to-click="false"] #desktop{--cat-tap-to-click:disabled}
 :root[data-natural-scroll="true"] .window .content{overscroll-behavior:contain}
 .settings-info-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+:root[data-screen-dimmed="true"] #desktop{filter:brightness(.5)!important;transition:filter .5s ease}
+:root[data-screen-dimmed="true"] #panel{filter:brightness(.65)}
+:root[data-power-saving="true"] #desktop{filter:brightness(.94) saturate(.9)}
+:root[data-network-enabled="false"] #gnome-network{opacity:.35;filter:grayscale(1)}
+:root[data-network-type="wireless"] #gnome-network{filter:saturate(1.25)}
+:root[data-sound-muted="true"] #gnome-volume,:root[data-audio-volume="0"] #gnome-volume{opacity:.5}
+:root[data-pointer-speed="slow"]{--cat-pointer-speed:slow}
+:root[data-pointer-speed="normal"]{--cat-pointer-speed:normal}
+:root[data-pointer-speed="fast"]{--cat-pointer-speed:fast}
