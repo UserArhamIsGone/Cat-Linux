@@ -1,4 +1,4 @@
-/* Classic pixelated Cat Linux pointer, based on the supplied cursor silhouette. */
+/* Use the exact pointer image supplied by the user. */
 html, body, * {
-  cursor: url("../assets/cursor.svg") 0 0, auto !important;
+  cursor: url("https://miro.medium.com/0*oa0XcvM99Y5clDsj.png") 8 8, auto !important;
 }
