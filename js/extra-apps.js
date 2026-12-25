@@ -8,6 +8,47 @@ const panel=(r,h,d)=>{const n=el('section','extra-panel');n.append(el('h3','',h)
 const status=(r,s='Ready')=>{const n=el('div','extra-status',s);r.append(n);return n};
 const save=(name,data)=>{const u=URL.createObjectURL(new Blob([data],{type:'text/plain'})),a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const apps={
+paint(r){
+ r.classList.add('paint-app');
+ const toolbar=el('div','paint-toolbar');
+ const tools=el('div','paint-toolset'),colors=el('div','paint-colorset'),actions=el('div','paint-actionset');
+ const stage=el('div','paint-stage'),canvas=el('canvas','paint-canvas');canvas.width=1200;canvas.height=780;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ const statusLine=el('div','paint-status','1200 × 780 px · Pencil · Ready');
+ let tool='pencil',color='#244f75',size=5,drawing=false,start=null,preview=null,undoStack=[],redoStack=[],grid=false;
+ const toolsList=[['pencil','Pencil'],['eraser','Eraser'],['line','Line'],['rectangle','Rectangle'],['ellipse','Ellipse']];
+ const toolButtons=new Map();
+ const snapshot=()=>{try{return ctx.getImageData(0,0,canvas.width,canvas.height)}catch{return null}};
+ const pushUndo=()=>{const shot=snapshot();if(!shot)return;undoStack.push(shot);if(undoStack.length>30)undoStack.shift();redoStack.length=0;refreshActions()};
+ const restore=shot=>{if(shot)ctx.putImageData(shot,0,0)};
+ const refreshActions=()=>{undo.disabled=!undoStack.length;redo.disabled=!redoStack.length};
+ const setTool=name=>{tool=name;toolButtons.forEach((b,k)=>{b.classList.toggle('active',k===name);b.setAttribute('aria-pressed',String(k===name))});canvas.style.cursor=name==='eraser'?'cell':name==='pencil'?'crosshair':'crosshair';statusLine.textContent='1200 × 780 px · '+toolsList.find(x=>x[0]===name)[1]};
+ toolsList.forEach(([id,label])=>{const b=btn(label,()=>setTool(id),'paint-tool');b.title=label;toolButtons.set(id,b);tools.append(b)});
+ const colorInput=field('color',color);colorInput.title='Drawing color';colorInput.addEventListener('input',()=>{color=colorInput.value;statusLine.textContent='Color '+color});
+ const sizeInput=field('range','5');sizeInput.min='1';sizeInput.max='60';sizeInput.title='Brush size';sizeInput.addEventListener('input',()=>{size=Number(sizeInput.value);sizeLabel.textContent=size+' px'});
+ const sizeLabel=el('span','paint-size-label','5 px');
+ const undo=btn('Undo',()=>{const shot=undoStack.pop();if(!shot)return;const now=snapshot();if(now)redoStack.push(now);restore(shot);refreshActions();statusLine.textContent='Undo'});
+ const redo=btn('Redo',()=>{const shot=redoStack.pop();if(!shot)return;const now=snapshot();if(now)undoStack.push(now);restore(shot);refreshActions();statusLine.textContent='Redo'});
+ const clear=btn('Clear',()=>{if(!confirm('Clear the entire canvas?'))return;pushUndo();ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);statusLine.textContent='Canvas cleared'});
+ const gridBtn=btn('Grid',()=>{grid=!grid;stage.classList.toggle('show-grid',grid);gridBtn.classList.toggle('active',grid)},'paint-action');
+ const saveBtn=btn('Save PNG',()=>{const a=el('a');a.download='cat-linux-paint.png';a.href=canvas.toDataURL('image/png');a.click()});
+ const openInput=field('file');openInput.accept='image/*';openInput.title='Open image';openInput.addEventListener('change',async()=>{const file=openInput.files?.[0];if(!file)return;try{const bitmap=await createImageBitmap(file);pushUndo();ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);const scale=Math.min(canvas.width/bitmap.width,canvas.height/bitmap.height),w=bitmap.width*scale,h=bitmap.height*scale;ctx.drawImage(bitmap,(canvas.width-w)/2,(canvas.height-h)/2,w,h);bitmap.close?.();statusLine.textContent='Opened '+file.name}catch{statusLine.textContent='Could not open this image'}finally{openInput.value=''}});
+ actions.append(undo,redo,gridBtn,clear,saveBtn);
+ colors.append(el('label','paint-color-label','Color'),colorInput,el('label','paint-color-label','Size'),sizeInput,sizeLabel);
+ const fileLabel=el('label','paint-open-label','Open image');fileLabel.append(openInput);
+ toolbar.append(tools,colors,actions,fileLabel);
+ stage.append(canvas);
+ r.append(toolbar,stage,statusLine);
+ const point=e=>{const rect=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(canvas.width,(e.clientX-rect.left)*(canvas.width/rect.width))),y:Math.max(0,Math.min(canvas.height,(e.clientY-rect.top)*(canvas.height/rect.height)))}};
+ const drawShape=(a,b)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';if(tool==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else if(tool==='rectangle'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y)}else if(tool==='ellipse'){ctx.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2)}ctx.stroke()};
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);pushUndo();drawing=true;start=point(e);preview=tool==='line'||tool==='rectangle'||tool==='ellipse'?snapshot():null;if(tool==='pencil'||tool==='eraser'){ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineWidth=tool==='eraser'?Math.max(size*3,12):size;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=tool==='eraser'?'#fff':color}});
+ canvas.addEventListener('pointermove',e=>{const p=point(e);if(!drawing){statusLine.textContent='1200 × 780 px · '+Math.round(p.x)+', '+Math.round(p.y);return}if(tool==='pencil'||tool==='eraser'){ctx.lineTo(p.x,p.y);ctx.stroke()}else if(preview){restore(preview);drawShape(start,p)}});
+ const finish=e=>{if(!drawing)return;const p=point(e);if(preview){restore(preview);drawShape(start,p)}drawing=false;start=null;preview=null;statusLine.textContent='1200 × 780 px · '+toolsList.find(x=>x[0]===tool)[1]+' · Saved in canvas'};
+ canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',()=>{if(drawing){drawing=false;start=null;preview=null}});
+ const cleanup=new MutationObserver(()=>{if(!r.isConnected){cleanup.disconnect()}});cleanup.observe(document.body,{childList:true,subtree:true});
+ setTool('pencil');refreshActions();
+},
+
 calculator(r){
  r.classList.add('extra-calculator','win7-calculator');
  const win=r.closest('.window');

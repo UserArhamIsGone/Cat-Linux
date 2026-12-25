@@ -111,3 +111,22 @@
 .fm-toolbar button:focus-visible,.fm-toolbar input:focus-visible,.fm-editor-actions button:focus-visible{outline:2px solid #5b879b;outline-offset:1px}
 @media(max-width:640px){.fm-toolbar-nav{flex-wrap:wrap}.fm-toolbar-nav .fm-location{flex:1 1 140px}.fm-toolbar-nav .fm-search{flex:1 1 100%}.fm-toolbar-actions{flex-wrap:wrap}.fm-quick-links{margin-left:0;padding-left:0;border-left:0}}
 @media(prefers-reduced-motion:reduce){.fm-grid .filetile{transition:none}}
+
+/* Paint canvas — coordinate-stable, responsive GNOME 2 workspace */
+.paint-app{height:100%;min-height:0;gap:7px;padding:8px;background:#dce4e7;overflow:hidden}
+.paint-toolbar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border:1px solid #aab9c0;background:linear-gradient(#f9fbfc,#dbe4e8);box-shadow:inset 0 1px #fff}
+.paint-toolset,.paint-colorset,.paint-actionset{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.paint-tool,.paint-actionset button{min-height:27px;padding:4px 9px;border:1px solid #9eafb7;border-radius:3px;background:linear-gradient(#fff,#dce5e9);color:#304b59;font:11px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px #fff}
+.paint-tool.active,.paint-actionset button.active{border-color:#557f94;background:linear-gradient(#dcecf2,#bcd4df);color:#183f52;box-shadow:inset 0 1px 2px #6a899855}
+.paint-tool:disabled,.paint-actionset button:disabled{opacity:.45}
+.paint-colorset{padding:0 5px;border-left:1px solid #c1cdd1;border-right:1px solid #c1cdd1}
+.paint-color-label,.paint-open-label{display:flex;align-items:center;gap:5px;color:#405866;font:11px Tahoma}
+.paint-colorset input[type=color]{width:30px;height:25px;padding:1px;border:1px solid #9eafb7;background:#fff}
+.paint-colorset input[type=range]{width:85px}
+.paint-size-label{min-width:34px;color:#536a75;font:10px Tahoma}
+.paint-open-label input{max-width:150px;font:10px Tahoma}
+.paint-stage{flex:1 1 auto;min-height:0;overflow:auto;padding:12px;background:#aebbc1;border:1px solid #9cabb2;display:flex;align-items:flex-start;justify-content:center}
+.paint-canvas{display:block;flex:none;width:min(100%,1000px);height:auto;aspect-ratio:20/13;background:#fff;border:1px solid #73858d;box-shadow:0 2px 7px #253b4655;touch-action:none;cursor:crosshair}
+.paint-stage.show-grid .paint-canvas{background-color:#fff;background-image:linear-gradient(#dce4e8 1px,transparent 1px),linear-gradient(90deg,#dce4e8 1px,transparent 1px);background-size:25px 25px}
+.paint-status{flex:none;min-height:22px;padding:4px 7px;border:1px solid #bdc9ce;background:linear-gradient(#eef2f3,#dfe6e9);color:#5b707a;font:10px Tahoma}
+@media(max-width:650px){.paint-app{padding:5px}.paint-toolbar{gap:4px}.paint-colorset{border:0;padding:0}.paint-stage{padding:6px}}
