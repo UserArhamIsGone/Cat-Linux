@@ -1,6 +1,6 @@
 # Cat Linux 2006
 
-A browser-based desktop simulator with a deliberately old-school i386-era Linux look.
+A browser-based desktop simulator with a deliberately old-school x86-era Linux look.
 
 ## Run
 
