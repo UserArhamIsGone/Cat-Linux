@@ -1,0 +1,4 @@
+/* Classic pixelated Cat Linux pointer, based on the supplied cursor silhouette. */
+html, body, * {
+  cursor: url("../assets/cursor.svg") 0 0, auto !important;
+}
