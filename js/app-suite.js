@@ -80,6 +80,55 @@ const enhanceSettings=w=>{
    selectControl(access,'Contrast','contrast',[['normal','Standard'],['high','High contrast']],'normal');
    checkControl(access,'Reduce interface motion','reduce-motion',false);
   }],
+  ['Network',()=>{
+   pane.replaceChildren(make('h3','','Network'),make('p','settings-intro','Manage the simulated network connection for this Cat Linux session.'));
+   const net=group('Connection','These controls change the desktop simulation only; they do not configure your real network adapter.');
+   checkControl(net,'Enable network connection','network-enabled',true);
+   selectControl(net,'Connection type','network-type',[['wired','Wired connection'],['wireless','Wireless connection']],'wired');
+   const host=group('Computer identity','Set the display name used by the simulated network.');
+   const wrap=make('label','settings-control'),name=make('span','','Computer name'),field=make('input');field.type='text';field.maxLength=32;field.value=get('hostname','catlinux');field.className='extra-field';field.addEventListener('change',()=>set('hostname',field.value.trim()||'catlinux'));wrap.append(name,field);host.append(wrap);
+  }],
+  ['Devices',()=>{
+   pane.replaceChildren(make('h3','','Devices'),make('p','settings-intro','Configure the simulated audio and connected-device preferences.'));
+   const audio=group('Audio output','Choose the output profile and system volume.');
+   selectControl(audio,'Output device','audio-output',[['speakers','Built-in speakers'],['headphones','Headphones'],['hdmi','HDMI output']],'speakers');
+   selectControl(audio,'System volume','audio-volume',[['0','Muted'],['25','25%'],['50','50%'],['75','75%'],['100','100%']],'75');
+   const devices=group('Device behavior','Preferences are stored locally in this browser.');
+   checkControl(devices,'Mute system sounds','sound-muted',false);
+   checkControl(devices,'Show removable-media notifications','media-notifications',true);
+  }],
+  ['Power Management',()=>{
+   pane.replaceChildren(make('h3','','Power Management'),make('p','settings-intro','Set power-saving behavior for the simulated desktop.'));
+   const power=group('Power saving','These options affect the Cat Linux interface, not your computer hardware.');
+   checkControl(power,'Enable power-saving mode','power-saving',false);
+   selectControl(power,'Dim desktop after','screen-dim-delay',[['never','Never'],['5','5 minutes'],['10','10 minutes'],['15','15 minutes'],['30','30 minutes']],'never');
+   checkControl(power,'Keep display awake while an app is open','keep-awake',true);
+  }],
+  ['Keyboard',()=>{
+   pane.replaceChildren(make('h3','','Keyboard'),make('p','settings-intro','Adjust keyboard behavior and review desktop shortcuts.'));
+   const keys=group('Typing','Preferences are saved locally; browser and operating-system shortcuts remain unchanged.');
+   selectControl(keys,'Key repeat','key-repeat',[['off','Off'],['slow','Slow'],['normal','Normal'],['fast','Fast']],'normal');
+   selectControl(keys,'Repeat delay','key-repeat-delay',[['long','Long'],['medium','Medium'],['short','Short']],'medium');
+   const shortcuts=group('Desktop shortcuts','Available Cat Linux shortcuts.');
+   [['Ctrl + Alt + T','Open Terminal'],['Alt + Shift + A','Toggle larger accessibility interface'],['Esc','Close the Applications menu']].forEach(([key,desc])=>{const row=make('div','settings-info-row');row.append(make('span','',key),make('b','',desc));shortcuts.append(row)});
+  }],
+  ['Mouse & Touchpad',()=>{
+   pane.replaceChildren(make('h3','','Mouse & Touchpad'),make('p','settings-intro','Customize pointer and touchpad preferences for the desktop simulation.'));
+   const pointer=group('Pointer','Choose a comfortable pointer profile.');
+   selectControl(pointer,'Pointer speed','pointer-speed',[['slow','Slow'],['normal','Normal'],['fast','Fast']],'normal');
+   selectControl(pointer,'Double-click speed','double-click-speed',[['slow','Slow'],['normal','Normal'],['fast','Fast']],'normal');
+   const touch=group('Touchpad','Touchpad options are stored as desktop preferences.');
+   checkControl(touch,'Enable tap-to-click','tap-to-click',true);
+   checkControl(touch,'Natural scrolling','natural-scroll',false);
+  }],
+  ['Date & Time',()=>{
+   pane.replaceChildren(make('h3','','Date & Time'),make('p','settings-intro','Choose how dates and time are displayed in Cat Linux.'));
+   const time=group('Time display','The clock uses your browser’s local time.');
+   checkControl(time,'Use 24-hour time','clock24',false);
+   checkControl(time,'Show seconds','clock-seconds',false);
+   selectControl(time,'Date format','date-format',[['short','Short (12/24/2026)'],['long','Long (Dec 24, 2026)'],['weekday','Weekday and date']],'short');
+   selectControl(time,'First day of week','week-start',[['sunday','Sunday'],['monday','Monday']],'sunday');
+  }],
   ['About',()=>{
    pane.replaceChildren(make('h3','','About Cat Linux'));
    const info=group('System information','A browser-based desktop simulation with a classic i386-era interface.');

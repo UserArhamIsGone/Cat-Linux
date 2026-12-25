@@ -1,0 +1,6 @@
+/* Additional GNOME 2-style system preference categories */
+.settings-pane input.extra-field{width:min(220px,55%);min-width:120px;height:25px;padding:3px 6px;border:1px solid #aab8b1;background:#fff;color:#35483f;font:11px Tahoma}
+:root[data-power-saving="true"] #desktop{filter:brightness(.88)}
+:root[data-key-repeat="off"]{--cat-key-repeat:0}
+:root[data-pointer-speed="slow"]{cursor:default}
+:root[data-pointer-speed="fast"]{cursor:default}
