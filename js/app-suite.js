@@ -165,7 +165,7 @@ const enhanceAbout=w=>{
 };
 const observe=()=>{
  const host=document.querySelector('#windows');if(!host)return;
- const scan=()=>host.querySelectorAll('.window').forEach(w=>{if(w.dataset.appSuite)return;const c=$(w,'.content');if(!c)return;try{const title=$(w,'.wtitle')?.textContent||'';if($(c,'.filegrid'))enhanceFiles(w);else if(title==='System Settings'||$(c,'[id^="wall"]'))enhanceSettings(w);else if($(c,'canvas'))enhancePaint(w);else if($(c,'.term'))enhanceTerminal(w);else if(title==='About Cat Linux'||$(c,'h2'))enhanceAbout(w);else return;w.dataset.appSuite='1'}catch(error){console.error('Cat Linux app initialization failed:',error)}});
+ const scan=()=>host.querySelectorAll('.window').forEach(w=>{if(w.dataset.appSuite)return;const c=$(w,'.content');if(!c)return;try{const title=$(w,'.wtitle')?.textContent||'';if($(c,'.filegrid'))enhanceFiles(w);else if(title==='System Settings'||$(c,'[id^="wall"]'))enhanceSettings(w);else if($(c,'canvas')&&!$(c,'.extra-app-root[data-extra-app="paint"]'))enhancePaint(w);else if($(c,'.term'))enhanceTerminal(w);else if(title==='About Cat Linux'||$(c,'h2'))enhanceAbout(w);else return;w.dataset.appSuite='1'}catch(error){console.error('Cat Linux app initialization failed:',error)}});
  new MutationObserver(scan).observe(host,{childList:true,subtree:true});scan();
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
