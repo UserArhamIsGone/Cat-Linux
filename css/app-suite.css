@@ -75,3 +75,39 @@
 .fm-editor-actions{display:flex;gap:4px}
 .fm-text-editor{flex:1;min-height:100px;width:100%;resize:none;padding:10px;border:1px solid #aab8bf;background:#fff;color:#263b49;font:12px/1.5 "DejaVu Sans Mono",monospace;tab-size:4}
 @media(max-width:620px){.fm-toolbar{gap:4px}.fm-toolbar .fm-location,.fm-toolbar .fm-search{flex-basis:100%}.fm-quick-links{margin-left:0}.fm-grid{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));padding:7px}}
+
+
+/* File Manager — classic GNOME 2 / Nautilus-inspired finish */
+.fm-root{background:#f5f6f6;color:#293d49;font:11px Tahoma,Arial,sans-serif;gap:0}
+.fm-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;border-bottom:1px solid #aab8bf;background:linear-gradient(#f7f9fa,#d8e1e5);box-shadow:inset 0 1px #fff}
+.fm-toolbar-nav,.fm-toolbar-actions{display:flex;align-items:center;gap:5px;min-width:0;padding:5px 7px}
+.fm-toolbar-nav{border-bottom:1px solid #c1ccd1}
+.fm-toolbar-actions{padding-top:4px;padding-bottom:4px;background:linear-gradient(#eef2f3,#e2e8ea)}
+.fm-toolbar button,.fm-editor-actions button,.fm-quick-links button{flex:none;min-height:25px;padding:3px 10px;border:1px solid #9eacb3;border-radius:3px;background:linear-gradient(#fff 0%,#f2f5f6 48%,#dbe3e6 100%);box-shadow:inset 0 1px #fff,0 1px 1px #8799a222;color:#344c58;font:11px Tahoma,Arial,sans-serif;text-shadow:0 1px #fff}
+.fm-toolbar button:hover,.fm-editor-actions button:hover,.fm-quick-links button:hover{border-color:#7898a7;background:linear-gradient(#fff,#e7f0f3 55%,#d2e1e6);color:#244e61}
+.fm-toolbar button:active,.fm-editor-actions button:active,.fm-quick-links button:active{background:linear-gradient(#cbd7db,#e7edef);box-shadow:inset 0 1px 2px #71848d66}
+.fm-toolbar button:disabled{opacity:.42;filter:grayscale(.35)}
+.fm-toolbar input{height:26px;min-width:0;padding:3px 7px;border:1px solid #a6b3b9;border-radius:2px;background:#fff;box-shadow:inset 0 1px 2px #263b4918;color:#314957;font:11px Tahoma,Arial,sans-serif}
+.fm-toolbar .fm-location{flex:1 1 150px}
+.fm-toolbar .fm-search{flex:0 1 190px}
+.fm-quick-links{display:flex;gap:5px;margin-left:auto;padding-left:8px;border-left:1px solid #c2cdd1}
+.fm-breadcrumb{flex:none;min-height:23px;padding:5px 10px;border-bottom:1px solid #d1d9dc;background:linear-gradient(#f5f7f7,#e9eeef);color:#637780;font:10px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px #fff}
+.fm-grid{background:#fafafa;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:3px;padding:12px 10px;align-content:start}
+.fm-grid .filetile{position:relative;min-height:91px;gap:5px;padding:8px 5px 6px;border:1px solid transparent;border-radius:2px;background:transparent;color:#273e4b;font:11px Tahoma,Arial,sans-serif;text-shadow:0 1px #fff;transition:background .12s,border-color .12s}
+.fm-grid .filetile img,.fm-grid .filetile svg{width:38px;height:38px;filter:drop-shadow(0 1px 0 #fff)}
+.fm-grid .filetile span{max-width:100%;line-height:1.25;overflow-wrap:anywhere}
+.fm-grid .filetile:hover{border-color:#d0dfe5;background:linear-gradient(#f2f8fa,#e5f0f4);box-shadow:inset 0 1px #fff}
+.fm-grid .filetile.selected{border:1px solid #a8c2ce;background:linear-gradient(#e5f1f5,#d5e8ef);box-shadow:inset 0 1px #fff,0 1px 2px #7895a022;color:#1f4c61}
+.fm-grid .filetile:focus-visible{outline:1px dotted #416f88;outline-offset:-4px}
+.fm-grid.list-view{gap:0;padding:4px 7px;background:#fafafa}
+.fm-grid.list-view .filetile{min-height:34px;border:0;border-bottom:1px solid #edf0f1;border-radius:0;padding:3px 8px;background:transparent;box-shadow:none}
+.fm-grid.list-view .filetile:hover{border-color:#dce6e9;background:#edf4f6}
+.fm-grid.list-view .filetile.selected{border-color:#d2e0e5;background:#dcebf0}
+.fm-grid .empty-state{margin:22px auto;padding:16px 24px;border:1px solid #d7e0e3;border-radius:3px;background:linear-gradient(#fff,#f1f4f5);color:#75858d;box-shadow:inset 0 1px #fff}
+.fm-status{min-height:23px;padding:4px 9px;border-top:1px solid #c0cbd0;background:linear-gradient(#edf1f2,#e1e7e9);color:#647680;font:10px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px #fff}
+.fm-editor{padding:7px;background:#e8edef}
+.fm-editor-head{min-height:30px;padding:4px 7px;border:1px solid #b9c6cc;border-radius:2px;background:linear-gradient(#fff,#e2e9ec);box-shadow:inset 0 1px #fff;color:#3c5968;font-weight:bold}
+.fm-text-editor{padding:12px;border:1px solid #aab9c0;border-radius:2px;box-shadow:inset 0 1px 3px #253c4a18;background:#fff;color:#293d49;font:12px/1.55 "DejaVu Sans Mono",Consolas,monospace}
+.fm-toolbar button:focus-visible,.fm-toolbar input:focus-visible,.fm-editor-actions button:focus-visible{outline:2px solid #5b879b;outline-offset:1px}
+@media(max-width:640px){.fm-toolbar-nav{flex-wrap:wrap}.fm-toolbar-nav .fm-location{flex:1 1 140px}.fm-toolbar-nav .fm-search{flex:1 1 100%}.fm-toolbar-actions{flex-wrap:wrap}.fm-quick-links{margin-left:0;padding-left:0;border-left:0}}
+@media(prefers-reduced-motion:reduce){.fm-grid .filetile{transition:none}}

@@ -348,7 +348,12 @@ Open the catlinux folder to browse the Linux kernel source-tree layout.
  // Quick access to the two special locations from the file-manager toolbar.
  const quick=document.createElement('span');quick.className='fm-quick-links';
  for(const [label,target] of [['Network','Network'],['Trash','Trash']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>goSpecial(target);quick.append(b)}
- $fm('.fm-toolbar').append(quick);
+ const toolbar=$fm('.fm-toolbar'),nav=document.createElement('div'),actions=document.createElement('div');
+ nav.className='fm-toolbar-nav';actions.className='fm-toolbar-actions';
+ for(const key of ['back','up'])nav.append(toolbar.querySelector('[data-fm="'+key+'"]'));
+ nav.append(location,$fm('.fm-search'));
+ for(const key of ['new','rename','delete','restore','purge','view'])actions.append(toolbar.querySelector('[data-fm="'+key+'"]'));
+ actions.append(quick);toolbar.replaceChildren(nav,actions);
  render();
 }
 function openApp(app){if(windows.has(app)){restore(windows.get(app));return}let id=++nextId,title=apps.find(a=>a[1]===app)?.[0]||app;let w=document.createElement('section');w.className='window';w.style.zIndex=++z;w.dataset.id=id;
