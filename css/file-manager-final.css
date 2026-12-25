@@ -1,0 +1,13 @@
+/* Cat Linux File Manager — final layout corrections */
+.fm-root{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow:hidden!important;background:#f7f8f8!important}
+.fm-grid[hidden],.fm-editor[hidden]{display:none!important}
+.fm-grid{flex:1 1 auto!important;min-height:0!important;overflow:auto!important}
+.fm-editor{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;background:#edf1f2!important;overflow:hidden!important}
+.fm-editor-head{flex:none!important;display:flex!important;align-items:center!important;min-height:36px!important;padding:5px 9px!important;border:0!important;border-bottom:1px solid #b9c6cc!important;background:linear-gradient(#f9fbfc,#dfe7ea)!important;box-shadow:inset 0 1px #fff!important;color:#385666!important}
+.fm-editor-name{font: bold 11px Tahoma,Arial,sans-serif!important}
+.fm-editor-actions{display:flex!important;gap:5px!important;margin-left:auto!important}
+.fm-editor-actions button{min-width:58px!important;min-height:25px!important;border:1px solid #9aabb3!important;border-radius:3px!important;background:linear-gradient(#fff,#dce5e8)!important;box-shadow:inset 0 1px #fff,0 1px 1px #8b9da522!important;color:#354e5a!important;font:11px Tahoma,Arial,sans-serif!important}
+.fm-editor-actions button:hover{border-color:#7195a5!important;background:linear-gradient(#fff,#dcecf1)!important}
+.fm-text-editor{display:block!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;resize:none!important;box-sizing:border-box!important;margin:0!important;padding:16px 18px!important;border:0!important;border-top:1px solid #fff!important;outline:none!important;background:#fff!important;box-shadow:inset 0 1px 3px #243b4912!important;color:#263b49!important;font:12px/1.65 "DejaVu Sans Mono",Consolas,monospace!important;tab-size:4!important}
+.fm-status{flex:none!important}
+@media(max-width:620px){.fm-editor-head{align-items:flex-start!important;flex-wrap:wrap!important}.fm-editor-actions{width:100%!important;margin-left:0!important}}
