@@ -10,44 +10,39 @@ const save=(name,data)=>{const u=URL.createObjectURL(new Blob([data],{type:'text
 const apps={
 paint(r){
  r.classList.add('paint-app');
- const toolbar=el('div','paint-toolbar');
- const tools=el('div','paint-toolset'),colors=el('div','paint-colorset'),actions=el('div','paint-actionset');
- const stage=el('div','paint-stage'),canvas=el('canvas','paint-canvas');canvas.width=1200;canvas.height=780;
- const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
- const statusLine=el('div','paint-status','1200 × 780 px · Pencil · Ready');
- let tool='pencil',color='#244f75',size=5,drawing=false,start=null,preview=null,undoStack=[],redoStack=[],grid=false;
- const toolsList=[['pencil','Pencil'],['eraser','Eraser'],['line','Line'],['rectangle','Rectangle'],['ellipse','Ellipse']];
- const toolButtons=new Map();
- const snapshot=()=>{try{return ctx.getImageData(0,0,canvas.width,canvas.height)}catch{return null}};
- const pushUndo=()=>{const shot=snapshot();if(!shot)return;undoStack.push(shot);if(undoStack.length>30)undoStack.shift();redoStack.length=0;refreshActions()};
- const restore=shot=>{if(shot)ctx.putImageData(shot,0,0)};
- const refreshActions=()=>{undo.disabled=!undoStack.length;redo.disabled=!redoStack.length};
- const setTool=name=>{tool=name;toolButtons.forEach((b,k)=>{b.classList.toggle('active',k===name);b.setAttribute('aria-pressed',String(k===name))});canvas.style.cursor=name==='eraser'?'cell':name==='pencil'?'crosshair':'crosshair';statusLine.textContent='1200 × 780 px · '+toolsList.find(x=>x[0]===name)[1]};
- toolsList.forEach(([id,label])=>{const b=btn(label,()=>setTool(id),'paint-tool');b.title=label;toolButtons.set(id,b);tools.append(b)});
- const colorInput=field('color',color);colorInput.title='Drawing color';colorInput.addEventListener('input',()=>{color=colorInput.value;statusLine.textContent='Color '+color});
- const sizeInput=field('range','5');sizeInput.min='1';sizeInput.max='60';sizeInput.title='Brush size';sizeInput.addEventListener('input',()=>{size=Number(sizeInput.value);sizeLabel.textContent=size+' px'});
- const sizeLabel=el('span','paint-size-label','5 px');
- const undo=btn('Undo',()=>{const shot=undoStack.pop();if(!shot)return;const now=snapshot();if(now)redoStack.push(now);restore(shot);refreshActions();statusLine.textContent='Undo'});
- const redo=btn('Redo',()=>{const shot=redoStack.pop();if(!shot)return;const now=snapshot();if(now)undoStack.push(now);restore(shot);refreshActions();statusLine.textContent='Redo'});
- const clear=btn('Clear',()=>{if(!confirm('Clear the entire canvas?'))return;pushUndo();ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);statusLine.textContent='Canvas cleared'});
- const gridBtn=btn('Grid',()=>{grid=!grid;stage.classList.toggle('show-grid',grid);gridBtn.classList.toggle('active',grid)},'paint-action');
- const saveBtn=btn('Save PNG',()=>{const a=el('a');a.download='cat-linux-paint.png';a.href=canvas.toDataURL('image/png');a.click()});
- const openInput=field('file');openInput.accept='image/*';openInput.title='Open image';openInput.addEventListener('change',async()=>{const file=openInput.files?.[0];if(!file)return;try{const bitmap=await createImageBitmap(file);pushUndo();ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);const scale=Math.min(canvas.width/bitmap.width,canvas.height/bitmap.height),w=bitmap.width*scale,h=bitmap.height*scale;ctx.drawImage(bitmap,(canvas.width-w)/2,(canvas.height-h)/2,w,h);bitmap.close?.();statusLine.textContent='Opened '+file.name}catch{statusLine.textContent='Could not open this image'}finally{openInput.value=''}});
- actions.append(undo,redo,gridBtn,clear,saveBtn);
- colors.append(el('label','paint-color-label','Color'),colorInput,el('label','paint-color-label','Size'),sizeInput,sizeLabel);
- const fileLabel=el('label','paint-open-label','Open image');fileLabel.append(openInput);
- toolbar.append(tools,colors,actions,fileLabel);
- stage.append(canvas);
- r.append(toolbar,stage,statusLine);
- const point=e=>{const rect=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(canvas.width,(e.clientX-rect.left)*(canvas.width/rect.width))),y:Math.max(0,Math.min(canvas.height,(e.clientY-rect.top)*(canvas.height/rect.height)))}};
- const drawShape=(a,b)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';if(tool==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else if(tool==='rectangle'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y)}else if(tool==='ellipse'){ctx.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2)}ctx.stroke()};
- canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);pushUndo();drawing=true;start=point(e);preview=tool==='line'||tool==='rectangle'||tool==='ellipse'?snapshot():null;if(tool==='pencil'||tool==='eraser'){ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineWidth=tool==='eraser'?Math.max(size*3,12):size;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=tool==='eraser'?'#fff':color}});
- canvas.addEventListener('pointermove',e=>{const p=point(e);if(!drawing){statusLine.textContent='1200 × 780 px · '+Math.round(p.x)+', '+Math.round(p.y);return}if(tool==='pencil'||tool==='eraser'){ctx.lineTo(p.x,p.y);ctx.stroke()}else if(preview){restore(preview);drawShape(start,p)}});
- const finish=e=>{if(!drawing)return;const p=point(e);if(preview){restore(preview);drawShape(start,p)}drawing=false;start=null;preview=null;statusLine.textContent='1200 × 780 px · '+toolsList.find(x=>x[0]===tool)[1]+' · Saved in canvas'};
- canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',()=>{if(drawing){drawing=false;start=null;preview=null}});
- const cleanup=new MutationObserver(()=>{if(!r.isConnected){cleanup.disconnect()}});cleanup.observe(document.body,{childList:true,subtree:true});
- setTool('pencil');refreshActions();
-},
+ const menu=el('div','paint-menubar'),layout=el('div','paint-layout'),tools=el('aside','paint-tools-panel'),main=el('main','paint-main'),options=el('div','paint-options'),actions=el('div','paint-actions'),stage=el('div','paint-stage'),canvas=el('canvas','paint-canvas');
+ canvas.width=1200;canvas.height=780;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,1200,780);
+ let tool='Pencil',fg='#244f75',bg='#ffffff',size=3,down=false,start=null,last=null,base=null,undoStack=[],redoStack=[],filled=false;
+ const status=el('div','paint-status','1200 × 780 px · Pencil · Ready'),toolGrid=el('div','paint-tool-grid'),buttons=new Map();
+ const toolNames=['Select','Pencil','Brush','Airbrush','Line','Curve','Rectangle','Ellipse','Polygon','Fill','Eyedropper','Eraser','Text'];
+ const choose=n=>{tool=n;buttons.forEach((b,k)=>b.classList.toggle('active',k===n));status.textContent=n+' tool · 1200 × 780 px'};
+ toolNames.forEach(n=>{const b=btn(n,()=>choose(n),'paint-tool-button');buttons.set(n,b);toolGrid.append(b)});
+ const fgInput=field('color',fg),bgInput=field('color',bg);fgInput.addEventListener('input',()=>fg=fgInput.value);bgInput.addEventListener('input',()=>bg=bgInput.value);
+ const palette=el('div','paint-palette');['#000000','#ffffff','#808080','#c0c0c0','#800000','#ff0000','#808000','#ffff00','#008000','#00ff00','#008080','#00ffff','#000080','#0000ff','#800080','#ff00ff','#663300','#ff9900','#99cc00','#3399ff','#cc6699','#66cccc','#9966cc','#f2d5a3'].forEach(c=>{const b=btn('',()=>{fg=c;fgInput.value=c},'paint-color-chip');b.style.background=c;b.title=c;palette.append(b)});
+ const sizeInput=field('range','3');sizeInput.min='1';sizeInput.max='80';sizeInput.addEventListener('input',()=>{size=+sizeInput.value;sizeText.textContent=size+' px'});const sizeText=el('span','paint-size-value','3 px');
+ const fill=field('checkbox');fill.addEventListener('change',()=>filled=fill.checked);
+ const record=()=>{undoStack.push(ctx.getImageData(0,0,1200,780));if(undoStack.length>25)undoStack.shift();redoStack=[];refresh()},refresh=()=>{undo.disabled=!undoStack.length;redo.disabled=!redoStack.length};
+ const undo=btn('Undo',()=>{if(!undoStack.length)return;redoStack.push(ctx.getImageData(0,0,1200,780));ctx.putImageData(undoStack.pop(),0,0);refresh()}),redo=btn('Redo',()=>{if(!redoStack.length)return;undoStack.push(ctx.getImageData(0,0,1200,780));ctx.putImageData(redoStack.pop(),0,0);refresh()});
+ const save=btn('Save PNG',()=>{const a=document.createElement('a');a.download='cat-linux-paint.png';a.href=canvas.toDataURL();a.click()});
+ const clear=btn('Clear',()=>{if(confirm('Clear the canvas?')){record();ctx.fillStyle=bg;ctx.fillRect(0,0,1200,780)}});
+ const open=field('file');open.accept='image/*';open.addEventListener('change',async()=>{const f=open.files?.[0];if(!f)return;try{const im=await createImageBitmap(f);record();ctx.fillStyle=bg;ctx.fillRect(0,0,1200,780);const k=Math.min(1200/im.width,780/im.height),w=im.width*k,h=im.height*k;ctx.drawImage(im,(1200-w)/2,(780-h)/2,w,h);im.close?.();status.textContent='Opened '+f.name}catch(e){status.textContent='Could not open image'}open.value=''});
+ const openLabel=el('label','paint-open-button','Open image');openLabel.append(open);
+ const grid=btn('Grid',()=>stage.classList.toggle('show-grid'));
+ actions.append(undo,redo,clear,openLabel,save,grid);
+ const menus=[['File',[['Open',()=>open.click()],['Save PNG',()=>save.click()],['Clear',()=>clear.click()]]],['Edit',[['Undo',()=>undo.click()],['Redo',()=>redo.click()]]],['View',[['Toggle grid',()=>grid.click()]]],['Help',[['About Paint',()=>status.textContent='Cat Linux Paint · Full drawing workspace']]]];
+ menus.forEach(([name,items])=>{const wrap=el('div','paint-menu-wrap'),trigger=btn(name,()=>wrap.classList.toggle('open'),'paint-menu-trigger'),pop=el('div','paint-menu-popup');items.forEach(([label,fn])=>pop.append(btn(label,()=>{wrap.classList.remove('open');fn()},'paint-menu-item')));wrap.append(trigger,pop);menu.append(wrap)});
+ const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*1200/r.width,y:(e.clientY-r.top)*780/r.height}};
+ const shape=(a,b)=>{ctx.beginPath();ctx.strokeStyle=fg;ctx.fillStyle=fg;ctx.lineWidth=size;if(tool==='Line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else if(tool==='Rectangle')ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);else if(tool==='Ellipse')ctx.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2);if(filled&&tool!=='Line')ctx.fill();else ctx.stroke()};
+ const drawline=(a,b,erase=false)=>{ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=erase?bg:fg;ctx.lineWidth=erase?size*4:size;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()};
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);record();down=true;start=point(e);last=start;base=ctx.getImageData(0,0,1200,780);if(tool==='Text'){const v=prompt('Text to add:');if(v){ctx.fillStyle=fg;ctx.font=(size*6)+'px sans-serif';ctx.fillText(v,start.x,start.y)}down=false}});
+ canvas.addEventListener('pointermove',e=>{const p=point(e);if(!down){status.textContent='1200 × 780 px · '+Math.round(p.x)+', '+Math.round(p.y);return}if(['Pencil','Brush','Airbrush','Eraser'].includes(tool)){drawline(last,p,tool==='Eraser');if(tool==='Airbrush'){ctx.globalAlpha=.15;ctx.fillStyle=fg;ctx.beginPath();ctx.arc(p.x,p.y,size*3,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}last=p}else if(['Line','Rectangle','Ellipse'].includes(tool)){ctx.putImageData(base,0,0);shape(start,p)}});
+ const finish=e=>{if(!down)return;const p=point(e);if(['Line','Rectangle','Ellipse'].includes(tool)){ctx.putImageData(base,0,0);shape(start,p)}down=false;start=last=base=null;status.textContent='1200 × 780 px · '+tool+' · Ready'};
+ canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',()=>{down=false;start=last=base=null});
+ const fgWrap=el('label','paint-swatch-label','Foreground'),bgWrap=el('label','paint-swatch-label','Background');fgWrap.append(fgInput);bgWrap.append(bgInput);
+ tools.append(el('h4','paint-panel-title','Tools'),toolGrid,el('h4','paint-panel-title','Colors'),fgWrap,bgWrap,palette);
+ const sizeWrap=el('label','paint-option-label','Brush size');sizeWrap.append(sizeInput,sizeText);const fillWrap=el('label','paint-option-label','Filled shapes');fillWrap.append(fill);options.append(sizeWrap,fillWrap);
+ stage.append(canvas);main.append(options,actions,stage);layout.append(tools,main);r.append(menu,layout,status);choose('Pencil');refresh();
+}
 
 calculator(r){
  r.classList.add('extra-calculator','win7-calculator');
