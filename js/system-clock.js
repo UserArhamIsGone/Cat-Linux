@@ -9,8 +9,10 @@ export function startClock(){
   const use24=read('clock24','false')==='true';
   const showSeconds=read('clock-seconds','false')==='true';
   const visible=read('clock-visible','true')!=='false';
+  const showDate=read('clock-date','false')==='true';
   const date=new Date();
-  clock.textContent=visible?formatClock(date,use24,showSeconds):'';
+  const dateText=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(date);
+  clock.textContent=visible?formatClock(date,use24,showSeconds)+(showDate?'  ·  '+dateText:''):'';
   clock.parentElement?.setAttribute('aria-hidden',String(!visible));
   clock.setAttribute('aria-label',use24?'24-hour clock':'12-hour clock');
  };

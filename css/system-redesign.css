@@ -97,3 +97,13 @@
 .settings-group .app-note{margin:8px 0 0;padding:7px 9px;border-left:2px solid #88a895;background:#eef4ef;color:#6a7a70;font:10px/1.5 Tahoma,Arial,sans-serif}
 .settings-pane button:focus-visible,.settings-pane select:focus-visible,.settings-pane input:focus-visible,.settings-nav button:focus-visible{outline:2px solid #638a73;outline-offset:2px}
 @media(max-width:560px){.settings-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #b5c0bd}.settings-nav button{flex:none;min-width:max-content}.settings-pane{padding:12px}.settings-control{align-items:flex-start;flex-direction:column}.settings-control select{width:100%}}
+
+
+/* Additional desktop, panel and keyboard settings */
+:root[data-desktop-icons="false"] #icons{display:none!important}
+:root[data-task-buttons="false"] #tasklist{display:none!important}
+:root[data-menu-button="false"] #menuBtn{display:none!important}
+:root[data-window-shadow="false"] .window{box-shadow:0 0 0 1px #71818b!important}
+:root[data-window-shadow="true"] .window{box-shadow:2px 3px 0 #14242d55,3px 7px 17px #06121b88!important}
+:root[data-focus-ring="high"] :focus-visible{outline:3px solid #e39a35!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff!important}
+#clock{font-variant-numeric:tabular-nums}

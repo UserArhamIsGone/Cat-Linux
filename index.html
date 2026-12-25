@@ -374,9 +374,9 @@ function initSystemSettings(w){
   nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.settingsPage===name));
   const pages={
    appearance:['Appearance','Customize the look and feel of your Cat Linux desktop.','<div class="settings-group"><strong>Desktop background</strong><label class="settings-control"><span>Wallpaper</span><select data-setting="wallpaper"><option value="blue">Cat Linux Blue</option><option value="gnome">GNOME 2 Slate</option><option value="olive">Olive Garden</option><option value="night">Midnight</option></select></label><p class="app-note">Changes apply immediately and are saved on this device.</p></div><div class="settings-group"><strong>Window theme</strong><div class="settings-info-row"><span>Current theme</span><b>GNOME 2 · Clearlooks</b></div><div class="settings-info-row"><span>Display mode</span><b>Automatic</b></div></div>'],
-   desktop:['Desktop','Manage desktop icons and visual effects.','<div class="settings-group"><strong>Desktop icons</strong><label class="settings-check"><input type="checkbox" data-setting="logo-visible"> Show Cat Linux desktop watermark</label><label class="settings-control"><span>Icon size</span><select data-setting="icon-scale"><option value="compact">Compact</option><option value="normal">Normal</option><option value="large">Large</option></select></label></div><div class="settings-group"><strong>Effects</strong><label class="settings-check"><input type="checkbox" data-setting="motion"> Reduce animations and transitions</label></div>'],
-   panel:['Panel & Clock','Adjust the desktop panel and clock display.','<div class="settings-group"><strong>Panel</strong><label class="settings-control"><span>Panel size</span><select data-setting="panel-size"><option value="compact">Compact</option><option value="normal">Normal</option><option value="large">Large</option></select></label><label class="settings-check"><input type="checkbox" data-setting="clock-visible"> Show clock in panel</label><label class="settings-check"><input type="checkbox" data-setting="clock24"> Use 24-hour clock</label><label class="settings-check"><input type="checkbox" data-setting="clock-seconds"> Show seconds</label></div>'],
-   accessibility:['Accessibility','Optional display preferences. Normal desktop sizing remains unchanged by default.','<div class="settings-group"><strong>Text size</strong><label class="settings-control"><span>Interface text</span><select data-setting="font-scale"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label><label class="settings-check"><input type="checkbox" data-setting="contrast"> Increase interface contrast</label><p class="app-note">These options change the interface only; they do not alter your display resolution.</p></div>'],
+   desktop:['Desktop','Manage desktop icons and visual effects.','<div class="settings-group"><strong>Desktop icons</strong><label class="settings-check"><input type="checkbox" data-setting="logo-visible"> Show Cat Linux desktop watermark</label><label class="settings-check"><input type="checkbox" data-setting="desktop-icons"> Show desktop icons</label><label class="settings-control"><span>Icon size</span><select data-setting="icon-scale"><option value="compact">Compact</option><option value="normal">Normal</option><option value="large">Large</option></select></label></div><div class="settings-group"><strong>Effects</strong><label class="settings-check"><input type="checkbox" data-setting="motion"> Reduce animations and transitions</label></div>'],
+   panel:['Panel & Clock','Adjust the desktop panel and clock display.','<div class="settings-group"><strong>Panel</strong><label class="settings-control"><span>Panel size</span><select data-setting="panel-size"><option value="compact">Compact</option><option value="normal">Normal</option><option value="large">Large</option></select></label><label class="settings-check"><input type="checkbox" data-setting="clock-visible"> Show clock in panel</label><label class="settings-check"><input type="checkbox" data-setting="clock24"> Use 24-hour clock</label><label class="settings-check"><input type="checkbox" data-setting="clock-seconds"> Show seconds</label><label class="settings-check"><input type="checkbox" data-setting="clock-date"> Show date beside the clock</label><label class="settings-check"><input type="checkbox" data-setting="task-buttons"> Show open-window buttons</label><label class="settings-check"><input type="checkbox" data-setting="menu-button"> Show Applications menu button</label></div>'],
+   accessibility:['Accessibility','Optional display preferences. Normal desktop sizing remains unchanged by default.','<div class="settings-group"><strong>Text size</strong><label class="settings-control"><span>Interface text</span><select data-setting="font-scale"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label><label class="settings-check"><input type="checkbox" data-setting="contrast"> Increase interface contrast</label><label class="settings-check"><input type="checkbox" data-setting="focus-ring"> Strong keyboard focus indicators</label><label class="settings-check"><input type="checkbox" data-setting="window-shadow"> Show window shadows</label><p class="app-note">These options change the interface only; they do not alter your display resolution.</p></div>'],
    sound:['Sound','Control the desktop notification and system sound state.','<div class="settings-group"><strong>System sound</strong><label class="settings-check"><input type="checkbox" data-setting="sound-enabled"> Enable system sound</label><p class="app-note">Sound output depends on browser and device support.</p></div>'],
    about:['System Information','Information about this Cat Linux session.','<div class="settings-group"><div class="settings-info-row"><span>Operating system</span><b>Cat Linux 0.7.0</b></div><div class="settings-info-row"><span>Kernel</span><b>2.6.18-cat · i386</b></div><div class="settings-info-row"><span>Desktop</span><b>Cat Desktop 0.7</b></div><div class="settings-info-row"><span>Window manager</span><b>CatWM</b></div><div class="settings-info-row"><span>Theme</span><b>GNOME 2 · Clearlooks</b></div></div>']
   };
@@ -384,7 +384,7 @@ function initSystemSettings(w){
   pane.innerHTML='<h3>'+title+'</h3><p class="settings-intro">'+desc+'</p>'+body;
   pane.querySelectorAll('[data-setting]').forEach(control=>{
    const key=control.dataset.setting;
-   let value=read(key, key==='wallpaper'?'blue':key==='panel-size'||key==='font-scale'||key==='icon-scale'?'normal':key==='clock-visible'||key==='logo-visible'?'true':'false');
+   let value=read(key, key==='wallpaper'?'blue':key==='panel-size'||key==='font-scale'||key==='icon-scale'?'normal':key==='clock-visible'||key==='logo-visible'||key==='desktop-icons'||key==='task-buttons'||key==='menu-button'||key==='window-shadow'?'true':'false');
    if(control.type==='checkbox')control.checked=value==='true'||(key==='logo-visible'&&document.querySelector('#desktop')?.dataset.logoVisible==='true');
    else control.value=value;
   });
@@ -398,6 +398,12 @@ function initSystemSettings(w){
   else if(key==='sound-enabled'){write(key,value);const vol=document.querySelector('#gnome-volume');if(vol){vol.setAttribute('aria-pressed',String(value!=='true'));vol.setAttribute('aria-label',value==='true'?'Mute sound':'Unmute sound');vol.classList.toggle('muted',value!=='true')}}
   else if(key==='logo-visible'){document.querySelector('#desktop')?.setAttribute('data-logo-visible',value)}
   else if(key==='motion')setAttr('motion',value==='true'?'reduced':'normal');
+  else if(key==='desktop-icons')setAttr('desktop-icons',value);
+  else if(key==='task-buttons')setAttr('task-buttons',value);
+  else if(key==='menu-button')setAttr('menu-button',value);
+  else if(key==='window-shadow')setAttr('window-shadow',value);
+  else if(key==='focus-ring')setAttr('focus-ring',value==='true'?'high':'normal');
+  else if(key==='clock-date'){write(key,value);window.dispatchEvent(new Event('catlinux:clock-format'))}
   else if(key==='contrast')setAttr('contrast',value==='true'?'high':'normal');
   else if(key==='icon-scale')setAttr('icon-scale',value);
   else if(key==='font-scale')setAttr('font-scale',value);
@@ -406,9 +412,9 @@ function initSystemSettings(w){
  });
  const desk=document.querySelector('#desktop');
  const savedWallpaper=read('wallpaper','blue');applyWallpaper(savedWallpaper);if(desk&&!desk.hasAttribute('data-logo-visible'))desk.setAttribute('data-logo-visible','true');
- for(const key of ['motion','contrast','icon-scale','font-scale','panel-size']){
+ for(const key of ['motion','contrast','icon-scale','font-scale','panel-size','desktop-icons','task-buttons','menu-button','window-shadow','focus-ring']){
   const value=read('ui-'+key,key==='icon-scale'||key==='font-scale'||key==='panel-size'?'normal':'normal');
-  if(value!=='normal')document.documentElement.dataset[key]=value;
+  if(value!=='normal'&&value!=='true')document.documentElement.dataset[key]=value;else if(value==='true')document.documentElement.dataset[key]=value;
  }
  page('appearance');
 }
