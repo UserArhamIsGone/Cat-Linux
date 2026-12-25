@@ -382,8 +382,8 @@ function initSystemSettings(w){
   tapToClick:'true',naturalScroll:'false',dateFormat:'short',weekStart:'sunday'
  };
  const keyFor=key=>key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase());
- const get=key=>read(key,defaults[key]??'');
- const put=(key,value)=>{write(key,value);};
+ const get=key=>read(keyFor(key),defaults[key]??'');
+ const put=(key,value)=>{write(keyFor(key),value);};
  let dimTimer=null;
  const apply=()=>{
   const desk=document.querySelector('#desktop');
