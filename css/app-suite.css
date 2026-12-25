@@ -44,3 +44,34 @@
 
 /* Functional refinements */
 .app-toolbar button:focus-visible,.app-toolbar input:focus-visible,.settings-nav button:focus-visible,.paint-tools button:focus-visible{outline:2px solid #386b8a;outline-offset:1px}.filetile:focus-visible{outline:2px dotted #376b8e;outline-offset:1px}.term{display:flex;flex-direction:column}.term>[id^="out"]{flex:1;min-height:0;overflow-wrap:anywhere}.term>div:last-child{display:flex;align-items:center;gap:6px}.term input{min-width:0;flex:1}.browser-home{overflow:auto}.browser-toolbar button{min-width:27px}.browser-toolbar .address{height:25px}.content{min-width:0}.settings-pane{overflow:auto}.paint-workspace{display:flex;align-items:flex-start;justify-content:center}.paint-workspace canvas{width:min(100%,640px);height:auto;aspect-ratio:16/9;object-fit:contain}
+
+
+/* Functional Cat Linux virtual file manager */
+.fm-root{height:100%;min-height:0;display:flex;flex-direction:column;background:#f4f5f5;color:#263b49;font:11px Tahoma,Arial,sans-serif;overflow:hidden}
+.fm-toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 7px;border-bottom:1px solid #b7c2c8;background:linear-gradient(#f8fafb,#dce3e6)}
+.fm-toolbar button,.fm-editor-actions button,.fm-quick-links button{min-height:25px;padding:3px 9px;border:1px solid #9baab2;border-radius:2px;background:linear-gradient(#fff,#dce4e8);color:#304957;font:11px Tahoma,Arial,sans-serif}
+.fm-toolbar button:hover,.fm-editor-actions button:hover,.fm-quick-links button:hover{border-color:#688da0;background:linear-gradient(#fff,#e1eff3)}
+.fm-toolbar button:disabled{opacity:.48}
+.fm-toolbar input{height:25px;min-width:80px;padding:3px 6px;border:1px solid #a4b2b9;background:#fff;color:#304957;font:11px Tahoma,Arial,sans-serif}
+.fm-toolbar .fm-location{flex:1 1 130px}
+.fm-toolbar .fm-search{flex:1 1 130px}
+.fm-quick-links{display:flex;gap:4px;margin-left:auto}
+.fm-breadcrumb{flex:none;padding:5px 9px;border-bottom:1px solid #d0d8dc;background:#eef2f3;color:#607580;font:10px Tahoma,Arial,sans-serif}
+.fm-grid{flex:1 1 auto;min-height:0;overflow:auto;align-content:start;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:12px}
+.fm-grid .filetile{display:flex;min-height:88px;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:9px 4px;border:1px solid transparent;border-radius:2px;background:transparent;color:#2e414b;font:11px Tahoma,Arial,sans-serif}
+.fm-grid .filetile:hover{background:#e8f0f3;border-color:#c3d2d9}
+.fm-grid .filetile.selected{background:#d9e9f0;border:1px solid #9db8c5;box-shadow:inset 0 1px #fff}
+.fm-grid .filetile img,.fm-grid .filetile svg{width:36px;height:36px;object-fit:contain}
+.fm-grid .filetile span{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.fm-grid.list-view{display:flex;flex-direction:column;gap:1px;padding:5px}
+.fm-grid.list-view .filetile{display:flex;min-height:34px;flex-direction:row;justify-content:flex-start;gap:10px;padding:3px 8px;text-align:left}
+.fm-grid.list-view .filetile img,.fm-grid.list-view .filetile svg{width:25px;height:25px;flex:none}
+.fm-grid.list-view .filetile span{text-align:left}
+.fm-grid .empty-state{padding:32px 12px;text-align:center;color:#75858d}
+.fm-status{flex:none;display:flex;align-items:center;min-height:22px;padding:3px 8px;border-top:1px solid #c4cdd1;background:#e8edef;color:#687a83;font:10px Tahoma,Arial,sans-serif}
+.fm-editor{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px;gap:6px;background:#edf1f2}
+.fm-editor[hidden]{display:none}
+.fm-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:5px 7px;border:1px solid #c3cdd1;background:linear-gradient(#fff,#e3e9eb);color:#405a68}
+.fm-editor-actions{display:flex;gap:4px}
+.fm-text-editor{flex:1;min-height:100px;width:100%;resize:none;padding:10px;border:1px solid #aab8bf;background:#fff;color:#263b49;font:12px/1.5 "DejaVu Sans Mono",monospace;tab-size:4}
+@media(max-width:620px){.fm-toolbar{gap:4px}.fm-toolbar .fm-location,.fm-toolbar .fm-search{flex-basis:100%}.fm-quick-links{margin-left:0}.fm-grid{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));padding:7px}}
