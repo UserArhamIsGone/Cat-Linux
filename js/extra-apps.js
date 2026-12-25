@@ -42,7 +42,7 @@ paint(r){
  tools.append(el('h4','paint-panel-title','Tools'),toolGrid,el('h4','paint-panel-title','Colors'),fgWrap,bgWrap,palette);
  const sizeWrap=el('label','paint-option-label','Brush size');sizeWrap.append(sizeInput,sizeText);const fillWrap=el('label','paint-option-label','Filled shapes');fillWrap.append(fill);options.append(sizeWrap,fillWrap);
  stage.append(canvas);main.append(options,actions,stage);layout.append(tools,main);r.append(menu,layout,status);choose('Pencil');refresh();
-}
+},
 
 calculator(r){
  r.classList.add('extra-calculator','win7-calculator');
