@@ -105,7 +105,34 @@ calculator(r){
  const observer=new MutationObserver(()=>{if(!r.isConnected){document.removeEventListener('keydown',onKey);observer.disconnect()}});
  observer.observe(document.body,{childList:true,subtree:true});
 },
-calendar(r){let m=new Date();m.setDate(1);const now=new Date(),h=el('h3','calendar-heading'),g=el('div','calendar-grid'),st=status(r,now.toDateString());const draw=()=>{h.textContent=m.toLocaleDateString(undefined,{month:'long',year:'numeric'});g.replaceChildren();['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(x=>g.append(el('b','calendar-dayname',x)));const first=m.getDay(),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();for(let i=0;i<first;i++)g.append(el('span','calendar-empty'));for(let d=1;d<=days;d++){const date=new Date(m.getFullYear(),m.getMonth(),d),b=btn(String(d),()=>st.textContent=date.toDateString(),'calendar-date');if(date.toDateString()===now.toDateString())b.classList.add('today');g.append(b)}};r.append(bar(btn('Previous',()=>{m.setMonth(m.getMonth()-1);draw()}),btn('Today',()=>{m=new Date(now.getFullYear(),now.getMonth(),1);draw()}),btn('Next',()=>{m.setMonth(m.getMonth()+1);draw()})),h,g);draw()},
+calendar(r){
+ r.classList.add('calendar-app');
+ let selected=new Date(),month=new Date(selected.getFullYear(),selected.getMonth(),1);
+ const selectedLabel=el('div','calendar-selected-date'),toolbar=bar(),h=el('h3','calendar-heading'),g=el('div','calendar-grid');
+ const fmt=d=>d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+ const previous=btn('‹ Previous',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);draw()},'calendar-nav');
+ const today=btn('Today',()=>{selected=new Date();month=new Date(selected.getFullYear(),selected.getMonth(),1);draw()},'calendar-today');
+ const next=btn('Next ›',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);draw()},'calendar-nav');
+ toolbar.classList.add('calendar-toolbar');toolbar.append(previous,today,next);
+ const draw=()=>{
+  h.textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  selectedLabel.textContent=fmt(selected);
+  g.replaceChildren();
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((day,i)=>{const name=el('b','calendar-dayname',day);name.setAttribute('aria-label',['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]);g.append(name)});
+  const first=month.getDay(),count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+  for(let i=0;i<first;i++)g.append(el('span','calendar-empty'));
+  for(let day=1;day<=count;day++){
+   const date=new Date(month.getFullYear(),month.getMonth(),day);
+   const b=btn(String(day),()=>{selected=date;draw()},'calendar-date');
+   b.setAttribute('aria-label',fmt(date));b.setAttribute('aria-pressed',String(same(date,selected)));
+   if(same(date,new Date()))b.classList.add('today');
+   if(same(date,selected))b.classList.add('selected');
+   g.append(b);
+  }
+ };
+ r.append(selectedLabel,toolbar,h,g);draw();
+},
 notes(r){const a=el('textarea','extra-editor');a.placeholder='Write a note…';a.value=localStorage.getItem('catlinux-notes')||'';const s=status(r,'Notes are stored in this browser.');r.append(bar(btn('Save',()=>{localStorage.setItem('catlinux-notes',a.value);s.textContent='Saved locally.'}),btn('Download',()=>save('cat-linux-notes.txt',a.value)),btn('Clear',()=>{a.value='';localStorage.removeItem('catlinux-notes');s.textContent='Cleared.'})),a)},
 music(r){const p=panel(r,'Local Music Player','Select an audio file from your device. It is not uploaded.');const f=field('file');f.accept='audio/*';const a=el('audio','extra-audio');a.controls=true;const t=el('p','extra-muted','No track selected');f.onchange=()=>{if(f.files[0]){a.src=URL.createObjectURL(f.files[0]);t.textContent=f.files[0].name}};p.append(f,t,a)},
 'image-viewer'(r){const f=field('file');f.accept='image/*';const img=el('img','image-preview');img.alt='Image preview';const s=status(r,'Choose an image to view it locally.');f.onchange=()=>{if(f.files[0]){img.src=URL.createObjectURL(f.files[0]);s.textContent=f.files[0].name}};r.append(bar(el('label','extra-label','Open image'),f),img)},

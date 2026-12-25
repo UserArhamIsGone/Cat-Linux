@@ -91,3 +91,24 @@
 /* Windows 7 calculator layout fallback for standalone stylesheet loading. */
 .window.calculator-window .extra-app-root.extra-calculator{display:flex;flex-direction:column;gap:5px}
 .win7-calc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:5px;flex:1;min-height:0}
+
+
+/* Refined GNOME 2-inspired calendar */
+.calendar-app{gap:9px;padding:12px;background:linear-gradient(180deg,#edf2f4 0%,#e4ebee 100%)}
+.calendar-selected-date{flex:none;padding:9px 11px;border:1px solid #b8c8ce;border-radius:3px;background:linear-gradient(#fff,#e8eff1);box-shadow:inset 0 1px #fff;color:#435e6b;font:12px Tahoma,Arial,sans-serif}
+.calendar-toolbar{flex:none;display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #b5c4ca;border-radius:3px;background:linear-gradient(#f9fbfb,#dce5e8);box-shadow:inset 0 1px #fff}
+.calendar-toolbar button{min-height:29px;padding:4px 12px;border:1px solid #8fa4ad;border-radius:3px;background:linear-gradient(#fff 0%,#edf2f3 48%,#d5e0e3 100%);box-shadow:inset 0 1px #fff,0 1px 1px #aab9be55;color:#344f5d;font:12px Tahoma,Arial,sans-serif}
+.calendar-toolbar button:hover{border-color:#668da0;background:linear-gradient(#fff,#e0eef2 55%,#c8dce3)}
+.calendar-toolbar button:active{background:linear-gradient(#cbdadd,#edf2f3);box-shadow:inset 0 1px 3px #728b9655}
+.calendar-toolbar .calendar-today{font-weight:bold;color:#315c70}
+.calendar-heading{flex:none;margin:0;padding:5px 0 9px;border-bottom:1px solid #c4d0d4;text-align:center;color:#385d70;font:normal 18px Tahoma,Arial,sans-serif;text-shadow:0 1px #fff}
+.calendar-grid{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calendar-dayname{display:flex;align-items:center;justify-content:center;min-height:28px;color:#657b84;font:11px Tahoma,Arial,sans-serif}
+.calendar-empty{min-height:38px;border:1px solid transparent}
+.calendar-date{min-width:0;min-height:38px;border:1px solid #aebdc3;border-radius:3px;background:linear-gradient(#fff 0%,#f4f7f7 48%,#dce5e7 100%);box-shadow:inset 0 1px #fff,0 1px 1px #9babb144;color:#344d58;font:12px Tahoma,Arial,sans-serif}
+.calendar-date:hover{border-color:#6d9aaf;background:linear-gradient(#fff,#e5f2f5 55%,#c9e0e7);color:#244e62}
+.calendar-date:active{background:linear-gradient(#cbdadd,#f0f5f6);box-shadow:inset 0 1px 3px #6b828b66}
+.calendar-date.today{border-color:#6e9db3;background:linear-gradient(#f7fcfd,#dcecf1);color:#24556c;font-weight:bold}
+.calendar-date.selected{outline:2px solid #547f94;outline-offset:-3px;background:linear-gradient(#d9edf4,#b8d5e0);color:#193f51;font-weight:bold}
+.calendar-date.today.selected{border-color:#477c95;background:linear-gradient(#d6eaf1,#a9cedc)}
+@media(max-width:500px){.calendar-app{padding:8px;gap:7px}.calendar-date,.calendar-empty{min-height:34px}.calendar-toolbar{gap:4px;padding:5px}.calendar-toolbar button{padding:4px 8px}}
