@@ -1,0 +1,48 @@
+/* Cat Linux — consistent compact application spacing.
+   Reduce oversized empty areas without changing app behavior or forcing large controls. */
+.window .content{min-width:0;min-height:0}
+.window .content>*{min-width:0;min-height:0}
+.extra-app-root{
+  gap:6px!important;
+  padding:8px!important;
+}
+.extra-toolbar,.paint-tools{
+  gap:4px!important;
+  padding:5px 6px!important;
+}
+.extra-panel{padding:9px!important}
+.extra-panel h3{margin-bottom:5px!important}
+.extra-row{padding:6px 8px!important;gap:8px!important}
+.extra-stats{gap:4px!important;margin-top:6px!important}
+.extra-status{margin-top:4px!important;padding:4px 7px!important}
+.help-entry{gap:3px!important;padding:6px 0!important}
+.software-grid{gap:5px!important}
+.software-card{gap:4px!important;padding:8px!important}
+.font-preview{margin-top:6px!important;padding:14px!important}
+.stopwatch-readout{padding:12px!important}
+.app-toolbar{gap:4px!important;padding:4px 6px!important}
+.app-appstatus{min-height:20px!important;height:20px!important;padding:2px 7px!important}
+.settings-nav{padding:7px 5px!important}
+.settings-nav button{margin:1px 0!important;padding:6px 8px!important;min-height:29px!important}
+.settings-pane{padding:12px 14px!important}
+.settings-pane h3{margin-bottom:5px!important;padding-bottom:7px!important}
+.settings-intro{margin-bottom:9px!important}
+.settings-group{margin:7px 0!important;padding:9px 11px!important}
+.settings-group>strong{margin-bottom:7px!important}
+.settings-group label{margin:7px 0!important}
+.fm-grid{gap:3px!important;padding:8px!important}
+.fm-grid .filetile{min-height:78px!important;padding:6px 4px!important;gap:3px!important}
+.fm-editor{padding:6px!important;gap:4px!important}
+.fm-editor-head{padding:4px 6px!important}
+.fm-text-editor{padding:9px!important}
+.calendar-heading{margin:2px 0!important;font-size:16px!important}
+.calendar-grid{gap:2px!important}
+.calendar-dayname{padding:4px 0!important}
+.calendar-date,.calendar-empty{min-height:32px!important}
+.extra-calculator{gap:5px!important}
+@media(max-width:560px){
+ .extra-app-root{padding:6px!important;gap:5px!important}
+ .settings-pane{padding:9px!important}
+ .settings-group{padding:8px!important}
+ .fm-grid{padding:5px!important}
+}
