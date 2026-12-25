@@ -247,7 +247,7 @@ function initFileManager(w){
  const storageKey='catlinux-vfs-v1';
  const make=(name,type,extra={})=>({name,type,...extra});
  const kernel=make('linux-2.6.18-cat','dir',{children:[
-  make('arch','dir',{children:['i386','x86','arm','powerpc'].map(n=>make(n,'dir',{children:[]}))}),
+  make('arch','dir',{children:['x86','arm','powerpc'].map(n=>make(n,'dir',{children:[]}))}),
   make('drivers','dir',{children:['acpi','block','char','net','pci','usb'].map(n=>make(n,'dir',{children:[]}))}),
   ...['fs','include','init','ipc','kernel','lib','mm','net','scripts','sound','tools'].map(n=>make(n,'dir',{children:[]})),
   make('Documentation','dir',{children:[]}),make('Makefile','file',{content:`VERSION = 2
