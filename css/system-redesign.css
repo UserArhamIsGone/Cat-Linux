@@ -75,3 +75,25 @@
 :root[data-motion="reduced"] *, :root[data-motion="reduced"] *:before,:root[data-motion="reduced"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:560px){.settings-layout{grid-template-columns:1fr}.settings-nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #b9c7cf}.settings-nav:before{display:none}.settings-nav button{width:auto;min-width:max-content}.settings-pane{padding:14px}.settings-control{align-items:flex-start!important;flex-direction:column}.settings-control select{max-width:none;width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* Functional System Settings control center */
+.settings-layout{display:grid;grid-template-columns:154px minmax(0,1fr);height:100%;min-height:0;background:#e9edeb;font:11px Tahoma,Arial,sans-serif}
+.settings-nav{display:flex;flex-direction:column;gap:2px;padding:9px 7px;border-right:1px solid #b5c0bd;background:linear-gradient(90deg,#e1e6e3,#d5ddda);box-shadow:inset -1px 0 #fff}
+.settings-nav button{min-height:32px;padding:6px 9px;border:1px solid transparent;border-radius:2px;background:transparent;color:#394c48;text-align:left;font:11px Tahoma,Arial,sans-serif;cursor:pointer}
+.settings-nav button:hover{border-color:#b7c9c2;background:linear-gradient(#f8faf8,#e6eeea)}
+.settings-nav button.active{border-color:#9fb6aa;background:linear-gradient(#fff,#e1ebe5);box-shadow:inset 0 1px #fff,0 1px 2px #354b401c;color:#315a46;font-weight:bold}
+.settings-pane{min-width:0;padding:18px 20px;overflow:auto;background:linear-gradient(135deg,#f8f9f7,#edf1ef)}
+.settings-pane h3{margin:0 0 6px;padding:0 0 9px;border-bottom:1px solid #c8d1cd;color:#405e50;font:normal 18px Tahoma,Arial,sans-serif}
+.settings-intro{margin:0 0 14px;color:#74817b;font:11px/1.5 Tahoma,Arial,sans-serif}
+.settings-group{margin:10px 0;padding:12px 14px;border:1px solid #c5cfca;border-radius:2px;background:linear-gradient(#fff,#f6f8f6);box-shadow:inset 0 1px #fff,0 1px 2px #35483e0c}
+.settings-group>strong{display:block;margin:0 0 10px;color:#456251;font:bold 11px Tahoma,Arial,sans-serif}
+.settings-control{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;color:#465a50;font:11px Tahoma,Arial,sans-serif}
+.settings-control select{min-width:145px;height:26px;padding:3px 7px;border:1px solid #aab8b1;border-radius:2px;background:linear-gradient(#fff,#f0f3f0);color:#35483f;font:11px Tahoma,Arial,sans-serif}
+.settings-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#465a50;font:11px Tahoma,Arial,sans-serif}
+.settings-check input{accent-color:#557d67}
+.settings-info-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #e5eae6;color:#6b7b73;font:11px Tahoma,Arial,sans-serif}
+.settings-info-row b{color:#3e594a;font-weight:normal;text-align:right}
+.settings-group .app-note{margin:8px 0 0;padding:7px 9px;border-left:2px solid #88a895;background:#eef4ef;color:#6a7a70;font:10px/1.5 Tahoma,Arial,sans-serif}
+.settings-pane button:focus-visible,.settings-pane select:focus-visible,.settings-pane input:focus-visible,.settings-nav button:focus-visible{outline:2px solid #638a73;outline-offset:2px}
+@media(max-width:560px){.settings-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #b5c0bd}.settings-nav button{flex:none;min-width:max-content}.settings-pane{padding:12px}.settings-control{align-items:flex-start;flex-direction:column}.settings-control select{width:100%}}
