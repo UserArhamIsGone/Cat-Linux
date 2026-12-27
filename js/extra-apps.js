@@ -25,7 +25,7 @@ paint(r){
  bgInput.addEventListener('input',()=>{bg=bgInput.value});
  const palette=el('div','paint-palette');
  const paletteColors=['#000000','#ffffff','#808080','#c0c0c0','#800000','#ff0000','#808000','#ffff00','#008000','#00ff00','#008080','#00ffff','#000080','#0000ff','#800080','#ff00ff','#663300','#ff9900','#99cc00','#3399ff','#cc6699','#66cccc','#9966cc','#f2d5a3'];
- paletteColors.forEach(color=>{const b=btn('',()=>{fg=color;fgInput.value=color;choose(tool)},'paint-color-chip');b.style.setProperty('--paint-chip-color',color);b.title='Set foreground color';b.setAttribute('aria-label','Set foreground color');palette.append(b)});
+ paletteColors.forEach(color=>{const b=btn('',()=>{fg=color;fgInput.value=color;choose(tool)},'paint-color-chip');b.style.setProperty('--paint-chip-color',color);b.style.backgroundColor=color;b.title='Set foreground color';b.setAttribute('aria-label','Set foreground color');palette.append(b)});
  const sizeInput=field('range','3');sizeInput.min='1';sizeInput.max='80';sizeInput.addEventListener('input',()=>{size=+sizeInput.value;sizeText.textContent=size+' px'});const sizeText=el('span','paint-size-value','3 px');
  const fill=field('checkbox');fill.addEventListener('change',()=>filled=fill.checked);
  const record=()=>{undoStack.push(ctx.getImageData(0,0,1200,780));if(undoStack.length>25)undoStack.shift();redoStack=[];refresh()},refresh=()=>{undo.disabled=!undoStack.length;redo.disabled=!redoStack.length};
@@ -45,8 +45,8 @@ paint(r){
  canvas.addEventListener('pointermove',e=>{const p=point(e);if(!down){status.textContent='1200 × 780 px · '+Math.round(p.x)+', '+Math.round(p.y);return}if(['Pencil','Brush','Airbrush','Eraser'].includes(tool)){drawline(last,p,tool==='Eraser');if(tool==='Airbrush'){ctx.globalAlpha=.15;ctx.fillStyle=fg;ctx.beginPath();ctx.arc(p.x,p.y,size*3,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}last=p}else if(['Line','Rectangle','Ellipse'].includes(tool)){ctx.putImageData(base,0,0);shape(start,p)}});
  const finish=e=>{if(!down)return;const p=point(e);if(['Line','Rectangle','Ellipse'].includes(tool)){ctx.putImageData(base,0,0);shape(start,p)}down=false;start=last=base=null;status.textContent='1200 × 780 px · '+tool+' · Ready'};
  canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);canvas.addEventListener('lostpointercapture',()=>{down=false;start=last=base=null});
- const fgWrap=el('label','paint-swatch-label'),bgWrap=el('label','paint-swatch-label');fgWrap.title='Foreground color';bgWrap.title='Background color';fgWrap.append(fgInput);bgWrap.append(bgInput);
- tools.append(el('h4','paint-panel-title','Tools'),toolGrid,fgWrap,bgWrap,palette);
+ const colorWells=el('div','paint-color-wells'),fgWrap=el('label','paint-swatch-label paint-foreground'),bgWrap=el('label','paint-swatch-label paint-background');fgWrap.title='Foreground color';bgWrap.title='Background color';fgWrap.append(fgInput);bgWrap.append(bgInput);colorWells.append(fgWrap,bgWrap);
+ tools.append(el('h4','paint-panel-title','Tools'),toolGrid,el('h4','paint-panel-title paint-colors-title','Colors'),colorWells,palette);
  const sizeWrap=el('label','paint-option-label','Brush size');sizeWrap.append(sizeInput,sizeText);const fillWrap=el('label','paint-option-label','Filled shapes');fillWrap.append(fill);options.append(sizeWrap,fillWrap);
  stage.append(canvas);main.append(options,actions,stage);layout.append(tools,main);r.append(menu,layout,status);choose('Pencil');refresh();
 },
